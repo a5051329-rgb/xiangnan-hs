@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>入學資訊｜國立湘南高級中學</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-header{background:var(--navy);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 20% 60%,rgba(200,146,58,.1),transparent);}
+.page-header-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px;position:relative;}
+.page-header-title{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--white);position:relative;}
+.page-header-sub{margin-top:10px;font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.06em;position:relative;}
+
+.page-sub-nav{
+  position:sticky;top:var(--site-nav-h);z-index:100;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);box-shadow:0 2px 16px rgba(0,0,0,.06);
+}
+.page-sub-nav-inner{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;padding:0 24px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.page-sub-nav-inner::-webkit-scrollbar{display:none;}
+.sub-link{
+  padding:14px 16px;font-size:13px;font-weight:500;
+  color:var(--muted);text-decoration:none;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all .18s;
+}
+.sub-link:hover{color:var(--gold);}
+.sub-link.active{color:var(--navy);border-bottom-color:var(--gold);}
+
+/* shared section */
+.section{padding:64px 0 52px;border-bottom:1px solid var(--line);}
+.section:last-child{border-bottom:none;}
+.sec-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;}
+.sec-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,3.5vw,34px);font-weight:900;color:var(--navy);line-height:1.2;margin-bottom:16px;}
+.sec-lead{font-size:15px;line-height:1.9;color:#555;max-width:700px;margin-bottom:32px;}
+
+/* timeline */
+.tl-split{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;}
+.tl-split-col h3{
+  font-size:13px;font-weight:700;letter-spacing:.06em;
+  padding:9px 14px;border-radius:8px 8px 0 0;margin-bottom:14px;
+}
+.tl-split-col.a h3{background:var(--navy);color:var(--gold-lt);}
+.tl-split-col.b h3{background:#1a5860;color:#fff;}
+.timeline{position:relative;padding-left:26px;}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:0;width:2px;background:linear-gradient(180deg,var(--gold),rgba(200,146,58,.1));}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-item::before{content:'';position:absolute;left:-22px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--cream);box-shadow:0 0 0 2px var(--gold);}
+.tl-item.imp::before{background:#c04040;box-shadow:0 0 0 2px #c04040;}
+.tl-date{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.04em;margin-bottom:3px;}
+.tl-item.imp .tl-date{color:#c04040;}
+.tl-label{font-size:13px;font-weight:500;background:#fff;padding:9px 12px;border-radius:8px;border-left:3px solid var(--gold);box-shadow:0 1px 5px rgba(0,0,0,.06);}
+.tl-item.imp .tl-label{border-left-color:#c04040;background:#fff8f8;}
+@media(max-width:600px){.tl-split{grid-template-columns:1fr;}}
+
+/* exam schedule */
+.exam-schedule{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.exam-schedule{grid-template-columns:1fr;}}
+.exam-day{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.exam-day-head{padding:12px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;}
+.exam-slot{display:flex;padding:9px 14px;border-bottom:1px solid var(--line);gap:10px;align-items:center;}
+.exam-slot:last-child{border-bottom:none;}
+.slot-time{font-size:11px;color:var(--muted);min-width:88px;font-weight:500;flex-shrink:0;}
+.slot-subj{font-size:13px;font-weight:500;}
+
+/* cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.info-card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,.06);border-top:3px solid var(--gold);}
+.info-card .card-label{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.info-card .card-val{font-size:20px;font-weight:700;color:var(--navy);font-family:'Cormorant Garamond',serif;}
+.info-card .card-note{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* dept table */
+.dept-section{margin-bottom:36px;}
+.dept-header{
+  font-size:14px;font-weight:700;padding:10px 16px;
+  border-radius:10px 10px 0 0;color:#fff;
+  display:flex;align-items:center;gap:8px;
+}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:0 0 10px 10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);font-size:13px;}
+thead th{background:var(--line);color:#555;font-size:10px;letter-spacing:.07em;font-weight:700;text-transform:uppercase;padding:8px 12px;text-align:left;border-bottom:1px solid rgba(0,0,0,.07);}
+tbody tr{border-bottom:1px solid var(--line);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:rgba(200,146,58,.03);}
+tbody td{padding:9px 12px;}
+td.quota{text-align:center;font-weight:700;color:var(--navy);}
+td.years{text-align:center;color:#555;}
+
+/* scoring */
+.scoring-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.scoring-card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.06);}
+.scoring-head{padding:10px 14px;font-size:13px;font-weight:700;color:#fff;background:var(--navy);}
+.scoring-body{padding:12px 14px;font-size:12px;color:#555;font-family:'Courier New',monospace;line-height:1.9;}
+
+/* cond box */
+.cond-box{background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 1px 8px rgba(0,0,0,.06);margin-bottom:16px;}
+.cond-box h4{font-family:'Noto Serif TC',serif;font-size:15px;color:var(--navy);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.cond-list{list-style:none;}
+.cond-list li{padding:5px 0 5px 20px;position:relative;font-size:13px;border-bottom:1px dashed var(--line);}
+.cond-list li:last-child{border-bottom:none;}
+.cond-list li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:11px;top:7px;}
+
+/* flow */
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;}
+.flow-step{flex:1;min-width:120px;background:#fff;border-radius:10px;padding:16px 12px;text-align:center;box-shadow:0 1px 8px rgba(0,0,0,.07);position:relative;}
+.flow-step+.flow-step{margin-left:10px;}
+.flow-step+.flow-step::before{content:'→';position:absolute;left:-14px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:16px;font-weight:700;}
+.step-num{width:28px;height:28px;background:var(--navy);color:var(--gold-lt);border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;}
+.step-label{font-size:12px;font-weight:600;color:var(--ink);}
+.step-date{font-size:10px;color:var(--muted);margin-top:4px;}
+@media(max-width:560px){.flow{flex-direction:column;}.flow-step+.flow-step{margin-left:0;margin-top:10px;}.flow-step+.flow-step::before{content:'↓';left:50%;top:-14px;transform:translateX(-50%);}}
+
+.alert{border-radius:10px;padding:13px 17px;margin:14px 0;font-size:13px;display:flex;gap:9px;align-items:flex-start;}
+.alert-warn{background:#fffae8;border-left:3px solid var(--gold);color:#6a5010;}
+.alert-info{background:#e8f4f5;border-left:3px solid #1a5860;color:#1a4a52;}
+.alert-red{background:#fef2f2;border-left:3px solid #c04040;color:#7a2020;}
+
+.venue-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.venue-card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.venue-region{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.venue-list{font-size:12px;line-height:2;color:var(--ink);}
+
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:100px;font-weight:600;}
+.badge-gold{background:var(--gold-pale);color:#7a5a10;}
+.badge-red{background:#fde8e8;color:#7a2020;}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="page-header-eyebrow">Admission 113</p>
+  <h1 class="page-header-title">入學資訊</h1>
+  <p class="page-header-sub">113 學年度學力測驗 × 申請入學 × 各科招生名額</p>
+</div>
+
+<nav class="page-sub-nav">
+  <div class="page-sub-nav-inner">
+    <a href="#timeline"   class="sub-link">📅 重要時程</a>
+    <a href="#exam"       class="sub-link">✏️ 學力測驗</a>
+    <a href="#apply"      class="sub-link">📋 申請入學</a>
+    <a href="#departments" class="sub-link">🏛️ 科別招生名額</a>
+    <a href="#conditions" class="sub-link">📊 錄取條件與比序</a>
+    <a href="#flow"       class="sub-link">🎯 錄取流程</a>
+  </div>
+</nav>
+
+<!-- ═══ 重要時程 ═══ -->
+<section class="section" id="timeline">
+  <div class="container">
+    <p class="sec-eyebrow">Key Dates</p>
+    <h2 class="sec-title">重要時程總覽</h2>
+    <p class="sec-lead">學力測驗與申請入學兩大流程並列對照，請務必掌握各關鍵截止日期。</p>
+    <div class="tl-split">
+      <div class="tl-split-col a">
+        <h3>🖊️ 學力測驗時程</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">2024.02.05 – 03.16</div><div class="tl-label">開放線上報名</div></div>
+          <div class="tl-item"><div class="tl-date">2024.03.19 – 03.20</div><div class="tl-label">確認報名資料</div></div>
+          <div class="tl-item"><div class="tl-date">2024.03.28</div><div class="tl-label">寄發考試通知 / 准考證</div></div>
+          <div class="tl-item"><div class="tl-date">2024.04.07</div><div class="tl-label">公布試場分配表</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.04.27 – 04.28 ⭐</div><div class="tl-label">【學力測驗考試日】</div></div>
+          <div class="tl-item"><div class="tl-date">2024.04.28 – 04.29</div><div class="tl-label">公布選擇題答案</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.05.11</div><div class="tl-label">寄發成績通知單</div></div>
+          <div class="tl-item"><div class="tl-date">2024.05.12 – 05.14</div><div class="tl-label">申請成績複查（每科 NT$50）</div></div>
+          <div class="tl-item"><div class="tl-date">2024.05.16 – 05.25</div><div class="tl-label">複查結果查詢 / 申訴</div></div>
+        </div>
+      </div>
+      <div class="tl-split-col b">
+        <h3>🎓 申請入學時程</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-date">2024.02.05</div><div class="tl-label">開放下載招生簡章</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.04.27 – 04.28 ⭐</div><div class="tl-label">【學力測驗考試日】</div></div>
+          <div class="tl-item"><div class="tl-date">2024.06.08</div><div class="tl-label">寄發學力測驗成績單（入學用）</div></div>
+          <div class="tl-item"><div class="tl-date">2024.06.04 – 06.10</div><div class="tl-label">開放申請入學（報名）</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.06.12 – 06.15</div><div class="tl-label">網路選填志願（最多10科）</div></div>
+          <div class="tl-item"><div class="tl-date">2024.06.19</div><div class="tl-label">公布各學院面試場次及順序</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.06.26 – 06.28</div><div class="tl-label">各學院面試（需正式服裝）</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.07.13</div><div class="tl-label">第一階段錄取名單公布</div></div>
+          <div class="tl-item"><div class="tl-date">2024.07.13 – 07.15</div><div class="tl-label">已錄取者放棄錄取資格期限</div></div>
+          <div class="tl-item"><div class="tl-date">2024.07.18</div><div class="tl-label">第二階段錄取名單公布</div></div>
+          <div class="tl-item imp"><div class="tl-date">2024.07.28 – 07.30</div><div class="tl-label">新生到校報到</div></div>
+          <div class="tl-item"><div class="tl-date">2024.08.13</div><div class="tl-label">寄發第一學期新生註冊單</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 學力測驗 ═══ -->
+<section class="section" id="exam" style="background:#fff;">
+  <div class="container">
+    <p class="sec-eyebrow">Entrance Examination</p>
+    <h2 class="sec-title">學力測驗詳情</h2>
+    <p class="sec-lead">仿照大學學測，滿分 75 級分，各科各 15 級分，共 8 科。</p>
+
+    <div class="cards-grid" style="margin-bottom:28px;">
+      <div class="info-card"><div class="card-label">滿級分</div><div class="card-val">75 級分</div><div class="card-note">5 科各 15 級分</div></div>
+      <div class="info-card"><div class="card-label">國文特殊計分</div><div class="card-val">含寫作 3 分</div><div class="card-note">寫作佔國文科 3 級分</div></div>
+      <div class="info-card"><div class="card-label">英文特殊計分</div><div class="card-val">含聽力 3 分</div><div class="card-note">聽力佔英文科 3 級分</div></div>
+      <div class="info-card"><div class="card-label">報名費（應屆）</div><div class="card-val">NT$ 400</div><div class="card-note">非應屆 NT$600 / 低收入戶免費</div></div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;color:var(--navy);margin-bottom:16px;">⏰ 考程表（4/27–4/28）</h3>
+    <div class="exam-schedule">
+      <div class="exam-day">
+        <div class="exam-day-head" style="background:var(--navy);color:#fff;">4 月 27 日（六）<span style="font-size:11px;color:var(--gold-lt);">DAY 1</span></div>
+        <div class="exam-slot"><div class="slot-time">08:30 – 09:40</div><div class="slot-subj" style="color:#1a5860;">數學</div></div>
+        <div class="exam-slot"><div class="slot-time">10:30 – 11:40</div><div class="slot-subj" style="color:#1a5860;">社會</div></div>
+        <div class="exam-slot"><div class="slot-time">13:50 – 15:00</div><div class="slot-subj" style="color:var(--navy);">國文</div></div>
+        <div class="exam-slot"><div class="slot-time">15:50 – 16:40</div><div class="slot-subj" style="color:var(--navy);">國文寫作測驗</div></div>
+      </div>
+      <div class="exam-day">
+        <div class="exam-day-head" style="background:#1a5860;color:#fff;">4 月 28 日（日）<span style="font-size:11px;color:#aaeebb;">DAY 2</span></div>
+        <div class="exam-slot"><div class="slot-time">08:30 – 09:40</div><div class="slot-subj" style="color:#1a5860;">自然</div></div>
+        <div class="exam-slot"><div class="slot-time">10:30 – 11:40</div><div class="slot-subj" style="color:#1a5860;">英文聽力</div></div>
+        <div class="exam-slot"><div class="slot-time">13:50 – 15:20</div><div class="slot-subj" style="color:var(--navy);">英文</div></div>
+        <div class="exam-slot"><div class="slot-time">16:10 – 17:00</div><div class="slot-subj" style="color:var(--navy);">英文寫作</div></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;color:var(--navy);margin:28px 0 14px;">📍 全台考場分布</h3>
+    <div class="venue-grid">
+      <div class="venue-card"><div class="venue-region">北部</div><div class="venue-list">001 宜蘭高中・002 基隆女中<br>003 新莊高中・004 松山高中<br>005 武陵高中・006 竹北高中</div></div>
+      <div class="venue-card"><div class="venue-region">中部</div><div class="venue-list">007 建臺高中・008 台中第一高中<br>009 虎尾高中・010 彰化高中<br>011 南投高中</div></div>
+      <div class="venue-card"><div class="venue-region">南部</div><div class="venue-list">012 嘉義高中・013 台南第二高中<br>014 前鎮高中・015 屏東女中</div></div>
+      <div class="venue-card"><div class="venue-region">東部 / 離島</div><div class="venue-list">016 花蓮高中・017 臺東女中<br>019 金門高中・020 澎湖高中</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 申請入學 ═══ -->
+<section class="section" id="apply">
+  <div class="container">
+    <p class="sec-eyebrow">Application</p>
+    <h2 class="sec-title">申請入學辦法</h2>
+    <p class="sec-lead">取得學力測驗成績後，於6月開放申請，最多可填寫10個科別志願。</p>
+
+    <div class="alert alert-info"><span>ℹ️</span>每位學生最多填寫 <strong>10 個科別</strong>（有分組的科別，每一組視為獨立科別）。</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;">
+      <div class="cond-box">
+        <h4>💰 申請費用</h4>
+        <ul class="cond-list">
+          <li>一般生：NT$ 230</li>
+          <li>低收入戶 / 直系血親失業給付者：免費</li>
+          <li>中低收入戶：NT$ 92</li>
+        </ul>
+      </div>
+      <div class="cond-box">
+        <h4>🎤 需到校面試的學院</h4>
+        <ul class="cond-list">
+          <li>設計學院 / 傳播學院 / 商管學院</li>
+          <li>國際與人文學院 / 戲曲學院</li>
+          <li>工學院（建築科）</li>
+          <li>張誠景醫學院</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert alert-warn"><span>⚠️</span>面試不只有面談，部分學院含有實作考試。面試須穿著正式服裝。</div>
+  </div>
+</section>
+
+<!-- ═══ 科別招生名額 ═══ -->
+<section class="section" id="departments" style="background:#fff;">
+  <div class="container">
+    <p class="sec-eyebrow">Quotas by Department</p>
+    <h2 class="sec-title">各科別招生名額</h2>
+    <p class="sec-lead">以下為日間部113學年度各科別一般生、原住民生、身障生、外籍生招生名額。</p>
+
+    <!-- 傳播學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#1a4d7a;">📡 傳播學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>廣告學科</td><td style="font-size:11px;color:#888;">20614</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>新聞學科</td><td style="font-size:11px;color:#888;">20615</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>廣播電視學科</td><td style="font-size:11px;color:#888;">20616</td><td class="quota">128</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>大眾傳播學科</td><td style="font-size:11px;color:#888;">20617</td><td class="quota">128</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>資訊傳播學科</td><td style="font-size:11px;color:#888;">20618</td><td class="quota">128</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>圖文傳播學科</td><td style="font-size:11px;color:#888;">20619</td><td class="quota">128</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 商管學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#1a5c3a;">💼 商管學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>經濟學科</td><td style="font-size:11px;color:#888;">20620</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+        <tr><td>會計學科</td><td style="font-size:11px;color:#888;">20621</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+        <tr><td>財政學科</td><td style="font-size:11px;color:#888;">20622</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+        <tr><td>運輸管理學科</td><td style="font-size:11px;color:#888;">20623</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+        <tr><td>財務金融學科</td><td style="font-size:11px;color:#888;">20624</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+        <tr><td>國際企業學科</td><td style="font-size:11px;color:#888;">20625</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">7</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 外語學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#5a2070;">🌐 外國語文學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>英文學科</td><td style="font-size:11px;color:#888;">20626</td><td class="quota">118</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">15</td></tr>
+        <tr><td>日本語文學科</td><td style="font-size:11px;color:#888;">20627</td><td class="quota">121</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">10</td></tr>
+        <tr><td>韓國語文學科</td><td style="font-size:11px;color:#888;">20628</td><td class="quota">120</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">10</td></tr>
+        <tr><td>西班牙語文學科</td><td style="font-size:11px;color:#888;">20629</td><td class="quota">124</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">8</td></tr>
+        <tr><td>法國語文學科</td><td style="font-size:11px;color:#888;">20630</td><td class="quota">124</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">8</td></tr>
+        <tr><td>德國語文學科</td><td style="font-size:11px;color:#888;">20631</td><td class="quota">124</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">8</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 設計學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#8a3a10;">🎨 設計學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>室內設計學科</td><td style="font-size:11px;color:#888;">20632</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>都市計畫學科</td><td style="font-size:11px;color:#888;">20686</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>景觀設計學科</td><td style="font-size:11px;color:#888;">20633</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>數位媒體設計學科</td><td style="font-size:11px;color:#888;">20634</td><td class="quota">129</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>工業設計學科</td><td style="font-size:11px;color:#888;">20635</td><td class="quota">127</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>視覺傳達設計學科</td><td style="font-size:11px;color:#888;">20636</td><td class="quota">128</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 理學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#1a5860;">🔭 理學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>天文暨宇宙學科 ⭐</td><td style="font-size:11px;color:#888;">20637</td><td class="quota">74</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">10</td></tr>
+        <tr><td>大氣科學科</td><td style="font-size:11px;color:#888;">20638</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>地球科學科</td><td style="font-size:11px;color:#888;">20639</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>光電科學科</td><td style="font-size:11px;color:#888;">20640</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>海洋科學科</td><td style="font-size:11px;color:#888;">20641</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>太空科學與工程學科</td><td style="font-size:11px;color:#888;">20685</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+      </tbody></table>
+      <div class="alert alert-warn" style="margin-top:8px;font-size:12px;"><span>⭐</span>天文暨宇宙學科：英文需達 <strong>14 級分</strong>，課程 70% 全英語授課。</div>
+    </div>
+
+    <!-- 國際與人文 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#4a2a08;">🌏 國際與人文學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>政治學科</td><td style="font-size:11px;color:#888;">20642</td><td class="quota">130</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>法律學科（司法組）</td><td style="font-size:11px;color:#888;">20643</td><td class="quota">42</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">2</td></tr>
+        <tr><td>法律學科（財經法組）</td><td style="font-size:11px;color:#888;">20644</td><td class="quota">42</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">2</td></tr>
+        <tr><td>法律學科（法學組）</td><td style="font-size:11px;color:#888;">20645</td><td class="quota">42</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">2</td></tr>
+        <tr><td>外交學科 ⭐</td><td style="font-size:11px;color:#888;">20646</td><td class="quota">120</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">10</td></tr>
+        <tr><td>地政事務學科</td><td style="font-size:11px;color:#888;">20647</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+        <tr><td>公共行政學科</td><td style="font-size:11px;color:#888;">20648</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">3</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 戲曲學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#702a50;">🎭 戲曲學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>戲劇學科</td><td style="font-size:11px;color:#888;">20649</td><td class="quota">110</td><td class="quota">(1)</td><td class="quota">0</td><td class="quota">12</td></tr>
+        <tr><td>舞蹈學科</td><td style="font-size:11px;color:#888;">20650</td><td class="quota">112</td><td class="quota">(1)</td><td class="quota">0</td><td class="quota">12</td></tr>
+        <tr><td>音樂學科</td><td style="font-size:11px;color:#888;">20651</td><td class="quota">112</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">12</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 工學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#2a3a5a;">⚙️ 工學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>建築科</td><td style="font-size:11px;color:#888;">20652</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>土木工程學科</td><td style="font-size:11px;color:#888;">20653</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>化學工程學科</td><td style="font-size:11px;color:#888;">20654</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>電機工程學科</td><td style="font-size:11px;color:#888;">20655</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>航空太空工程學科</td><td style="font-size:11px;color:#888;">20656</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>環境工程學科</td><td style="font-size:11px;color:#888;">20657</td><td class="quota">126</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+      </tbody></table>
+    </div>
+
+    <!-- 醫學院 -->
+    <div class="dept-section">
+      <div class="dept-header" style="background:#6a1818;">🏥 張誠景醫學院</div>
+      <table><thead><tr><th>科別</th><th>代碼</th><th style="text-align:center">一般生</th><th style="text-align:center">原住民</th><th style="text-align:center">身障</th><th style="text-align:center">外籍</th></tr></thead>
+      <tbody>
+        <tr><td>醫學科 ⭐</td><td style="font-size:11px;color:#888;">20658</td><td class="quota">70</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>藥學科 ⭐</td><td style="font-size:11px;color:#888;">20659</td><td class="quota">68</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>牙醫學科 ⭐</td><td style="font-size:11px;color:#888;">20660</td><td class="quota">70</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>護理學科</td><td style="font-size:11px;color:#888;">20661</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>公共衛生學科</td><td style="font-size:11px;color:#888;">20663</td><td class="quota">123</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>物理治療學科</td><td style="font-size:11px;color:#888;">20665</td><td class="quota">125</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>職能治療學科</td><td style="font-size:11px;color:#888;">20664</td><td class="quota">123</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>醫學生物技術暨檢驗學科</td><td style="font-size:11px;color:#888;">20666</td><td class="quota">124</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+        <tr><td>醫學影像暨放射科學科</td><td style="font-size:11px;color:#888;">20667</td><td class="quota">124</td><td class="quota">(1)</td><td class="quota">(1)</td><td class="quota">5</td></tr>
+      </tbody></table>
+      <div class="alert alert-red" style="margin-top:8px;font-size:12px;"><span>⭐</span>醫學科、藥學科、牙醫學科：英文、自然、數學須各達 <strong>14 級分</strong>以上。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ 錄取條件與比序 ═══ -->
+<section class="section" id="conditions">
+  <div class="container">
+    <p class="sec-eyebrow">Admission Criteria</p>
+    <h2 class="sec-title">各學院申請條件與成績比序</h2>
+    <p class="sec-lead">達條件且人數未超過名額者全額錄取；超額時依比序公式排名。</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:32px;">
+      <div class="cond-box"><h4>📡 傳播學院</h4><ul class="cond-list"><li>總級分 <strong>55 以上</strong>，英文 <strong>12 級分以上</strong></li><li>在校成績全校前 <strong>50%</strong></li><li>需到校面試</li></ul></div>
+      <div class="cond-box"><h4>💼 商管學院</h4><ul class="cond-list"><li>總級分 <strong>60 以上</strong>，英文 <strong>13 級分以上</strong></li><li>數學 <strong>不得低於 8 級分</strong></li><li>在校成績全校前 <strong>40%</strong></li><li>需到校面試；多數課程全英語授課</li></ul></div>
+      <div class="cond-box"><h4>🌐 外國語文學院</h4><ul class="cond-list"><li>總級分 <strong>60 以上</strong>，英文 <strong>14 級分以上</strong></li><li>在校成績全校前 <strong>50%</strong></li></ul></div>
+      <div class="cond-box"><h4>🎨 設計學院</h4><ul class="cond-list"><li>總級分 <strong>55 以上</strong>，英文 <strong>12 級分以上</strong></li><li>在校成績全校前 <strong>50%</strong></li><li>需到校面試</li></ul></div>
+      <div class="cond-box"><h4>🔭 理學院</h4><ul class="cond-list"><li>總級分 <strong>60 以上</strong>，英文 <strong>13 級分以上</strong></li><li>在校成績全校前 <strong>40%</strong></li><li>天文暨宇宙學科：英文須達 <strong>14 級分</strong></li></ul></div>
+      <div class="cond-box"><h4>🌏 國際與人文學院</h4><ul class="cond-list"><li>總級分 <strong>60 以上</strong></li><li>在校成績全校前 <strong>30%</strong>（最嚴格）</li><li>外交學科：英文須達 <strong>14 級分</strong></li><li>需到校面試</li></ul></div>
+      <div class="cond-box"><h4>🎭 戲曲學院</h4><ul class="cond-list"><li>總級分 <strong>55 以上</strong></li><li>在校成績全校前 <strong>50%</strong></li><li>需到校面試</li></ul></div>
+      <div class="cond-box"><h4>⚙️ 工學院</h4><ul class="cond-list"><li>總級分 <strong>60 以上</strong></li><li>自然、數學 <strong>12 級分以上</strong>（建築科）</li><li>在校成績全校前 <strong>40%</strong></li><li>建築科需到校面試</li></ul></div>
+      <div class="cond-box" style="border-top:3px solid #c04040;"><h4>🏥 張誠景醫學院 <span class="badge badge-red">最嚴格</span></h4><ul class="cond-list"><li>總級分 <strong>65 以上</strong></li><li>英文 <strong>13 級分以上</strong></li><li>醫學、藥學、牙醫：英文、自然、數學各 <strong>14 級分以上</strong></li><li>在校成績全校前 <strong>30%</strong></li><li>需到校面試</li></ul></div>
+    </div>
+
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:18px;color:var(--navy);margin-bottom:16px;">⚖️ 超額時成績比序公式</h3>
+    <div class="scoring-grid">
+      <div class="scoring-card"><div class="scoring-head">📡 傳播學院</div><div class="scoring-body">國文×1.0 ＋ 英文×2.0 ＋ 社會×1.0 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">💼 商管學院</div><div class="scoring-body">英文×2.0 ＋ 數學×1.5 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">🌐 外國語文學院</div><div class="scoring-body">英文×3.0 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">🎨 設計學院</div><div class="scoring-body">國文×1.0 ＋ 英文×2.0 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">🔭 理學院</div><div class="scoring-body">英文×1.5 ＋ 自然×1.5 ＋ 數學×1.5 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">🌏 國際與人文學院</div><div class="scoring-body">國文×1.0 ＋ 英文×2.0 ＋ 社會×2.0 ＋ 總級分×1.5</div></div>
+      <div class="scoring-card"><div class="scoring-head">🎭 戲曲學院</div><div class="scoring-body">國文×1.0 ＋ 英文×2.0 ＋ 社會×2.0 ＋ 總級分×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head">⚙️ 工學院</div><div class="scoring-body">英文×1.5 ＋ 自然×2.0 ＋ 數學×2.0</div></div>
+      <div class="scoring-card"><div class="scoring-head" style="background:#6a1818;">🏥 張誠景醫學院</div><div class="scoring-body">英文×2.0 ＋ 自然×3.0 ＋ 數學×2.0 ＋ 總級分×1.5</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 錄取流程 ═══ -->
+<section class="section" id="flow" style="background:#fff;">
+  <div class="container">
+    <p class="sec-eyebrow">Enrollment Flow</p>
+    <h2 class="sec-title">入學錄取完整流程</h2>
+    <p class="sec-lead">從報名到新生報到，完整六步驟。</p>
+    <div class="flow" style="margin-bottom:24px;">
+      <div class="flow-step"><div class="step-num">1</div><div class="step-label">參加學力測驗</div><div class="step-date">4/27–4/28</div></div>
+      <div class="flow-step"><div class="step-num">2</div><div class="step-label">取得成績單</div><div class="step-date">6/8 寄發</div></div>
+      <div class="flow-step"><div class="step-num">3</div><div class="step-label">報名申請入學</div><div class="step-date">6/4–6/10</div></div>
+      <div class="flow-step"><div class="step-num">4</div><div class="step-label">網路選填志願</div><div class="step-date">6/12–6/15</div></div>
+      <div class="flow-step"><div class="step-num">5</div><div class="step-label">到校面試</div><div class="step-date">6/26–6/28</div></div>
+      <div class="flow-step"><div class="step-num">6</div><div class="step-label">放榜 / 報到</div><div class="step-date">7/13 → 7/28</div></div>
+    </div>
+    <div class="alert alert-red"><span>🚨</span>第一階段錄取後若確定放棄，<strong>必須在 7/13–7/15 親自至教務處</strong>填寫放棄錄取單。放棄後無法再列入第二階段審查，請謹慎考量。</div>
+    <div class="alert alert-warn" style="margin-top:10px;"><span>💡</span>學力測驗成績<strong>限當年有效</strong>，且僅適用於本校相關事務。如需成績證明，請向教務處申請（每份 NT$100）。</div>
+  </div>
+</section>
+
+<script src="site-components.js"></script>
+<script>
+const subLinks = document.querySelectorAll('.sub-link');
+const secs = document.querySelectorAll('section[id]');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      subLinks.forEach(l=>l.classList.remove('active'));
+      const l = document.querySelector(`.sub-link[href="#${e.target.id}"]`);
+      if(l) l.classList.add('active');
+    }
+  });
+},{rootMargin:'-25% 0px -65% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

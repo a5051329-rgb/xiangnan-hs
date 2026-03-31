@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>科別介紹｜國立湘南高級中學</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* page header */
+.page-header{background:var(--navy);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 20% 60%,rgba(200,146,58,.1),transparent),radial-gradient(ellipse 60% 80% at 80% 20%,rgba(29,52,96,.5),transparent);}
+.page-header-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px;position:relative;}
+.page-header-title{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:var(--white);position:relative;}
+.page-header-sub{margin-top:10px;font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.06em;position:relative;}
+:root {
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --navy: #0e1c2f;
+  --navy2: #1a3050;
+  --gold: #c4882f;
+  --gold-lt: #e8b45a;
+  --gold-pale: #f8edd8;
+  --ink: #1e2b3a;
+  --muted: #7a8494;
+  --line: rgba(0,0,0,.08);
+
+  --c-comm:   #1a4d7a;
+  --c-biz:    #1a5c3a;
+  --c-lang:   #5a2070;
+  --c-design: #8a3a10;
+  --c-sci:    #1a5860;
+  --c-intl:   #4a2a08;
+  --c-drama:  #702a50;
+  --c-eng:    #2a3a5a;
+  --c-med:    #6a1818;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  min-height:100vh;
+}
+
+/* ── HEADER ── */
+.page-header{
+  background:var(--navy);
+  padding:36px 24px 28px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.page-header::after{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 80% at 50% 120%, rgba(196,136,47,.18), transparent);
+  pointer-events:none;
+}
+.header-eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-lt);opacity:.8;margin-bottom:10px;
+}
+.header-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(22px,4vw,36px);
+  font-weight:900;color:#fff;line-height:1.2;
+}
+.header-title span{color:var(--gold-lt);}
+.header-sub{
+  margin-top:10px;font-size:13px;
+  color:rgba(255,255,255,.45);letter-spacing:.06em;
+}
+
+/* ── FILTER BAR ── */
+.filter-wrap{
+  position:sticky;top:0;z-index:200;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 16px rgba(0,0,0,.07);
+}
+.filter-inner{
+  max-width:1100px;margin:0 auto;
+  padding:12px 20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.filter-label{
+  font-size:11px;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;white-space:nowrap;flex-shrink:0;
+}
+.filter-chips{
+  display:flex;gap:6px;flex-wrap:wrap;flex:1;
+}
+.chip{
+  padding:5px 14px;border-radius:100px;
+  font-size:12px;font-weight:500;cursor:pointer;
+  border:1.5px solid transparent;
+  background:var(--bg);color:var(--ink);
+  transition:all .18s;white-space:nowrap;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold);}
+.chip.active{background:var(--navy);color:var(--gold-lt);border-color:var(--navy);}
+
+.search-wrap{position:relative;flex-shrink:0;}
+.search-input{
+  padding:6px 12px 6px 32px;
+  border:1.5px solid var(--line);
+  border-radius:100px;
+  font-size:13px;font-family:'Noto Sans TC',sans-serif;
+  background:var(--bg);color:var(--ink);
+  width:180px;outline:none;
+  transition:border-color .18s;
+}
+.search-input:focus{border-color:var(--gold);}
+.search-icon{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:13px;pointer-events:none;
+}
+
+/* ── MAIN ── */
+.main{max-width:1100px;margin:0 auto;padding:32px 20px 60px;}
+
+/* ── COLLEGE GROUP ── */
+.college-group{margin-bottom:48px;}
+.college-header{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:20px;
+  padding-bottom:12px;
+  border-bottom:2px solid var(--line);
+}
+.college-dot{
+  width:14px;height:14px;border-radius:50%;flex-shrink:0;
+}
+.college-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:19px;font-weight:900;color:var(--navy);
+}
+.college-icon{font-size:20px;}
+.college-count{
+  margin-left:auto;
+  font-size:11px;letter-spacing:.08em;
+  color:var(--muted);font-family:'DM Mono',monospace;
+}
+
+/* ── CARD GRID ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(290px,1fr));
+  gap:16px;
+}
+
+/* ── DEPT CARD ── */
+.dept-card{
+  background:var(--surface);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+  transition:transform .2s, box-shadow .2s;
+  cursor:pointer;
+  display:flex;flex-direction:column;
+}
+.dept-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 28px rgba(0,0,0,.12);
+}
+.dept-card.hidden{display:none;}
+
+.card-stripe{
+  height:5px;
+}
+.card-body{padding:18px 18px 14px;}
+.card-dept{
+  font-size:16px;font-weight:700;
+  color:var(--ink);margin-bottom:6px;
+  line-height:1.3;
+}
+.card-tagline{
+  font-size:12px;color:var(--gold);
+  font-weight:600;letter-spacing:.04em;
+  margin-bottom:10px;
+}
+.card-desc{
+  font-size:13px;line-height:1.75;
+  color:#444;flex:1;
+}
+.card-footer{
+  padding:12px 18px 14px;
+  border-top:1px solid var(--line);
+  display:flex;gap:6px;flex-wrap:wrap;
+}
+.tag{
+  font-size:10px;padding:3px 9px;
+  border-radius:100px;font-weight:600;
+  letter-spacing:.03em;
+}
+.tag-career{background:#eef4ff;color:#2a4a8a;}
+.tag-skill{background:#fff4e6;color:#7a4a10;}
+.tag-lang{background:#f0faf0;color:#1a6a2a;}
+.tag-sci{background:#f0f8ff;color:#1a4a6a;}
+.tag-art{background:#fdf0ff;color:#5a1a7a;}
+
+/* ── EMPTY STATE ── */
+.empty{
+  text-align:center;padding:60px 20px;
+  color:var(--muted);font-size:14px;
+  display:none;
+}
+.empty.show{display:block;}
+
+/* ── BACK BUTTON ── */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:20px 20px 0;
+  padding:8px 16px;
+  background:var(--navy);color:var(--gold-lt);
+  border-radius:100px;font-size:12px;font-weight:600;
+  text-decoration:none;letter-spacing:.06em;
+  transition:opacity .18s;
+}
+.back-btn:hover{opacity:.8;}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(14,28,47,.7);
+  backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:var(--surface);
+  border-radius:18px;
+  max-width:600px;width:100%;
+  max-height:88vh;overflow-y:auto;
+  transform:translateY(20px);
+  transition:transform .25s;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-stripe{height:7px;border-radius:18px 18px 0 0;}
+.modal-head{padding:24px 26px 16px;}
+.modal-dept{
+  font-family:'Noto Serif TC',serif;
+  font-size:22px;font-weight:900;color:var(--navy);
+}
+.modal-college{
+  font-size:12px;letter-spacing:.08em;
+  color:var(--muted);margin-top:3px;
+}
+.modal-body{padding:0 26px 24px;}
+.modal-section{margin-bottom:18px;}
+.modal-section-title{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:8px;
+}
+.modal-text{font-size:14px;line-height:1.8;color:#333;}
+.modal-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.modal-close{
+  position:sticky;top:0;float:right;
+  margin:16px 20px 0 0;
+  width:32px;height:32px;
+  background:var(--bg);border-radius:50%;
+  border:none;cursor:pointer;
+  font-size:16px;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s;
+}
+.modal-close:hover{background:var(--line);}
+
+.meta-row{
+  display:flex;gap:16px;flex-wrap:wrap;
+  padding:12px 16px;
+  background:var(--bg);border-radius:10px;
+  margin-bottom:16px;
+}
+.meta-item{flex:1;min-width:80px;}
+.meta-k{font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:3px;}
+.meta-v{font-size:14px;font-weight:700;color:var(--navy);}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="page-header-eyebrow">Departments</p>
+  <h1 class="page-header-title">科別介紹</h1>
+  <p class="page-header-sub">9 學院・51 科別・點擊任一科別查看完整介紹</p>
+</div>
+
+
+<div class="page-header">
+  <div class="header-eyebrow">國立湘南高級中學 113學年度</div>
+  <h1 class="header-title">各學院<span>科別介紹</span></h1>
+  <p class="header-sub">點擊科別卡片查看詳細介紹 · 課程特色 · 未來出路</p>
+</div>
+
+<div class="filter-wrap">
+  <div class="filter-inner">
+    <span class="filter-label">學院篩選</span>
+    <div class="filter-chips">
+      <div class="chip active" data-filter="all">全部</div>
+      <div class="chip" data-filter="comm">傳播</div>
+      <div class="chip" data-filter="biz">商管</div>
+      <div class="chip" data-filter="lang">外語</div>
+      <div class="chip" data-filter="design">設計</div>
+      <div class="chip" data-filter="sci">理學</div>
+      <div class="chip" data-filter="intl">國際人文</div>
+      <div class="chip" data-filter="drama">戲曲</div>
+      <div class="chip" data-filter="eng">工學</div>
+      <div class="chip" data-filter="med">醫學</div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" type="text" placeholder="搜尋科別…" id="searchInput">
+    </div>
+  </div>
+</div>
+
+<div class="main" id="mainContent"></div>
+<div class="empty" id="emptyState">找不到符合的科別，請試試其他關鍵字。</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    <div class="modal-stripe" id="modalStripe"></div>
+    <div class="modal-head">
+      <div class="modal-dept" id="modalDept"></div>
+      <div class="modal-college" id="modalCollege"></div>
+    </div>
+    <div class="modal-body">
+      <div class="meta-row" id="modalMeta"></div>
+      <div class="modal-section">
+        <div class="modal-section-title">科別介紹</div>
+        <div class="modal-text" id="modalDesc"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">課程特色</div>
+        <div class="modal-text" id="modalCourse"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">未來出路</div>
+        <div class="modal-text" id="modalCareer"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">適合你如果…</div>
+        <div class="modal-text" id="modalFit"></div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">關鍵詞</div>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const COLLEGES = [
+  {
+    id:'comm', name:'傳播學院', icon:'📡', color:'#1a4d7a',
+    depts:[
+      {
+        name:'廣告學科', code:'20614', quota:126, years:'5年', abroad:'高三（1年）',
+        tagline:'創意 × 策略 × 品牌說服力',
+        shortDesc:'學習如何讓一個品牌深入人心，結合創意思維與市場策略，成為廣告世界的說故事人。',
+        desc:'廣告學科以「創意」與「策略」為雙核心，培養學生從消費者洞察出發，透過文案、視覺、媒體企劃等工具，打造有效的品牌傳播。學生將學習如何在數位時代整合各類媒介，讓品牌訊息精準觸達目標受眾。',
+        course:'廣告概論、消費者行為、文案寫作、品牌管理、數位行銷、廣告創意策略、媒體企劃、整合行銷傳播、市場調查實務。',
+        career:'廣告公司創意總監、品牌經理、數位行銷專員、媒體策略規劃師、公關顧問、內容行銷專家。',
+        fit:'喜歡天馬行空發想、對品牌故事有熱情、同時具備邏輯思維與創意表達能力的你。',
+        tags:['tag-career:廣告業','tag-skill:創意寫作','tag-skill:品牌策略','tag-career:數位行銷']
+      },
+      {
+        name:'新聞學科', code:'20615', quota:126, years:'5年', abroad:'高三（1年）',
+        tagline:'事實 × 深度 × 第四權守護者',
+        shortDesc:'在資訊爆炸時代，新聞人是真相的守護者。學習如何發掘故事、求證事實、以文字影像傳遞真相。',
+        desc:'新聞學科致力於培養具備新聞倫理、採訪技能與多媒體敘事能力的新時代記者。課程強調批判性思考與資料驗證，訓練學生在紙媒、電視、網路等各種平台都能精準報導。',
+        course:'新聞採訪與寫作、新聞倫理與法規、攝影採訪、電視新聞製播、調查報導、資料新聞學、國際新聞、媒體素養。',
+        career:'記者、編輯、媒體主播、調查記者、新媒體內容策展人、公關發言人、事實查核員。',
+        fit:'對社會議題充滿好奇、不怕追問到底、相信文字力量能改變社會的你。',
+        tags:['tag-career:媒體業','tag-skill:採訪寫作','tag-skill:媒體倫理','tag-sci:資料分析']
+      },
+      {
+        name:'大眾傳播學科', code:'20617', quota:128, years:'5年', abroad:'高三（1年）',
+        tagline:'全媒體視野 × 傳播理論基礎',
+        shortDesc:'橫跨電視、廣播、網路、社群等各類媒介，從宏觀視角理解傳播現象與媒體生態。',
+        desc:'大眾傳播學科提供最廣泛的傳播學基礎，從傳統四大媒體到新媒體生態，深入研究媒介與社會的互動關係。學生將建立完整的傳播理論框架，並透過多元實作培養跨媒介的內容產製能力。',
+        course:'傳播理論、媒介社會學、媒體產業分析、閱聽人研究、社群媒體策略、媒介融合、跨文化傳播、傳播研究方法。',
+        career:'媒體企劃、內容製作人、社群媒體經理、媒體研究員、傳播顧問、OTT平台內容策展。',
+        fit:'對媒體運作充滿好奇、希望從宏觀到微觀全面理解傳播世界的你。',
+        tags:['tag-career:媒體業','tag-skill:傳播理論','tag-skill:跨媒介製作','tag-career:內容策展']
+      },
+      {
+        name:'資訊傳播學科', code:'20618', quota:128, years:'5年', abroad:'高三（1年）',
+        tagline:'科技 × 傳播 × 數位內容創製',
+        shortDesc:'結合資訊科技與傳播知識，打造數位時代最搶手的「雙棲人才」。',
+        desc:'資訊傳播學科站在科技與媒體的交叉點，學生將同時習得程式設計、資料視覺化、網頁製作等技術能力，以及傳播理論與內容策劃的人文素養，培養數位轉型時代最需要的複合型人才。',
+        course:'網頁設計與開發、資料視覺化、多媒體設計、程式語言基礎、使用者介面設計、數位內容行銷、資訊架構、App開發入門。',
+        career:'UX/UI設計師、數位內容製作人、資訊設計師、網路媒體編輯、科技公司行銷企劃、數位策略顧問。',
+        fit:'既喜歡邏輯與程式，也熱愛視覺與創意表達，想成為跨界斜槓人才的你。',
+        tags:['tag-sci:程式開發','tag-skill:UI/UX','tag-career:科技業','tag-skill:數位設計']
+      },
+      {
+        name:'廣播電視學科', code:'20616', quota:128, years:'5年', abroad:'高三（1年）',
+        tagline:'鏡頭後的世界 × 影音敘事藝術',
+        shortDesc:'從節目企劃、拍攝剪輯到播出，深入電視與廣播產業的每個環節，打造全方位影音製作人。',
+        desc:'廣播電視學科提供完整的影音產製訓練，學生將在專業攝影棚與錄音室中實習，學習電視新聞製播、節目製作、廣播主持等核心技能。課程兼顧傳統電視廣播與新興串流平台，培養適應媒體轉型的實務人才。',
+        course:'電視節目製作、廣播製作實務、攝影技術、剪輯後製、聲音設計、節目企劃、直播技術、媒體經營管理。',
+        career:'電視節目製作人、導播、廣播主持人、影音製作公司創作者、串流平台內容製作、YouTuber/Podcaster。',
+        fit:'對影像與聲音充滿熱情、喜歡在幕前或幕後創作、夢想讓自己的作品被大眾看見的你。',
+        tags:['tag-skill:影音製作','tag-career:媒體業','tag-art:節目企劃','tag-skill:後製剪輯']
+      },
+      {
+        name:'圖文傳播學科', code:'20619', quota:128, years:'5年', abroad:'高三（1年）',
+        tagline:'印刷 × 出版 × 視覺文化設計',
+        shortDesc:'從書籍排版到包裝印刷，掌握紙本與數位出版的完整製程，成為視覺溝通的幕後推手。',
+        desc:'圖文傳播學科結合印刷科技與視覺設計，涵蓋出版流程、版面設計、色彩管理與數位印刷等專業知識。學生將深入了解從設計稿到成品的每個技術細節，培養跨越紙本與數位媒介的全面能力。',
+        course:'版面設計、印刷科技、色彩學、出版企劃、包裝設計、數位印刷、電子出版、影像處理、印後加工技術。',
+        career:'出版社編輯設計、印刷業技術主管、品牌視覺設計師、包裝設計師、廣告公司美術指導、自媒體內容創作者。',
+        fit:'兼具美感與技術思維、對「如何把設計變成實體」的製程充滿好奇的你。',
+        tags:['tag-skill:版面設計','tag-skill:印刷技術','tag-career:出版業','tag-art:視覺設計']
+      },
+    ]
+  },
+  {
+    id:'biz', name:'商管學院', icon:'💼', color:'#1a5c3a',
+    depts:[
+      {
+        name:'經濟學科', code:'20620', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'解讀世界運作規律的語言',
+        shortDesc:'從個人到國家，從市場到政策，經濟學是理解一切社會現象的底層邏輯。',
+        desc:'經濟學科訓練學生用量化工具與理論模型分析市場行為、政府政策與全球經濟趨勢。本科系重視數理分析能力，並大量使用英語授課，培養能在國際舞台上從事研究與實務的經濟人才。',
+        course:'個體經濟學、總體經濟學、統計學、計量經濟學、貨幣銀行學、國際貿易、公共財政、行為經濟學、數理經濟學。',
+        career:'中央銀行/政府研究員、金融機構經濟分析師、國際機構顧問、商業數據分析師、財經記者、學術研究。',
+        fit:'熱愛數學與邏輯推理、對全球財經新聞感興趣、想理解「為什麼物價會上漲」的你。',
+        tags:['tag-sci:數理分析','tag-career:金融業','tag-skill:政策研究','tag-lang:全英授課']
+      },
+      {
+        name:'會計學科', code:'20621', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'企業語言 × 財務透明度的守門人',
+        shortDesc:'會計是企業的語言，學習如何記錄、分析與呈現財務資訊，成為組織不可或缺的財務守護者。',
+        desc:'會計學科培養具備紮實財務會計、管理會計與審計能力的專業人才。學生將學習如何解讀財務報表、規劃稅務策略，並理解國際財務報導準則（IFRS）。課程也積極培養學生考取CPA等國際認證。',
+        course:'財務會計、成本會計、管理會計、審計學、稅務法規、財務報表分析、企業法律、國際會計準則、會計資訊系統。',
+        career:'公認會計師（CPA）、財務長（CFO）、審計師、稅務顧問、企業財務分析師、政府審計人員。',
+        fit:'做事細心、喜歡數字與邏輯、對財務管理有興趣、想要擁有高度就業保障的你。',
+        tags:['tag-sci:財務分析','tag-career:會計師事務所','tag-skill:CPA認證','tag-career:企業財務']
+      },
+      {
+        name:'財政學科', code:'20622', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'公共資源 × 稅收政策 × 政府治理',
+        shortDesc:'研究政府如何課稅、支出與分配資源，是連結經濟學與公共政策的重要橋樑。',
+        desc:'財政學科深入探討政府財政運作、租稅理論與公共支出政策，培養學生分析財政政策對經濟社會影響的能力。本科系畢業生是政府機關與國際組織的重要人才來源，也適合從事財稅業務與顧問工作。',
+        course:'財政學、租稅理論、公共預算、地方財政、社會保險、財政法、國際財政、政策評估方法。',
+        career:'財政部/稅務局公務員、財稅顧問、政府預算分析師、國際財政組織研究員、學術研究人員。',
+        fit:'關心社會公平正義、對政府政策運作有好奇心、喜歡研究「錢從哪裡來、用到哪裡去」的你。',
+        tags:['tag-career:公務員','tag-skill:稅務政策','tag-sci:政策分析','tag-career:財稅顧問']
+      },
+      {
+        name:'運輸管理學科', code:'20623', quota:126, years:'5年', abroad:'高四（1年）',
+        tagline:'讓世界高效移動的幕後推手',
+        shortDesc:'航空、海運、鐵路、物流——管理整個移動世界，是最具規模的系統工程。',
+        desc:'運輸管理學科是台灣唯一以「運輸系統」為核心的商管科系，涵蓋陸海空運、物流供應鏈與智慧運輸系統。學生將學習如何設計高效的運輸網絡、降低物流成本，並應對全球供應鏈挑戰。',
+        course:'運輸學概論、物流管理、航運管理、供應鏈管理、運輸計畫、鐵路與航空管理、智慧運輸、國際貿易實務。',
+        career:'航空公司管理、港口/貨運公司、物流業策略規劃、交通部官員、供應鏈顧問、智慧城市規劃師。',
+        fit:'對交通運輸、物流效率充滿興趣，喜歡思考「如何讓東西從A到B更快更省錢」的你。',
+        tags:['tag-career:航運業','tag-skill:物流管理','tag-sci:系統分析','tag-career:供應鏈']
+      },
+      {
+        name:'國際企業學科', code:'20625', quota:126, years:'5年', abroad:'高四（1年）',
+        tagline:'跨越國界的商業思維',
+        shortDesc:'在全球化浪潮中，學習如何帶領企業走出台灣、征戰國際市場。',
+        desc:'國際企業學科以全球視野培養跨國經營管理人才，課程大量以英語授課，並融入跨文化管理、國際行銷與全球供應鏈等核心主題。學生有豐富的海外交流與企業實習機會，畢業後可無縫接軌國際職場。',
+        course:'國際企業管理、跨文化溝通、國際行銷、全球供應鏈、外人直接投資、國際金融、新興市場研究、企業策略管理。',
+        career:'跨國企業管理職、外貿協會、國際業務拓展、海外市場開發、外商公司顧問、創業投資。',
+        fit:'嚮往在國際舞台工作、英語能力強、對不同文化充滿好奇、勇於挑戰新環境的你。',
+        tags:['tag-lang:英語授課','tag-career:跨國企業','tag-skill:跨文化管理','tag-career:外貿']
+      },
+      {
+        name:'財務金融學科', code:'20624', quota:126, years:'5年', abroad:'高四（1年）',
+        tagline:'資金流動 × 風險管理 × 投資智慧',
+        shortDesc:'從股票市場到衍生性商品，從個人理財到企業融資，掌握金融世界的運作規則。',
+        desc:'財務金融學科深入探討金融市場、投資理論與企業財務決策，以量化分析為核心工具。學生將研究股市、債市、外匯、衍生性商品等市場機制，並學習風險管理與資產配置策略，課程大量採用英語授課。',
+        course:'財務管理、投資學、金融市場、衍生性商品、公司金融、風險管理、金融科技、固定收益證券、行為財務學。',
+        career:'投資銀行、資產管理公司、證券分析師（CFA）、基金經理人、金融科技新創、企業財務規劃。',
+        fit:'對金融市場著迷、數學能力強、喜歡分析數據與預測趨勢、想在金融業闖出一番天地的你。',
+        tags:['tag-sci:量化分析','tag-career:投資銀行','tag-skill:CFA認證','tag-career:資產管理']
+      },
+    ]
+  },
+  {
+    id:'lang', name:'外國語文學院', icon:'🌐', color:'#5a2070',
+    depts:[
+      {
+        name:'英文學科', code:'20626', quota:118, years:'5年', abroad:'高三、四（2年）',
+        tagline:'英語世界的深度探索者',
+        shortDesc:'不只是語言工具，更是深入英語文學、文化與思想的學術旅程。',
+        desc:'英文學科以英語語言學、文學與文化研究為三大支柱。學生將精讀莎士比亞到當代小說，深入英美文化脈絡，並修習語言學理論與教學方法。高三、高四赴英語系國家留學兩年，英語實力突飛猛進。畢業門檻需達TOEIC 850分。',
+        course:'英國文學史、美國文學、語言學概論、英語教學法、翻譯實務、英語寫作、文學批評、莎士比亞專題。',
+        career:'英語教師/教授、翻譯口譯員、跨國企業英語專員、出版社編輯、外交部官員、文化機構顧問。',
+        fit:'英語能力出色、熱愛文學與文化、想在英語環境中深度浸泡兩年的你。',
+        tags:['tag-lang:英文','tag-career:教育業','tag-skill:翻譯口譯','tag-art:文學研究']
+      },
+      {
+        name:'日本語文學科', code:'20627', quota:121, years:'5年', abroad:'高三、四（2年）',
+        tagline:'日本語 × 文化 × 東亞視野',
+        shortDesc:'從日語零基礎到JLPT N1，同時深入日本文學、歷史與商業文化。',
+        desc:'日本語文學科提供系統性的日語語言訓練，從假名入門到N1檢定全程輔導。學生將赴日留學兩年，真實融入日本社會。課程同時涵蓋日本文學、歷史、流行文化與商業日語，培養能在台日交流各領域活躍的人才。',
+        course:'日語聽說讀寫、日本文學、日本史、商業日語、日語教學法、日本社會文化、翻譯實習、日語能力考試訓練。',
+        career:'日商企業管理職、日語導遊/翻譯、台日貿易業務、日語教師、動漫遊戲在地化翻譯、外交部日本事務。',
+        fit:'熱愛日本文化（不只是動漫！）、有耐心系統學習語言、嚮往赴日生活兩年的你。',
+        tags:['tag-lang:日語JLPT N1','tag-career:日商企業','tag-skill:翻譯','tag-career:教育業']
+      },
+      {
+        name:'韓國語文學科', code:'20628', quota:120, years:'5年', abroad:'高三、四（2年）',
+        tagline:'韓流背後的語言與文化深度',
+        shortDesc:'超越K-pop追星，深入韓語語言學與韓國政治、經濟、社會的全方位理解。',
+        desc:'韓國語文學科培養具備韓語高階能力與韓國研究深度的複合人才。學生赴韓留學兩年，目標取得TOPIK 5級認證。課程涵蓋韓語語言學、韓國現代文學、韓流產業分析與韓國商業實務，培養能在台韓交流各領域發揮的人才。',
+        course:'韓語語音學、韓語語法、韓國文學、韓國現代史、商業韓語、韓流產業研究、韓語翻譯實習、TOPIK考試輔導。',
+        career:'韓商企業、韓流娛樂產業、台韓貿易業務、韓語教師/翻譯、外交部韓國事務、遊戲/影視在地化。',
+        fit:'對韓語和韓國文化有深度熱情、願意在韓國深度生活兩年、目標TOPIK 5級的你。',
+        tags:['tag-lang:韓語TOPIK 5','tag-career:韓商企業','tag-skill:翻譯','tag-art:韓流產業']
+      },
+      {
+        name:'德國語文學科', code:'20631', quota:124, years:'5年', abroad:'高三、四（2年）',
+        tagline:'嚴謹思維 × 工程強國的語言鑰匙',
+        shortDesc:'德語是歐洲最多人使用的母語，也是哲學、工程、音樂的語言。打開中歐世界的大門。',
+        desc:'德國語文學科提供完整的德語語言訓練，目標歐洲語言共同參考架構B2認證，並赴德語系國家留學兩年。課程涵蓋德國哲學、文學、音樂與商業德語，讓學生在深厚人文基礎上，掌握進入歐洲職場的語言鑰匙。',
+        course:'德語語音語法、德語聽說讀寫、德國文學、德國哲學概論、商業德語、德語翻譯、德語地區文化、歐洲聯盟研究。',
+        career:'德商企業、歐盟機構、德語翻譯口譯、德語教師、德國留學深造、跨國工程公司、文化機構。',
+        fit:'對德國哲學、音樂或工程文化著迷、喜歡挑戰有難度的語言、嚮往德語世界的你。',
+        tags:['tag-lang:德語B2','tag-career:德商企業','tag-skill:翻譯','tag-career:歐盟機構']
+      },
+      {
+        name:'法國語文學科', code:'20630', quota:124, years:'5年', abroad:'高三、四（2年）',
+        tagline:'浪漫語言 × 外交語言 × 文化輸出大國',
+        shortDesc:'法語是聯合國六大官方語言之一，更是藝術、美食、時尚與外交的語言。',
+        desc:'法國語文學科以法語語言訓練為核心，目標歐洲語言共同參考架構B2認證。學生赴法語系國家留學兩年，課程融合法國文學、哲學、藝術史與國際法語外交，培養能在國際舞台上靈活運用法語的全方位人才。',
+        course:'法語語音語法、法語聽說讀寫、法國文學、法國藝術史、商業法語、法語翻譯、法語地區文化研究、法語教學法。',
+        career:'法商企業、聯合國/國際組織、法語翻譯口譯、法語教師、外交部法語事務、時尚/藝術產業。',
+        fit:'對法語的優雅著迷、憧憬巴黎生活、對藝術文化或外交工作有志向的你。',
+        tags:['tag-lang:法語B2','tag-career:國際組織','tag-skill:翻譯','tag-art:藝術文化']
+      },
+      {
+        name:'西班牙語文學科', code:'20629', quota:124, years:'5年', abroad:'高三、四（2年）',
+        tagline:'21個國家的母語 × 拉美熱情的語言',
+        shortDesc:'西班牙語是全球第二大母語，台灣新南向政策的重要語言，職涯前景寬廣。',
+        desc:'西班牙語文學科提供完整的西語語言訓練，目標歐洲語言共同參考架構B2認證，並赴西語系國家留學兩年。課程涵蓋西班牙與拉丁美洲的文學、歷史與商業實務，特別結合台灣新南向政策，培養具備西語能力的國際人才。',
+        course:'西語語音語法、西語聽說讀寫、西班牙文學、拉丁美洲研究、商業西語、西語翻譯、新南向市場研究、西語教學法。',
+        career:'西班牙語系企業、拉美市場業務開發、西語翻譯口譯、外交部拉美事務、西語教師、新南向企業。',
+        fit:'對西班牙或拉丁美洲文化充滿熱情、想掌握全球最廣泛使用語言之一、嚮往新南向發展的你。',
+        tags:['tag-lang:西語B2','tag-career:新南向企業','tag-skill:翻譯','tag-career:外交']
+      },
+    ]
+  },
+  {
+    id:'design', name:'設計學院', icon:'🎨', color:'#8a3a10',
+    depts:[
+      {
+        name:'室內設計學科', code:'20632', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'空間即詩篇 × 生活美學的創造者',
+        shortDesc:'從住宅到商業空間，設計讓人感到舒適、美麗與功能兼具的生活環境。',
+        desc:'室內設計學科培養具備空間美學、材料應用與工程構造知識的設計師。學生從手繪草圖到3D建模、從概念發想到施工監造，全程掌握室內設計流程。課程重視永續設計理念與人因工程，培養能在商業與住宅市場獨當一面的專業設計師。',
+        course:'設計概論、空間設計、建築材料學、工程圖學、3D建模、室內施工圖、照明設計、色彩計畫、商業空間設計。',
+        career:'室內設計師、空間規劃顧問、建築設計公司、商業空間設計、展場設計、舞台設計、房地產樣品屋設計。',
+        fit:'對生活空間充滿美感敏感度、喜歡動手做模型與圖面、想讓每個空間都成為藝術品的你。',
+        tags:['tag-art:空間設計','tag-skill:3D建模','tag-career:設計公司','tag-skill:施工圖']
+      },
+      {
+        name:'都市計畫學科', code:'20686', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'城市的建築師 × 規劃宜居未來',
+        shortDesc:'從都市更新到新市鎮開發，用規劃的力量讓城市更宜居、更永續、更有活力。',
+        desc:'都市計畫學科是設計與社會科學的跨域結合，學生將學習如何分析城市問題、設計土地使用計畫、規劃公共設施與交通系統。課程強調永續發展、社區參與與智慧城市概念，培養能在政府與私部門推動城市發展的規劃師。',
+        course:'都市計畫概論、土地使用規劃、都市設計、GIS地理資訊系統、環境影響評估、住宅政策、交通規劃、都市更新。',
+        career:'都市計畫技師、政府城鄉發展局、建設公司、顧問公司都市規劃師、國際城市發展組織、學術研究。',
+        fit:'關心城市議題（交通、住宅、環境）、喜歡跨領域思考、想用規劃改善人們生活的你。',
+        tags:['tag-sci:GIS地理資訊','tag-career:政府機關','tag-skill:都市規劃','tag-career:顧問公司']
+      },
+      {
+        name:'景觀設計學科', code:'20633', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'大地為畫布 × 人與自然的和解設計',
+        shortDesc:'公園、校園、生態廊道——景觀設計師用植物與地形，創造人與自然共生的美好場所。',
+        desc:'景觀設計學科結合藝術美學、生態科學與環境工程，培養能設計戶外空間的景觀建築師。從社區公園到濱水廊道、從校園綠化到自然復育，學生將學習如何以植物、地形、水景創造可持續的美麗環境。',
+        course:'景觀設計概論、植物學、基地分析、景觀工程、生態規劃、水土保持、歷史園林、景觀施工圖、環境心理學。',
+        career:'景觀建築師、景觀設計顧問公司、公共工程局、生態工程公司、國家公園管理處、景觀施工監造。',
+        fit:'熱愛自然與戶外環境、喜歡將設計與生態結合、希望讓城市多一點綠意的你。',
+        tags:['tag-art:景觀設計','tag-sci:生態科學','tag-career:公共工程','tag-skill:環境規劃']
+      },
+      {
+        name:'數位媒體設計學科', code:'20634', quota:129, years:'5年', abroad:'高四（1年）',
+        tagline:'動態影像 × 互動設計 × 數位藝術前沿',
+        shortDesc:'遊戲、動畫、互動裝置、虛擬實境——數位媒體設計是創意科技最璀璨的交匯點。',
+        desc:'數位媒體設計學科站在藝術與科技的最前沿，訓練學生掌握動態影像製作、遊戲設計、互動介面、AR/VR體驗設計等數位創作技能。課程鼓勵實驗精神，強調從概念到原型的完整設計思維，培養引領數位文化的創作者。',
+        course:'動態設計、遊戲設計概論、使用者介面設計、3D動畫、互動程式設計、擴增實境、虛擬實境、數位藝術、創意編碼。',
+        career:'遊戲美術/設計師、動態設計師、UX/UI設計師、互動裝置藝術家、VR/AR內容創作者、科技公司創意總監。',
+        fit:'對數位創作充滿熱情、想在藝術與程式之間自由穿梭、喜歡探索科技與創意邊界的你。',
+        tags:['tag-art:數位藝術','tag-sci:程式設計','tag-career:遊戲產業','tag-skill:UX/UI']
+      },
+      {
+        name:'工業設計學科', code:'20635', quota:127, years:'5年', abroad:'高四（1年）',
+        tagline:'改變日常生活的產品創造者',
+        shortDesc:'每一件好產品背後都有工業設計師——從人因分析到美學造型，讓生活更美好、更有效率。',
+        desc:'工業設計學科培養具備造型美學、材料應用、工程結構與使用者研究能力的產品設計師。學生將從概念草圖、模型製作到原型測試，完整經歷產品設計流程，並學習永續設計與服務設計的當代議題。',
+        course:'工業設計概論、產品造型設計、材料與製程、人因工程、設計思考、CAD/CAM、原型製作、產品語義學、永續設計。',
+        career:'產品設計師、品牌自有產品研發、科技公司硬體設計、顧問公司設計師、醫療器材設計、自行創業。',
+        fit:'動手能力強、對日常物品的「為何這樣設計」充滿好奇、想創造出被千萬人使用的產品的你。',
+        tags:['tag-art:產品設計','tag-sci:人因工程','tag-skill:CAD建模','tag-career:製造業']
+      },
+      {
+        name:'視覺傳達設計學科', code:'20636', quota:128, years:'5年', abroad:'高四（1年）',
+        tagline:'用視覺說話 × 設計即溝通',
+        shortDesc:'Logo、海報、品牌識別、書籍封面——視覺傳達設計師讓每個視覺接觸點都說對的話。',
+        desc:'視覺傳達設計學科是設計學院中最「溝通導向」的科系，訓練學生透過字體、色彩、圖像、排版等視覺元素，精準傳達訊息與情感。課程涵蓋品牌識別設計、廣告視覺、出版設計與互動視覺，培養能在廣告、出版與品牌領域發光的設計師。',
+        course:'視覺設計概論、字體設計、品牌識別設計、廣告視覺創意、圖像設計、排版學、動態視覺、出版設計、設計史。',
+        career:'視覺設計師、品牌設計顧問、廣告公司美術指導、出版社設計總監、自媒體創作者、插畫家。',
+        fit:'有獨特的視覺美感、喜歡研究字體與版面、相信「好設計會說話」的你。',
+        tags:['tag-art:視覺設計','tag-skill:品牌設計','tag-career:廣告業','tag-skill:字體排版']
+      },
+    ]
+  },
+  {
+    id:'sci', name:'理學院', icon:'🔭', color:'#1a5860',
+    depts:[
+      {
+        name:'天文暨宇宙學科', code:'20637', quota:74, years:'6年', abroad:'高三～五（3年）',
+        tagline:'仰望星空 × 探索宇宙的終極奧秘',
+        shortDesc:'黑洞、暗物質、宇宙起源——修業6年、留學3年、70%全英語授課，為頂尖天文科學家培訓路徑。',
+        desc:'天文暨宇宙學科是理學院旗艦科系，招生名額僅74人。學生將修習6年（含3年留學），課程全程70%以英語授課，深入宇宙學理論、觀測天文學、天體物理與太空任務設計。畢業生多赴國際頂尖機構攻讀博士或從事太空研究。英文學力測驗須達14級分。',
+        course:'普通物理、微積分、天文學概論、宇宙學、觀測天文學、天體物理、電磁學、量子力學、太空科學、科學程式設計。',
+        career:'天文研究員、太空總署（NASA/ESA）研究員、大學教授、太空科技公司、國家天文台、科學傳播。',
+        fit:'英文能力頂尖（14級分）、對宇宙充滿終極好奇、願意投入6年刻苦研習的科學夢想家。',
+        tags:['tag-sci:天文物理','tag-lang:全英授課70%','tag-career:學術研究','tag-sci:太空科技']
+      },
+      {
+        name:'大氣科學科', code:'20638', quota:125, years:'5年', abroad:'高三、四（2年）',
+        tagline:'預測明天 × 理解氣候危機',
+        shortDesc:'從颱風預報到氣候變遷，大氣科學家是地球的健康守護者。',
+        desc:'大氣科學科培養能分析大氣現象、建立氣象預報模式與研究氣候變遷的科學家。學生將深入學習熱力學、流體力學與電腦模擬，並操作實際氣象觀測儀器。在氣候危機升溫的時代，大氣科學人才需求持續上升。',
+        course:'大氣熱力學、大氣動力學、天氣分析、數值天氣預報、氣候學、大氣化學、衛星氣象、氣候變遷科學。',
+        career:'中央氣象署氣象預報員、氣候研究員、環境顧問公司、航空公司氣象分析師、國際氣候組織、學術研究。',
+        fit:'對天氣現象充滿好奇、數理能力強、關心氣候變遷議題、想用科學守護地球的你。',
+        tags:['tag-sci:氣候科學','tag-career:中央氣象署','tag-sci:數值模擬','tag-career:環境顧問']
+      },
+      {
+        name:'地球科學科', code:'20639', quota:125, years:'5年', abroad:'高三、四（2年）',
+        tagline:'傾聽大地的聲音 × 地質奧秘探索',
+        shortDesc:'地震、火山、礦脈、板塊運動——地球科學家解讀這顆星球46億年的故事。',
+        desc:'地球科學科涵蓋地質學、地球物理、海洋地質與行星科學，培養能深入地球內部探索的科學家。台灣位於地震帶，地球科學人才在防災、資源勘探、環境調查等領域有重要貢獻。學生將進行野外實察與實驗室分析雙軌訓練。',
+        course:'地質學、礦物學、岩石學、地球物理、地形學、地層學、地震學、地球化學、野外調查實習。',
+        career:'地質調查所研究員、地震防災專家、石油/礦業公司地質師、工程地質顧問、國家公園地質解說員、學術研究。',
+        fit:'熱愛野外踏查、對地震和地質現象充滿好奇、想了解地球如何運作的你。',
+        tags:['tag-sci:地質學','tag-career:政府研究所','tag-skill:野外調查','tag-career:資源勘探']
+      },
+      {
+        name:'光電科學科', code:'20640', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'光的科學 × 半導體時代的核心技術',
+        shortDesc:'LED、雷射、光纖、太陽能電池——光電科技是台灣最重要的科技產業之一。',
+        desc:'光電科學科是台灣高科技產業的重要人才搖籃，深入研究光學、光電元件、半導體技術與量子光學。學生將在實驗室中操作雷射系統、光學儀器，並學習光電產品的設計與製程，課程與台灣光電產業需求高度連結。',
+        course:'普通物理、光學、電磁學、量子力學、半導體物理、光電元件、雷射物理、光纖通訊、薄膜技術。',
+        career:'半導體公司光電工程師、面板廠研發、太陽能產業、光學儀器公司、醫療光電設備、學術研究。',
+        fit:'物理和數學成績優秀、對半導體與光電產業充滿興趣、想投身台灣科技業的你。',
+        tags:['tag-sci:半導體','tag-career:科技業','tag-sci:量子光學','tag-career:光電產業']
+      },
+      {
+        name:'海洋科學科', code:'20641', quota:125, years:'5年', abroad:'高三、四（2年）',
+        tagline:'深海的秘密 × 藍色地球的守護者',
+        shortDesc:'海洋覆蓋地球71%，卻有95%尚未被人類探索。海洋科學家是這片藍色疆域的先驅。',
+        desc:'海洋科學科涵蓋物理海洋、化學海洋、生物海洋與海洋地質四大領域，培養具備跨域視野的海洋科學家。學生將進行研究船實習、水下調查與海洋實驗，台灣四面環海的地理優勢為海洋研究提供絕佳環境。',
+        course:'海洋學概論、海洋物理、海洋化學、海洋生物、海洋地質、海洋氣象、海洋儀器、珊瑚礁生態、海洋污染。',
+        career:'海洋研究院研究員、漁業署、海洋國家公園、環保署海洋污染防治、海事工程顧問、水下考古、學術研究。',
+        fit:'熱愛大海與海洋生物、對海洋環境保育充滿使命感、不怕暈船出海實習的你。',
+        tags:['tag-sci:海洋生態','tag-career:政府研究院','tag-skill:海洋調查','tag-career:環境保育']
+      },
+      {
+        name:'太空科學與工程學科', code:'20685', quota:125, years:'5年', abroad:'高三、四（2年）',
+        tagline:'下一個太空時代 × 工程與科學的邊疆',
+        shortDesc:'衛星、火箭、太空任務設計——台灣航太產業崛起，太空人才正是時候。',
+        desc:'太空科學與工程學科結合物理學基礎與航太工程應用，培養能設計衛星、分析太空環境與參與太空任務的人才。隨著台灣積極發展太空科技產業，本科系與國家太空中心及航太廠商有密切的產學合作，是最具前景的新興科系之一。',
+        course:'軌道力學、衛星系統設計、推進系統、航太材料、太空環境、遙測技術、太空任務設計、航空動力學。',
+        career:'國家太空中心、航太公司（台灣太空）、衛星遙測分析、國防科技研究院、航空公司、國際太空機構。',
+        fit:'對火箭和衛星充滿夢想、物理數學能力強、想站在台灣航太產業最前端的你。',
+        tags:['tag-sci:航太工程','tag-career:太空科技','tag-sci:衛星系統','tag-career:國防科研']
+      },
+    ]
+  },
+  {
+    id:'intl', name:'國際與人文學院', icon:'🌏', color:'#4a2a08',
+    depts:[
+      {
+        name:'政治學科', code:'20642', quota:130, years:'5年', abroad:'高三、四（2年）',
+        tagline:'權力、制度與民主的深度探索',
+        shortDesc:'了解國家如何運作、政治制度如何影響生活，培養分析政治現象的學術與實務能力。',
+        desc:'政治學科以民主理論、比較政治與國際關係為三大主軸，培養具備批判思維與政策分析能力的人才。學生將深入研究台灣政治、東亞區域政治與全球治理，並在留學期間親身體驗不同的政治文化。',
+        course:'政治學概論、比較政府、國際關係、民主理論、選舉研究、政策分析、公民社會、台灣政治、政治思想史。',
+        career:'政府機關公務員、立法助理/委員、智庫研究員、NGO倡議工作者、外交官、媒體政治評論、學術研究。',
+        fit:'關心政治與社會議題、善於辯論與分析、想理解「權力如何運作」並積極參與公共事務的你。',
+        tags:['tag-career:公務員','tag-skill:政策分析','tag-career:NGO','tag-career:外交官']
+      },
+      {
+        name:'法律學科（司法組）', code:'20643', quota:42, years:'5年', abroad:'高四（1年）',
+        tagline:'正義的守護者 × 法庭上的攻防藝術',
+        shortDesc:'深入刑事、民事程序法，以成為法官、檢察官或律師為目標的司法實務訓練路徑。',
+        desc:'法律學科司法組以訴訟法學為核心，培養具備紮實法學基礎與法庭實務能力的司法人才。課程從民法、刑法等基礎法學出發，深入訴訟程序、證據法、司法制度與法律倫理，以司法官考試與律師考試為重要里程碑。招生名額僅42名，競爭激烈。',
+        course:'民法、刑法、民事訴訟法、刑事訴訟法、憲法、行政法、商事法、證據法、法律倫理、模擬法庭。',
+        career:'法官、檢察官、律師（司法官特考/律師高考）、法律扶助基金會、政府法制單位、企業法務。',
+        fit:'邏輯思辨能力強、正義感強烈、不怕大量記誦、以通過司法官考試為奮鬥目標的你。',
+        tags:['tag-career:法官檢察官','tag-career:律師','tag-skill:訴訟法','tag-skill:司法官考試']
+      },
+      {
+        name:'法律學科（財經法組）', code:'20644', quota:42, years:'5年', abroad:'高四（1年）',
+        tagline:'法律 × 商業 × 金融監管的交叉點',
+        shortDesc:'結合商業與法律，成為企業購併、金融監管、智慧財產權的專業法律顧問。',
+        desc:'財經法組聚焦企業法律環境，涵蓋公司法、證券交易法、智慧財產權、金融監理等領域。課程融合法學與財務管理知識，培養能在企業法務、金融機構合規或商業訴訟領域發揮的複合型法律人才。',
+        course:'公司法、證券交易法、智慧財產權法、金融法規、競爭法、國際商事仲裁、企業併購法、商事法。',
+        career:'企業法務長（CLO）、金融機構法遵部門、智財事務所、法律顧問公司、投資銀行法律顧問、律師。',
+        fit:'對商業與金融有興趣、想成為企業的法律守門人、喜歡在法律與商業之間尋找解方的你。',
+        tags:['tag-career:企業法務','tag-career:金融法遵','tag-skill:公司法','tag-career:律師']
+      },
+      {
+        name:'法律學科（法學組）', code:'20645', quota:42, years:'5年', abroad:'高四（1年）',
+        tagline:'法律思想 × 人權理論 × 法學研究深度',
+        shortDesc:'從法哲學到人權理論，以學術研究與法學深度為志業的法律學者培育路徑。',
+        desc:'法學組以法學理論、法律哲學與比較法為核心，培養具備深厚學術根基的法律研究者。學生將廣泛接觸法律史、人權法、比較憲法等前沿議題，適合有志赴國內外法學院攻讀碩博士、或以學術研究為志業的學生。',
+        course:'法理學、法律哲學、比較憲法、人權法、法律史、國際人權法、法社會學、比較法制度、法學研究方法。',
+        career:'大學法律系教授、法學研究員、國際人權組織、憲法法庭研究員、法律改革智庫、國際法律顧問。',
+        fit:'對法律的哲學基礎充滿興趣、有學術研究志向、善於抽象思考與長篇論述的你。',
+        tags:['tag-career:學術研究','tag-skill:法學理論','tag-career:人權組織','tag-skill:比較法']
+      },
+      {
+        name:'外交學科', code:'20646', quota:120, years:'5年', abroad:'高三、四（2年）',
+        tagline:'台灣走向世界的最前線',
+        shortDesc:'代表國家、折衝樽俎——外交官是台灣在國際社會的發言人與守護者。',
+        desc:'外交學科以國際關係理論、外交實務與語言能力為核心，培養能在外交部、國際組織與跨國機構任職的外交人才。學生英文須達14級分，留學兩年深化國際視野，課程涵蓋談判技巧、國際法、外交史與公共外交。',
+        course:'外交學概論、國際法、外交史、國際談判、公共外交、國際組織、外交語言訓練（英語+第二外語）、台灣外交政策。',
+        career:'外交部外交官（外交特考）、國際組織職員、跨國企業公共關係、智庫研究員、外交事務媒體記者。',
+        fit:'英語能力頂尖（14級分）、關心台灣國際地位、善於溝通協商、對外交實務充滿熱情的你。',
+        tags:['tag-career:外交官','tag-career:國際組織','tag-lang:外交語言','tag-skill:國際談判']
+      },
+      {
+        name:'地政事務學科', code:'20647', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'土地正義 × 不動產市場的專業守門人',
+        shortDesc:'土地登記、都市地價、不動產估價——地政人才是土地制度與房市秩序的專業維護者。',
+        desc:'地政事務學科是台灣唯一以「土地行政與不動產市場」為核心的科系，培養具備地政法規、不動產估價、地理資訊系統與都市計畫知識的地政士。畢業生是政府地政局、不動產業者的重要人才來源，也是地政士考試的主力。',
+        course:'土地法、地政學、不動產估價、地籍測量、土地利用、都市地政、地政資訊系統、不動產投資分析、土地開發。',
+        career:'地政士（地政士考試）、政府地政局、不動產估價師、建設公司土地開發、不動產投資顧問、銀行不動產鑑估。',
+        fit:'對土地制度與房地產市場有興趣、做事嚴謹細心、想擁有地政士專業執照的你。',
+        tags:['tag-career:地政士','tag-career:不動產業','tag-skill:土地法規','tag-sci:GIS地理資訊']
+      },
+      {
+        name:'公共行政學科', code:'20648', quota:125, years:'5年', abroad:'高四（1年）',
+        tagline:'讓政府更有效率 × 公共政策的設計師',
+        shortDesc:'研究政府組織如何運作、公共政策如何制定，培養讓公共部門更好的改革推手。',
+        desc:'公共行政學科以政府管理、公共政策與行政法為三大核心，培養能在政府機關、非營利組織與國際組織任職的公共管理人才。課程強調實證研究方法與政策評估，以公務員高考、行政學研究為重要發展方向。',
+        course:'公共行政概論、組織理論、公共政策、行政法、人事行政、財務行政、電子化政府、政策評估、比較行政。',
+        career:'政府機關公務員（高考三級）、縣市政府政策幕僚、非營利組織管理、智庫政策研究員、學術研究。',
+        fit:'有服務社會的公共使命感、對政策制定過程充滿好奇、以通過高考進入政府服務為目標的你。',
+        tags:['tag-career:公務員','tag-skill:政策分析','tag-career:NGO管理','tag-skill:行政法規']
+      },
+    ]
+  },
+  {
+    id:'drama', name:'戲曲學院', icon:'🎭', color:'#702a50',
+    depts:[
+      {
+        name:'音樂學科', code:'20651', quota:112, years:'5年', abroad:'高三、四（2年）',
+        tagline:'音符是靈魂的語言 × 音樂人的全方位培育',
+        shortDesc:'從演奏技巧到音樂理論、從音樂史到音樂創作，成為有深度的專業音樂人。',
+        desc:'音樂學科提供全面的音樂教育，涵蓋聲樂、鋼琴、弦樂、管樂等演奏主修，以及音樂理論、作曲、指揮與音樂史等學術課程。學生赴歐美音樂重鎮留學兩年，深化演奏技藝與音樂文化素養。入學面試為核心篩選條件。',
+        course:'主修演奏、樂理、視唱聽寫、音樂史、和聲學、對位法、作曲、室內樂、管絃樂團、音樂教學法。',
+        career:'演奏家、音樂教師（中小學/音樂班/大學）、樂團成員、作曲家、音樂製作人、音樂廳節目策劃。',
+        fit:'具備紮實音樂基礎訓練、對音樂有高度熱情與天份、願意投入大量練習時間的你。',
+        tags:['tag-art:音樂演奏','tag-career:演奏家','tag-career:音樂教師','tag-art:音樂創作']
+      },
+      {
+        name:'戲劇學科', code:'20649', quota:110, years:'5年', abroad:'高三、四（2年）',
+        tagline:'說故事的人 × 劇場藝術的全方位實踐者',
+        shortDesc:'從肢體訓練到文本分析、從表演到導演、從舞台設計到劇本創作，探索人類表達的終極形式。',
+        desc:'戲劇學科以劇場實踐為核心，涵蓋表演訓練、導演學、劇本創作、舞台設計與劇場理論。學生赴歐美劇場重鎮留學兩年，浸泡在多元的劇場生態中。每學期都有實際製作演出，是高強度的創作訓練。面試為主要篩選條件。',
+        course:'表演訓練、肢體技巧、導演學、劇本創作、戲劇文學、舞台設計、服裝設計、劇場史、即興表演、戲劇治療。',
+        career:'劇場演員/導演、影視演員、劇本創作者、舞台設計師、戲劇治療師、表演藝術教師、劇場節目策劃。',
+        fit:'對表演藝術充滿熱情與勇氣、敢於在舞台上展現自我、對人性有深度好奇的你。',
+        tags:['tag-art:劇場表演','tag-career:演員導演','tag-art:劇本創作','tag-career:藝術教育']
+      },
+      {
+        name:'舞蹈學科', code:'20650', quota:112, years:'5年', abroad:'高三、四（2年）',
+        tagline:'身體即語言 × 動作創造意義',
+        shortDesc:'從芭蕾到當代舞、從民族舞蹈到舞蹈編創，以身體為媒介，探索生命最純粹的表達。',
+        desc:'舞蹈學科提供多元舞種訓練，涵蓋芭蕾、現代舞、當代舞、民族舞蹈與舞蹈創作。學生赴歐美舞蹈重鎮留學兩年，深化技術與藝術表現力。課程同時包含舞蹈解剖學、運動傷害防護與舞蹈教學法，培養身心健全的全方位舞者。',
+        course:'芭蕾技巧、現代舞技巧、當代舞、舞蹈編創、民族舞蹈、舞蹈解剖學、舞蹈史、舞蹈教學法、舞蹈治療入門。',
+        career:'職業舞者、舞蹈教師（中小學/舞蹈班）、編舞家、舞蹈治療師、舞蹈藝術節策劃、藝術行政。',
+        fit:'具備紮實舞蹈基礎、熱愛用身體表達情感、身體素質優秀、對舞蹈藝術有深厚熱情的你。',
+        tags:['tag-art:舞蹈表演','tag-career:職業舞者','tag-career:舞蹈教師','tag-art:編舞創作']
+      },
+    ]
+  },
+  {
+    id:'eng', name:'工學院', icon:'⚙️', color:'#2a3a5a',
+    depts:[
+      {
+        name:'建築科', code:'20652', quota:126, years:'6年', abroad:'高三～五（3年）',
+        tagline:'空間的詩人 × 城市的創造者',
+        shortDesc:'修業6年、留學3年，建築師培育的最完整路徑，從結構工程到建築美學全面養成。',
+        desc:'建築科是工學院旗艦科系，修業年限長達6年，含3年留學，培養具備建築設計、結構工程與都市設計能力的建築師。課程從手繪製圖到BIM建築資訊模型，從建築史到當代永續建築，強調藝術與工程的完美整合。自然、數學須達12級分。',
+        course:'建築設計、建築史、構造與材料、結構學、環境控制、都市設計、建築法規、BIM數位建築、景觀建築。',
+        career:'建築師（建築師高考）、都市設計師、室內設計師、建設公司設計主管、政府公共工程局、學術研究。',
+        fit:'兼具藝術美感與理工思維、對空間設計充滿熱情、願意投入6年高強度學習的你。',
+        tags:['tag-art:建築設計','tag-sci:結構工程','tag-career:建築師','tag-skill:BIM']
+      },
+      {
+        name:'土木工程學科', code:'20653', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'建造世界的工程師 × 基礎建設的守護者',
+        shortDesc:'橋樑、隧道、捷運、水壩——土木工程師用鋼筋混凝土建造文明的骨架。',
+        desc:'土木工程學科培養具備結構、大地、水利、交通與施工管理能力的全方位土木工程師。課程從材料力學到有限元素分析，從施工技術到專案管理，強調與台灣基礎建設需求的緊密連結，也積極培養學生考取土木技師執照。',
+        course:'材料力學、結構力學、大地工程、流體力學、鋼筋混凝土設計、鋼結構設計、施工管理、交通工程、防災工程。',
+        career:'土木技師、工程顧問公司、營造廠工程師、政府公共工程局、高鐵/捷運工程、防災技術研究。',
+        fit:'數理能力強、對大型工程充滿崇敬感、喜歡解決真實世界的工程問題的你。',
+        tags:['tag-sci:結構工程','tag-career:土木技師','tag-career:公共工程','tag-skill:施工管理']
+      },
+      {
+        name:'化學工程學科', code:'20654', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'分子尺度的工程師 × 改變材料世界',
+        shortDesc:'石化、製藥、半導體、新材料——化工工程師在分子層級設計改變世界的製程。',
+        desc:'化學工程學科以反應工程、質量傳送與程序設計為核心，培養能設計和優化化學製程的工程師。台灣石化與半導體產業是化工人才的重要就業市場，課程也積極涵蓋綠色化工、生醫材料等新興領域。',
+        course:'化工熱力學、反應工程、質量傳送、程序設計、高分子工程、觸媒工程、分離技術、化工安全、綠色化工。',
+        career:'石化業製程工程師、半導體廠化工工程師、製藥公司研發、材料公司、環保工程顧問、化工技師。',
+        fit:'化學和數學能力出色、喜歡用工程解決化學問題、對製程設計與材料創新充滿熱情的你。',
+        tags:['tag-sci:化工製程','tag-career:石化半導體','tag-sci:材料工程','tag-career:製藥業']
+      },
+      {
+        name:'電機工程學科', code:'20655', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'驅動現代文明的核心技術',
+        shortDesc:'AI晶片、電動車、再生能源、通訊系統——電機工程是當代科技最廣泛的基礎。',
+        desc:'電機工程學科是工程學院中就業市場最廣、薪資最具競爭力的科系之一。課程涵蓋電路分析、訊號處理、電力系統、通訊與控制等核心領域，並積極整合人工智慧、電動車與再生能源等新興應用，培養引領台灣電機產業的頂尖人才。',
+        course:'電路學、電子學、訊號與系統、電磁學、微處理機、電力系統、通訊工程、控制系統、人工智慧應用。',
+        career:'台積電/聯發科等半導體企業、台電工程師、通訊公司、電動車產業、工業自動化、嵌入式系統工程師。',
+        fit:'物理和數學能力頂尖、對電子電路充滿好奇、想投身台灣最具競爭力科技產業的你。',
+        tags:['tag-sci:電子電路','tag-career:半導體業','tag-sci:AI應用','tag-career:電力工程']
+      },
+      {
+        name:'航空太空工程學科', code:'20656', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'翱翔天際 × 飛向宇宙的工程使命',
+        shortDesc:'飛機設計、無人機、火箭推進——航太工程師讓人類不斷突破重力的邊界。',
+        desc:'航空太空工程學科培養具備流體力學、結構力學、推進系統與飛行控制知識的航太工程師。課程結合風洞實驗與飛行模擬，學生也積極參與無人機設計競賽與衛星開發計畫，是台灣航太產業崛起的重要人才搖籃。',
+        course:'航空動力學、流體力學、結構力學、推進系統、飛行控制、複合材料、航空電子、太空任務設計、飛行模擬。',
+        career:'漢翔航空/中科院、民航局、無人機公司、航太顧問、國防科技研究院、國際航空公司、太空科技公司。',
+        fit:'從小仰望天空充滿飛行夢想、物理力學能力優秀、想讓台灣在航太領域留下足跡的你。',
+        tags:['tag-sci:流體力學','tag-career:航太工業','tag-sci:無人機技術','tag-career:國防科研']
+      },
+      {
+        name:'環境工程學科', code:'20657', quota:126, years:'5年', abroad:'高三、四（2年）',
+        tagline:'守護地球的工程師 × 永續未來的實踐者',
+        shortDesc:'廢水處理、空氣污染防治、廢棄物管理——環境工程師用技術解決最迫切的地球危機。',
+        desc:'環境工程學科以水污染、空氣污染、廢棄物管理與土壤復育為核心，培養能運用工程技術解決環境問題的專業人才。在氣候危機升溫、ESG意識抬頭的時代，環境工程師的需求持續增長，課程也積極整合碳捕捉與循環經濟等新興議題。',
+        course:'環境化學、水污染控制、空氣污染防治、廢棄物工程、土壤與地下水污染、環境影響評估、水資源工程、碳管理。',
+        career:'環保署/各縣市環保局、環境顧問公司、污水處理廠、廢棄物管理公司、ESG永續顧問、學術研究。',
+        fit:'對環境保護充滿使命感、想用工程技術改善污染問題、相信永續發展是人類最重要課題的你。',
+        tags:['tag-sci:環境科學','tag-career:環保署','tag-skill:環境評估','tag-career:永續顧問']
+      },
+    ]
+  },
+  {
+    id:'med', name:'張誠景醫學院', icon:'🏥', color:'#6a1818',
+    depts:[
+      {
+        name:'醫學科', code:'20658', quota:70, years:'7年', abroad:'高三～五（3年）',
+        tagline:'守護生命 × 醫術仁心的最高殿堂',
+        shortDesc:'台灣最難進入的科系之一，修業7年，培養具備臨床能力與人文素養的醫師。英文、自然、數學須達14級分。',
+        desc:'醫學科是本校最具挑戰性的科系，修業年限7年，含3年留學。學生需在學力測驗中英文、自然、數學三科均達14級分，且在校成績須為全校前30%。課程從基礎醫學到臨床見習實習，培養能獨立行醫並持續自我精進的全方位醫師。',
+        course:'解剖學、生理學、生化學、病理學、藥理學、微生物學、內科學、外科學、小兒科、婦產科、臨床見習、臨床實習。',
+        career:'醫師（醫師執照考試）、各科主治醫師、醫學研究員、公共衛生醫師、國際醫療志工、醫院行政主管。',
+        fit:'英文、自然、數學頂尖（各14級分）、在校前30%、對醫學充滿熱情且願意承受高強度學習壓力的你。',
+        tags:['tag-career:醫師','tag-sci:生命科學','tag-career:醫學研究','tag-sci:臨床醫學']
+      },
+      {
+        name:'藥學科', code:'20659', quota:68, years:'6年', abroad:'高三～五（3年）',
+        tagline:'藥物的科學 × 安全用藥的守護者',
+        shortDesc:'從藥物研發到調劑諮詢，藥師是醫療體系中保障用藥安全的關鍵角色。英文、自然、數學須達14級分。',
+        desc:'藥學科修業6年，培養具備藥物科學、藥理學與臨床藥學能力的藥師。學生將從藥物的化學結構出發，深入學習藥物作用機制、藥物動力學與新藥研發流程，並在醫院、藥局實習，以取得藥師執照為核心目標。',
+        course:'藥物化學、藥理學、藥物動力學、臨床藥學、藥局實務、新藥研發、中草藥學、藥事法規、醫院藥學實習。',
+        career:'醫院藥師、社區藥局藥師、製藥公司研發/品保、食品藥物管理署、臨床試驗研究員、藥學教授。',
+        fit:'對藥物科學充滿好奇、化學能力頂尖（14級分）、想成為醫療體系用藥安全守護者的你。',
+        tags:['tag-career:藥師','tag-sci:藥物研發','tag-career:製藥業','tag-sci:臨床藥學']
+      },
+      {
+        name:'牙醫學科', code:'20660', quota:70, years:'6年', abroad:'高三～五（3年）',
+        tagline:'口腔健康的守護者 × 精密工藝的醫療藝術',
+        shortDesc:'牙醫結合醫學科學與手工藝術，守護每個人的口腔健康與美麗笑容。英文、自然、數學須達14級分。',
+        desc:'牙醫學科修業6年，培養具備基礎醫學知識與口腔診療技能的牙醫師。課程從口腔解剖學、牙髓病學到贗復學，強調臨床操作技能的精密訓練。台灣牙醫師薪資優渥，自行開業機會高，是最具職業保障的醫療科系之一。',
+        course:'口腔解剖學、牙髓病學、牙周病學、齒顎矯正、贗復學、口腔外科、小兒牙科、口腔放射線學、臨床實習。',
+        career:'牙醫師（牙醫師執照考試）、自行開業牙醫診所、醫院口腔外科、軍陣牙科、牙醫學術研究、口腔衛生教育推廣。',
+        fit:'手眼協調能力優秀、細心有耐心、對口腔健康有熱情、想擁有高度職業自主性的你。',
+        tags:['tag-career:牙醫師','tag-sci:口腔醫學','tag-career:自行開業','tag-sci:臨床操作']
+      },
+      {
+        name:'護理學科', code:'20661', quota:125, years:'6年', abroad:'高三、四（2年）',
+        tagline:'臨床最前線的守護天使 × 全人照護的實踐者',
+        shortDesc:'護理師是醫療體系最直接守護病人的專業人員，結合科學知識與人文關懷。',
+        desc:'護理學科修業6年，培養具備臨床照護能力、批判性思維與護理研究素養的護理師。學生將在醫院各科病房、急診、加護病房進行充分實習，以通過護理師國家考試為目標。課程也積極培養進階護理實務（APN）能力。',
+        course:'基本護理學、內外科護理、婦兒護理、精神科護理、急重症護理、社區護理、護理研究、護理倫理、臨床實習。',
+        career:'醫院護理師（各科病房/急診/加護）、社區護理師、學校護理師、公衛護理師、護理教師、護理管理師。',
+        fit:'有愛心與使命感、不怕面對病痛與壓力、想以直接照護守護病人生命的你。',
+        tags:['tag-career:護理師','tag-sci:臨床護理','tag-career:公衛護理','tag-skill:急重症照護']
+      },
+      {
+        name:'公共衛生學科', code:'20663', quota:123, years:'5年', abroad:'高三、四（2年）',
+        tagline:'守護群體健康 × 預防勝於治療',
+        shortDesc:'不治療個人、而是預防整個社區生病——公衛人用流行病學與政策改善全民健康。',
+        desc:'公共衛生學科以流行病學、衛生統計與健康政策為核心，培養能從群體層次分析疾病、設計預防介入措施的公衛人才。COVID-19疫情讓全球看見公衛人才的重要性，本科系畢業生是疾管署、衛福部與國際衛生組織的重要人才來源。',
+        course:'流行病學、生物統計學、環境衛生、衛生政策、健康促進、衛生教育、國際衛生、食品安全、疾病監測。',
+        career:'疾管署/衛福部公衛師、地方政府衛生局、WHO/國際衛生組織、醫院感染管制師、學術研究員。',
+        fit:'關心全民健康、對疾病防治有使命感、統計分析能力強、想在政策層次改善社會健康的你。',
+        tags:['tag-sci:流行病學','tag-career:疾管署','tag-career:國際衛生組織','tag-sci:衛生統計']
+      },
+      {
+        name:'物理治療學科', code:'20665', quota:125, years:'5年', abroad:'高三、四（2年）',
+        tagline:'讓身體重新動起來 × 復健醫療的核心專業',
+        shortDesc:'運動傷害、中風復健、骨科術後——物理治療師用徒手技術與運動訓練幫助患者恢復功能。',
+        desc:'物理治療學科培養具備肌肉骨骼、神經與心肺系統評估與治療能力的物理治療師。課程結合解剖學、運動科學與臨床推理，強調以科學證據為基礎的徒手治療與運動介入，學生將在醫院、診所與社區完成大量臨床實習。',
+        course:'解剖學、生理學、肌肉骨骼物理治療、神經物理治療、心肺物理治療、運動科學、徒手治療、電療、臨床實習。',
+        career:'醫院物理治療師、物理治療所、運動防護員、運動隊物理治療師、老人安養中心、物理治療學術研究。',
+        fit:'體力好、動手能力強、對人體運動學充滿好奇、想幫助病人重新站起來的你。',
+        tags:['tag-career:物理治療師','tag-sci:運動科學','tag-career:醫院診所','tag-skill:徒手治療']
+      },
+      {
+        name:'職能治療學科', code:'20664', quota:123, years:'5年', abroad:'高三、四（2年）',
+        tagline:'讓生活重新有意義 × 全人功能的復能者',
+        shortDesc:'幫助因疾病、受傷或身心障礙而失去生活功能的人，重新參與日常生活、工作與休閒。',
+        desc:'職能治療學科以「職能」（有意義的日常活動）為核心，培養能評估並改善患者生活功能的治療師。服務對象涵蓋兒童發展障礙、腦傷中風、精神疾患與老年族群，課程強調活動分析、環境改造與輔具應用等實務技能。',
+        course:'解剖學、生理學、職能治療概論、活動分析、兒童職能治療、精神科職能治療、神經復健、輔具學、臨床實習。',
+        career:'醫院職能治療師、早療機構、精神醫療機構、特殊學校、長照機構、社區職能治療、輔具評估師。',
+        fit:'有同理心與創意、善於觀察生活細節、想幫助不同族群恢復有意義生活的你。',
+        tags:['tag-career:職能治療師','tag-sci:復健醫學','tag-career:早療機構','tag-skill:輔具評估']
+      },
+      {
+        name:'醫學生物技術暨檢驗學科', code:'20666', quota:124, years:'5年', abroad:'高三、四（2年）',
+        tagline:'精準醫療 × 實驗室是診斷的核心',
+        shortDesc:'血液、病理、微生物——醫學檢驗師在實驗室中提供醫師最關鍵的診斷依據。',
+        desc:'醫學生物技術暨檢驗學科結合分子生物學、微生物學與臨床檢驗技術，培養能在醫院檢驗科、病理實驗室及生技公司任職的醫事檢驗師。隨著精準醫療、基因定序與液態切片等新技術崛起，本科系人才需求持續增長。',
+        course:'臨床化學、臨床微生物學、臨床血液學、病理組織學、分子診斷、免疫學、輸血醫學、臨床實習。',
+        career:'醫院醫事檢驗師、病理實驗室、生技公司研發、食品藥物管理署檢驗、衛生局檢驗人員、學術研究。',
+        fit:'喜歡在實驗室精密操作、對分子生物與病理診斷充滿興趣、願意成為醫療診斷幕後功臣的你。',
+        tags:['tag-sci:分子生物','tag-career:醫事檢驗師','tag-career:生技公司','tag-sci:精準醫療']
+      },
+      {
+        name:'醫學影像暨放射科學科', code:'20667', quota:124, years:'5年', abroad:'高三、四（2年）',
+        tagline:'看見看不見的 × 影像診斷的科技先驅',
+        shortDesc:'X光、CT、MRI、核醫——放射師讓醫師能「看見」身體內部，是現代醫療不可或缺的眼睛。',
+        desc:'醫學影像暨放射科學科培養能操作各類醫學影像設備、執行放射治療的放射師。課程涵蓋放射物理、解剖學、各類影像原理（X光、超音波、MRI、核醫）與放射腫瘤治療，以取得放射師國家考試執照為核心目標。',
+        course:'放射物理學、解剖學、X光攝影、電腦斷層、磁振造影、核子醫學、超音波技術、放射腫瘤學、臨床實習。',
+        career:'醫院放射師、放射腫瘤治療師、醫療影像設備公司、醫學影像軟體公司、核醫技術師、學術研究。',
+        fit:'對高科技醫療設備充滿好奇、物理能力強、想在醫療第一線操作尖端影像科技的你。',
+        tags:['tag-career:放射師','tag-sci:醫學影像','tag-career:放射腫瘤','tag-sci:核子醫學']
+      },
+    ]
+  },
+];
+
+// ── BUILD & RENDER ──
+function buildCards(){
+  const container = document.getElementById('mainContent');
+  container.innerHTML = '';
+  COLLEGES.forEach(college => {
+    const group = document.createElement('div');
+    group.className = 'college-group';
+    group.dataset.college = college.id;
+
+    const header = document.createElement('div');
+    header.className = 'college-header';
+    header.innerHTML = `
+      <div class="college-dot" style="background:${college.color}"></div>
+      <span class="college-icon">${college.icon}</span>
+      <span class="college-name">${college.name}</span>
+      <span class="college-count">${college.depts.length} 個科別</span>
+    `;
+    group.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'cards-grid';
+
+    college.depts.forEach(dept => {
+      const card = document.createElement('div');
+      card.className = 'dept-card';
+      card.dataset.college = college.id;
+      card.dataset.name = dept.name;
+
+      const tagHTML = dept.tags.map(t => {
+        const [cls, label] = t.split(':');
+        return `<span class="tag ${cls}">${label}</span>`;
+      }).join('');
+
+      card.innerHTML = `
+        <div class="card-stripe" style="background:${college.color}"></div>
+        <div class="card-body">
+          <div class="card-dept">${dept.name}</div>
+          <div class="card-tagline">${dept.tagline}</div>
+          <div class="card-desc">${dept.shortDesc}</div>
+        </div>
+        <div class="card-footer">${tagHTML}</div>
+      `;
+      card.addEventListener('click', () => openModal(dept, college));
+      grid.appendChild(card);
+    });
+
+    group.appendChild(grid);
+    container.appendChild(group);
+  });
+}
+
+// ── FILTER ──
+let activeFilter = 'all';
+let searchTerm = '';
+
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeFilter = chip.dataset.filter;
+    applyFilter();
+  });
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value.trim().toLowerCase();
+  applyFilter();
+});
+
+function applyFilter(){
+  let anyVisible = false;
+  document.querySelectorAll('.college-group').forEach(group => {
+    const collegeId = group.dataset.college;
+    let groupVisible = false;
+    group.querySelectorAll('.dept-card').forEach(card => {
+      const matchCollege = activeFilter === 'all' || card.dataset.college === activeFilter;
+      const matchSearch  = !searchTerm || card.dataset.name.includes(searchTerm) ||
+                           card.querySelector('.card-tagline').textContent.toLowerCase().includes(searchTerm) ||
+                           card.querySelector('.card-desc').textContent.toLowerCase().includes(searchTerm);
+      const show = matchCollege && matchSearch;
+      card.classList.toggle('hidden', !show);
+      if(show){ groupVisible = true; anyVisible = true; }
+    });
+    group.style.display = groupVisible ? '' : 'none';
+  });
+  document.getElementById('emptyState').classList.toggle('show', !anyVisible);
+}
+
+// ── MODAL ──
+function openModal(dept, college){
+  document.getElementById('modalStripe').style.background = college.color;
+  document.getElementById('modalDept').textContent = dept.name;
+  document.getElementById('modalCollege').textContent = `${college.icon} ${college.name}`;
+  document.getElementById('modalDesc').textContent = dept.desc;
+  document.getElementById('modalCourse').textContent = dept.course;
+  document.getElementById('modalCareer').textContent = dept.career;
+  document.getElementById('modalFit').textContent = dept.fit;
+  document.getElementById('modalMeta').innerHTML = `
+    <div class="meta-item"><div class="meta-k">日間修業</div><div class="meta-v">${dept.years}</div></div>
+    <div class="meta-item"><div class="meta-k">招生名額</div><div class="meta-v">${dept.quota} 人</div></div>
+    <div class="meta-item"><div class="meta-k">留學年度</div><div class="meta-v">${dept.abroad}</div></div>
+    <div class="meta-item"><div class="meta-k">科別代碼</div><div class="meta-v">${dept.code}</div></div>
+  `;
+  const tagsEl = document.getElementById('modalTags');
+  tagsEl.innerHTML = dept.tags.map(t => {
+    const [cls, label] = t.split(':');
+    return `<span class="tag ${cls}">${label}</span>`;
+  }).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e){
+  if(e.target === document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModalBtn(); });
+
+buildCards();
+</script>
+
+<script src="site-components.js"></script>
+</body>
+</html>

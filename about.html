@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>學校介紹｜國立湘南高級中學</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  background:var(--navy);
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  padding:80px 24px 60px;
+}
+
+/* geometric grid lines */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,146,58,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,146,58,.06) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+/* glow orbs */
+.hero-orb{
+  position:absolute;border-radius:50%;
+  pointer-events:none;filter:blur(90px);
+}
+.orb-1{width:500px;height:500px;background:rgba(200,146,58,.12);top:-80px;left:-100px;}
+.orb-2{width:400px;height:400px;background:rgba(29,52,96,.6);bottom:-60px;right:-60px;}
+.orb-3{width:300px;height:300px;background:rgba(200,146,58,.07);bottom:80px;left:30%;}
+
+.hero-badge{
+  position:relative;
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(200,146,58,.4);
+  color:var(--gold-lt);
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  padding:7px 20px;border-radius:100px;
+  margin-bottom:32px;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--gold);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+
+.hero-school{
+  position:relative;
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(13px,2vw,15px);
+  letter-spacing:.35em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);
+  margin-bottom:16px;
+  animation:fadeUp .6s .1s ease both;
+}
+
+.hero-title{
+  position:relative;
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(36px,8vw,88px);
+  font-weight:900;
+  line-height:1.05;
+  color:var(--white);
+  letter-spacing:-.01em;
+  margin-bottom:20px;
+  animation:fadeUp .6s .15s ease both;
+}
+.hero-title .accent{
+  color:var(--gold-lt);
+  font-style:italic;
+  font-family:'Cormorant Garamond',serif;
+}
+
+.hero-divider{
+  position:relative;
+  width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:0 auto 28px;
+  animation:fadeUp .6s .2s ease both;
+}
+
+.hero-desc{
+  position:relative;
+  max-width:560px;
+  font-size:clamp(14px,2vw,16px);
+  line-height:1.85;
+  color:rgba(255,255,255,.55);
+  margin-bottom:48px;
+  animation:fadeUp .6s .25s ease both;
+}
+
+.hero-stats{
+  position:relative;
+  display:flex;gap:0;flex-wrap:wrap;justify-content:center;
+  animation:fadeUp .6s .3s ease both;
+}
+.stat-item{
+  padding:20px 36px;
+  border:1px solid rgba(255,255,255,.08);
+  text-align:center;
+}
+.stat-item:first-child{border-radius:12px 0 0 12px;}
+.stat-item:last-child{border-radius:0 12px 12px 0;}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,44px);
+  font-weight:600;
+  color:var(--gold-lt);
+  line-height:1;
+}
+.stat-label{
+  font-size:11px;letter-spacing:.1em;
+  color:rgba(255,255,255,.4);
+  margin-top:6px;text-transform:uppercase;
+}
+
+.scroll-cue{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,.3);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;animation:fadeUp .8s .5s ease both;
+}
+.scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);
+  animation:scrollLine 2s infinite;
+}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@media(max-width:600px){.stat-item{padding:16px 20px;}.hero-stats{flex-direction:column;gap:1px;}.stat-item:first-child{border-radius:12px 12px 0 0;}.stat-item:last-child{border-radius:0 0 12px 12px;}}
+
+/* ─── NAV ─── */
+.sticky-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
+}
+.nav-inner{
+  max-width:1080px;margin:0 auto;
+  display:flex;align-items:center;
+  padding:0 24px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar{display:none;}
+.nav-link{
+  padding:16px 18px;
+  font-size:13px;font-weight:500;
+  color:var(--muted);
+  text-decoration:none;white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all .18s;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-link:hover{color:var(--gold);}
+.nav-link.active{color:var(--navy);border-bottom-color:var(--gold);}
+
+/* ─── SECTION COMMON ─── */
+.section{padding:88px 0 72px;border-bottom:1px solid var(--line);}
+.section:last-child{border-bottom:none;}
+.container{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+.sec-eyebrow{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:12px;
+}
+.sec-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(24px,4vw,38px);
+  font-weight:900;color:var(--navy);
+  line-height:1.2;margin-bottom:20px;
+}
+.sec-lead{
+  font-size:16px;line-height:1.9;
+  color:#555;max-width:680px;
+}
+
+/* ─── ABOUT ─── */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:start;
+  margin-top:48px;
+}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}}
+
+.about-text p{
+  font-size:15px;line-height:1.95;color:#444;
+  margin-bottom:20px;
+}
+.about-text p:last-child{margin-bottom:0;}
+
+.about-sidebar{display:flex;flex-direction:column;gap:16px;}
+
+.info-block{
+  background:var(--white);
+  border-radius:14px;padding:20px 22px;
+  box-shadow:0 2px 16px rgba(0,0,0,.06);
+  border-left:4px solid var(--gold);
+}
+.info-block-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px;
+}
+.info-block-val{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;font-weight:700;color:var(--navy);
+  line-height:1.3;
+}
+.info-block-note{
+  font-size:12px;color:var(--muted);margin-top:4px;
+}
+
+/* ─── HISTORY ─── */
+.history-section{background:var(--navy);}
+.history-section .sec-eyebrow{color:var(--gold-lt);}
+.history-section .sec-title{color:var(--white);}
+.history-section .sec-lead{color:rgba(255,255,255,.55);}
+
+.timeline-h{
+  margin-top:56px;
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 60px 1fr;
+  gap:0;
+}
+.tl-center-line{
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;
+}
+.tl-center-line::before{
+  content:'';position:absolute;
+  top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(200,146,58,.2));
+}
+.tl-dot-h{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--gold);
+  border:3px solid var(--navy);
+  box-shadow:0 0 0 3px rgba(200,146,58,.3);
+  position:relative;z-index:1;
+  margin-top:20px;flex-shrink:0;
+}
+
+.tl-left,.tl-right{display:flex;flex-direction:column;gap:40px;}
+.tl-left{text-align:right;padding-right:28px;}
+.tl-right{text-align:left;padding-left:28px;}
+
+.tl-event{padding-top:12px;}
+.tl-year{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:600;
+  color:var(--gold-lt);line-height:1;
+  margin-bottom:4px;
+}
+.tl-event-title{
+  font-size:14px;font-weight:700;
+  color:var(--white);margin-bottom:4px;
+}
+.tl-event-desc{
+  font-size:12px;line-height:1.7;
+  color:rgba(255,255,255,.45);
+}
+.tl-spacer{height:40px;}
+
+@media(max-width:700px){
+  .timeline-h{grid-template-columns:1fr;gap:0;}
+  .tl-center-line{display:none;}
+  .tl-left,.tl-right{text-align:left;padding:0;gap:24px;}
+  .tl-left{margin-bottom:24px;}
+  .tl-event{padding-left:20px;border-left:3px solid var(--gold);}
+}
+
+/* ─── COLLEGES ─── */
+.colleges-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+  margin-top:48px;
+}
+.college-card{
+  background:var(--white);
+  border-radius:14px;
+  padding:22px 20px;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  transition:transform .2s, box-shadow .2s;
+  position:relative;overflow:hidden;
+}
+.college-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;
+  height:4px;
+}
+.college-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.1);}
+.college-icon-lg{font-size:28px;margin-bottom:12px;}
+.college-card-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:16px;font-weight:700;
+  color:var(--navy);margin-bottom:8px;
+}
+.college-card-depts{
+  font-size:12px;color:var(--muted);
+  line-height:1.7;
+}
+.college-card-count{
+  margin-top:12px;
+  display:inline-block;
+  font-size:10px;letter-spacing:.1em;
+  padding:3px 10px;border-radius:100px;
+  font-weight:700;
+}
+
+/* ─── FEATURES ─── */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px;
+  margin-top:48px;
+}
+.feature-card{
+  background:var(--white);
+  border-radius:16px;
+  padding:28px 26px;
+  box-shadow:0 2px 16px rgba(0,0,0,.06);
+  position:relative;overflow:hidden;
+}
+.feature-card::after{
+  content:'';
+  position:absolute;bottom:-20px;right:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(200,146,58,.06);
+}
+.feature-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:600;
+  color:var(--gold-pale);
+  line-height:1;margin-bottom:8px;
+}
+.feature-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:17px;font-weight:700;
+  color:var(--navy);margin-bottom:10px;
+}
+.feature-desc{
+  font-size:13px;line-height:1.85;color:#555;
+}
+
+/* ─── ABROAD ─── */
+.abroad-section{background:var(--navy2);}
+.abroad-section .sec-eyebrow{color:var(--gold-lt);}
+.abroad-section .sec-title{color:var(--white);}
+.abroad-section .sec-lead{color:rgba(255,255,255,.5);}
+
+.abroad-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-top:48px;
+}
+.abroad-grid > [style*="grid-column"]{
+  grid-column: 1 / -1;
+}
+.abroad-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  padding:24px 22px;
+  transition:background .2s, transform .2s;
+}
+.abroad-card:hover{
+  background:rgba(255,255,255,.09);
+  transform:translateY(-2px);
+}
+.abroad-college{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold-lt);margin-bottom:10px;font-weight:700;
+}
+.abroad-detail{
+  font-size:14px;font-weight:600;color:var(--white);
+  margin-bottom:6px;
+}
+.abroad-note{
+  font-size:12px;line-height:1.65;
+  color:rgba(255,255,255,.45);
+}
+
+/* ─── CAMPUS LIFE ─── */
+.life-section{}
+.life-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:48px;
+}
+@media(max-width:640px){.life-grid{grid-template-columns:1fr;}}
+
+.life-card{
+  background:var(--white);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 2px 14px rgba(0,0,0,.07);
+}
+.life-card-header{
+  padding:28px 26px 20px;
+  position:relative;overflow:hidden;
+}
+.life-card-icon{font-size:32px;margin-bottom:12px;display:block;}
+.life-card-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;font-weight:700;
+  color:var(--white);
+}
+.life-card-body{
+  padding:20px 26px 24px;
+  font-size:13px;line-height:1.85;color:#444;
+}
+
+.life-card:nth-child(1) .life-card-header{background:linear-gradient(135deg,#1a3060,#0d1f42);}
+.life-card:nth-child(2) .life-card-header{background:linear-gradient(135deg,#1a5c3a,#0d3020);}
+.life-card:nth-child(3) .life-card-header{background:linear-gradient(135deg,#6a1818,#420a0a);}
+.life-card:nth-child(4) .life-card-header{background:linear-gradient(135deg,#5a2060,#320a40);}
+
+/* ─── REQUIREMENTS ─── */
+.req-section{}
+.req-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin-top:48px;
+}
+@media(max-width:640px){.req-grid{grid-template-columns:1fr;}}
+
+.req-card{
+  background:var(--white);
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 2px 14px rgba(0,0,0,.06);
+}
+.req-card-head{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--line);
+}
+.req-icon{font-size:20px;}
+.req-card-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:16px;font-weight:700;color:var(--navy);
+}
+.req-list{list-style:none;}
+.req-list li{
+  font-size:13px;line-height:1.8;color:#444;
+  padding:5px 0 5px 18px;
+  position:relative;
+  border-bottom:1px dashed rgba(0,0,0,.06);
+}
+.req-list li:last-child{border-bottom:none;}
+.req-list li::before{
+  content:'▸';position:absolute;left:0;
+  color:var(--gold);font-size:11px;top:7px;
+}
+
+/* ─── GRADUATION ─── */
+.grad-section{background:var(--navy);}
+.grad-section .sec-eyebrow{color:var(--gold-lt);}
+.grad-section .sec-title{color:var(--white);}
+.grad-section .sec-lead{color:rgba(255,255,255,.5);}
+
+.grad-table-wrap{margin-top:48px;overflow-x:auto;}
+.grad-table{
+  width:100%;border-collapse:collapse;
+  background:rgba(255,255,255,.04);
+  border-radius:14px;overflow:hidden;
+  font-size:13px;
+}
+.grad-table th{
+  background:rgba(200,146,58,.2);
+  color:var(--gold-lt);
+  padding:12px 16px;text-align:left;
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  font-weight:700;
+}
+.grad-table td{
+  padding:13px 16px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  color:rgba(255,255,255,.75);
+  vertical-align:top;
+}
+.grad-table tr:last-child td{border-bottom:none;}
+.grad-table tr:hover td{background:rgba(255,255,255,.04);}
+.grad-tag{
+  display:inline-block;
+  background:rgba(200,146,58,.2);
+  color:var(--gold-lt);
+  font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:100px;
+  letter-spacing:.05em;
+}
+
+@media(max-width:640px){
+  .principal-row{
+    grid-template-columns:40px 1fr !important;
+    grid-template-rows:auto auto !important;
+  }
+  .principal-row > div:nth-child(3){
+    grid-column:2;
+    margin-top:-4px;
+  }
+  .principal-row > div:nth-child(4){
+    grid-column:1/-1;
+    margin-top:8px;
+  }
+}
+
+/* ─── REFORM STORY ─── */
+.reform-item{
+  display:grid;
+  grid-template-columns:56px 1fr;
+  gap:24px;
+  padding:28px 0;
+  border-bottom:1px solid var(--line);
+  align-items:start;
+}
+.reform-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:48px;font-weight:600;
+  color:var(--gold-pale);
+  line-height:1;
+  text-align:right;
+  padding-top:4px;
+  flex-shrink:0;
+}
+.reform-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:18px;font-weight:700;
+  color:var(--navy);
+  margin-bottom:12px;
+  line-height:1.35;
+}
+.reform-text{
+  font-size:14px;line-height:1.9;
+  color:#444;
+}
+@media(max-width:560px){
+  .reform-item{grid-template-columns:36px 1fr;gap:14px;}
+  .reform-num{font-size:32px;}
+  .reform-title{font-size:15px;}
+}
+
+.page-footer{
+  background:var(--navy);
+  padding:48px 24px;
+  text-align:center;
+}
+.footer-logo{
+  font-family:'Noto Serif TC',serif;
+  font-size:20px;font-weight:900;
+  color:var(--white);margin-bottom:8px;
+}
+.footer-sub{
+  font-size:12px;color:rgba(255,255,255,.35);
+  letter-spacing:.06em;margin-bottom:24px;
+}
+.footer-divider{
+  width:48px;height:1px;
+  background:rgba(200,146,58,.4);
+  margin:0 auto 24px;
+}
+.footer-note{
+  font-size:11px;color:rgba(255,255,255,.25);
+  letter-spacing:.04em;line-height:1.8;
+}
+/* ── PAGE HEADER ── */
+.page-header{
+  background:var(--navy);
+  padding:52px 24px 44px;
+  text-align:center;
+  position:relative; overflow:hidden;
+}
+.page-header::before{
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 100% at 20% 60%, rgba(200,146,58,.1), transparent),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(29,52,96,.5), transparent);
+}
+.page-header-eyebrow{
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold-lt); margin-bottom:12px; position:relative;
+}
+.page-header-title{
+  font-family:'Noto Serif TC', serif;
+  font-size:clamp(28px,5vw,48px); font-weight:900;
+  color:var(--white); position:relative;
+}
+.page-header-sub{
+  margin-top:10px; font-size:14px;
+  color:rgba(255,255,255,.45); letter-spacing:.06em;
+  position:relative;
+}
+.page-header-nav{
+  position:sticky; top:var(--site-nav-h); z-index:100;
+  background:rgba(255,255,255,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 2px 16px rgba(0,0,0,.06);
+}
+.page-header-nav-inner{
+  max-width:1080px; margin:0 auto;
+  display:flex; align-items:center;
+  padding:0 24px; overflow-x:auto; scrollbar-width:none;
+}
+.page-header-nav-inner::-webkit-scrollbar{display:none;}
+.page-sub-link{
+  padding:14px 16px;
+  font-size:13px; font-weight:500;
+  color:var(--muted); text-decoration:none;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all .18s;
+  display:flex; align-items:center; gap:5px;
+}
+.page-sub-link:hover{color:var(--gold);}
+.page-sub-link.active{color:var(--navy);border-bottom-color:var(--gold);}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="page-header-eyebrow">About Us</p>
+  <h1 class="page-header-title">學校介紹</h1>
+  <p class="page-header-sub">湘南大學 1928 → 國立湘南高級中學 2012 → 全台唯一大學制高中</p>
+</div>
+
+<div class="page-header-nav">
+  <div class="page-header-nav-inner">
+    <a href="#about"    class="page-sub-link">🏫 學校簡介</a>
+    <a href="#history"  class="page-sub-link">📜 發展歷程</a>
+    <a href="#founders" class="page-sub-link">👤 創辦人與校長</a>
+    <a href="#colleges" class="page-sub-link">🎓 學院總覽</a>
+    <a href="#features" class="page-sub-link">✨ 辦學特色</a>
+    <a href="#reform"   class="page-sub-link">🔄 為何大學制高中</a>
+    <a href="#science"  class="page-sub-link">🔭 理學院榮耀</a>
+    <a href="#tram"     class="page-sub-link">🚃 校園輕軌</a>
+    <a href="#abroad"   class="page-sub-link">✈️ 留學制度</a>
+    <a href="#life"     class="page-sub-link">🌿 校園生活</a>
+    <a href="#grad"     class="page-sub-link">🏅 畢業門檻</a>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="sec-eyebrow">About Us</p>
+    <h2 class="sec-title">學校簡介</h2>
+    <p class="sec-lead">國立湘南高級中學是<strong>全台唯一獲教育部正式認可的大學制高中</strong>——國中畢業後直接入學，5至7年修業期間同步完成高中與大學課程，畢業即取得學士學位，從根本上重新定義台灣的求學路徑。</p>
+
+    <!-- 四大核心特色橫幅 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:36px 0 48px;">
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🎓</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">高中 + 大學 一次完成</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6;">國中畢業直接入學，無需另外考大學，畢業即取得學士學位</div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">🏅</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">教育部正式認可</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6;">全台唯一大學制高中，學位效力與一般大學學士完全相同</div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">✈️</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">強制海外留學 1–3 年</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6;">每位學生依科別規劃均須赴海外留學，最後一年返台完成畢業專題</div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:28px;margin-bottom:8px;">📋</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">修業 5–7 年依科別</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.6;">依各科專業深度不同，修業年限 5 至 7 年，醫學科最長</div>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>國立湘南高中是台灣教育史上的創舉。有別於傳統「高中三年→大學四年」的雙段式學制，湘南以一貫制設計，讓國中畢業生入學後直接銜接整合式的高等教育課程，在5至7年內同時完成相當於高中與大學的學習內容，並於修業結束時取得教育部認可的學士學位。</p>
+        <p>理學院是本校創校元老，1928年與學校同步成立，長達近百年來一直是<strong>台灣天文學與宇宙科學研究的最高殿堂</strong>。天文暨宇宙學科是全台各級學校中唯一設置的天文宇宙專業科別，多名校友目前任職於 NASA 及各國際太空機構，是台灣輸出頂尖天文人才最重要的搖籃。</p>
+        <p>修業年限依各科別的專業深度而有所不同：大多數科別為5年，建築科、藥學科、牙醫學科、護理學科等專業性較強者為6年，醫學科修業年限長達7年。各學院的創設年份橫跨1928至1978年，反映了各時代台灣社會對不同專業人才的需求演進。</p>
+        <p>湘南高中另一核心特色是<strong>強制海外留學制度</strong>。所有科別的學生均須赴海外留學1至3年，<strong>最後一學年必須返回台灣</strong>完成畢業專題論文並確認外語門檻通過，方得畢業。學校設有正興、繼承、藝學三大校區，校內並建置<strong>全台唯一校園輕軌系統</strong>，讓學生課間跨校區移動更有效率。</p>
+      </div>
+
+      <div class="about-sidebar">
+        <div class="info-block">
+          <div class="info-block-label">學校全名</div>
+          <div class="info-block-val">國立湘南高級中學</div>
+          <div class="info-block-note">National Xiangnan Senior High School</div>
+        </div>
+        <div class="info-block" style="border-left-color:var(--gold);background:var(--gold-pale);">
+          <div class="info-block-label">學制定位</div>
+          <div class="info-block-val" style="color:#7a4a10;">全台唯一大學制高中</div>
+          <div class="info-block-note">教育部正式認可・畢業取得學士學位</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">報考資格</div>
+          <div class="info-block-val">國民中學畢業生</div>
+          <div class="info-block-note">應屆或非應屆均可，亦接受具同等學力者</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">修業年限（日間部）</div>
+          <div class="info-block-val">5–7 年（依科別）</div>
+          <div class="info-block-note">大多數科別5年・醫學科最長7年</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">強制海外留學</div>
+          <div class="info-block-val">1–3 年（依科別）</div>
+          <div class="info-block-note">最後一年須返台完成畢業專題論文</div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-label">學院數 / 科別數</div>
+          <div class="info-block-val">9 學院 / 51 科別</div>
+          <div class="info-block-note">涵蓋人文、理工、設計、醫學、藝術各領域</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HISTORY ═══ -->
+<section class="section history-section" id="history">
+  <div class="container">
+    <p class="sec-eyebrow">History & Milestones</p>
+    <h2 class="sec-title">發展歷程</h2>
+    <p class="sec-lead">從1928年日治時期的「湘南大學」，歷經戰後轉型、時代動盪，再到21世紀一場徹底的教育體制革新，近百年的積累成就了今日的湘南高中。</p>
+
+    <!-- 湘南大學時期背景說明 -->
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(200,146,58,.25);border-radius:16px;padding:28px 32px;margin:40px 0 48px;">
+      <div style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:14px;font-weight:700;">前身・湘南大學 Xiangnan University</div>
+      <p style="font-size:14px;line-height:1.95;color:rgba(255,255,255,.65);">
+        本校前身「湘南大學」創立於1928年，由台灣總督府文化教育總督田中浩一郎主導推動，為日治時期繼臺北帝國大學（今臺灣大學）之後，全台第二所獲官方認可的學術綜合型大學。創校之初設有文學、理學、醫學三科，由首位台籍校長林啟堂主持，以培育台籍知識青年、打破教育階層壁壘為使命。「湘南」之名，源自創校初期最具代表性的台籍教授陳湘南——他以畢生之力在校內推廣台灣文化與本土教育，是湘南精神的最初守護者。
+      </p>
+    </div>
+
+    <div class="timeline-h">
+      <!-- 左欄 -->
+      <div class="tl-left">
+
+        <div class="tl-event">
+          <div class="tl-year">1928</div>
+          <div class="tl-event-title">湘南大學創立</div>
+          <div class="tl-event-desc">台灣總督府文化教育總督田中浩一郎以官方資源支持、在地仕紳共同捐助，在台灣南部創立湘南大學。首任校長林啟堂為台籍學者，延攬陳湘南等台籍教師任教，設文學、理學、醫學三科，成為繼臺北帝大之後全台第二所綜合型大學。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">1949</div>
+          <div class="tl-event-title">動盪中的存續</div>
+          <div class="tl-event-desc">國共內戰後大批學者南渡來台，湘南大學接納多位流亡學人，師資結構大幅擴充，商學、法學、外語學科陸續成立。然而政治氛圍緊張，學術自由受到限制，校園活動趨於保守。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">1991</div>
+          <div class="tl-event-title">解嚴後的學術復興</div>
+          <div class="tl-event-desc">解嚴帶來思想解放，湘南大學乘著自由化浪潮大力擴充師資與科系，藝術、傳播、社會科學等科系相繼成立，校園辯論與學生運動文化蓬勃，成為南台灣人文思想的重要搖籃。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2008</div>
+          <div class="tl-event-title">少子化衝擊與體制危機</div>
+          <div class="tl-event-desc">台灣少子化問題嚴峻，大學招生人數連年下滑。湘南大學面臨財務壓力，時任校長陳毓民提出「下游延伸、前移招生」的激進改革構想——將大學教育向下延伸至高中階段，以突破傳統招生困境。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2015</div>
+          <div class="tl-event-title">教育部認可・正式改制</div>
+          <div class="tl-event-desc">歷經7年實驗與3次法規修訂，教育部正式核准湘南大學「大學制高中」辦學模式，成為台灣首例、至今唯一。國中畢業生入學即銜接整合式高等教育課程，畢業取得學士學位的制度正式確立。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2019</div>
+          <div class="tl-event-title">十大學院架構完成</div>
+          <div class="tl-event-desc">隨著教育學院與戲曲學院正式分立，以及張誠景醫學院的成立（以創辦人命名，彰顯醫學立校初心），十大學院架構全面到位，共58個科別，成為台灣學科最多元的高中。</div>
+        </div>
+
+      </div>
+
+      <!-- 中央軸線 -->
+      <div class="tl-center-line">
+        <div class="tl-dot-h"></div>
+        <div class="tl-dot-h" style="margin-top:92px;"></div>
+        <div class="tl-dot-h" style="margin-top:92px;"></div>
+        <div class="tl-dot-h" style="margin-top:92px;"></div>
+        <div class="tl-dot-h" style="margin-top:92px;"></div>
+        <div class="tl-dot-h" style="margin-top:92px;"></div>
+      </div>
+
+      <!-- 右欄 -->
+      <div class="tl-right">
+        <div class="tl-spacer" style="height:20px;"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">1945</div>
+          <div class="tl-event-title">終戰・更名「湘南學院」</div>
+          <div class="tl-event-desc">日本戰敗，台灣光復。國民政府接收教育機構，以「大學」名義需符合新法規為由，湘南大學被暫降格為「湘南學院」，全校師生雖有不滿，仍在第三任院長黎明洲的帶領下維持辦學品質。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">1955</div>
+          <div class="tl-event-title">恢復大學資格</div>
+          <div class="tl-event-desc">經過十年行政折衝，湘南學院通過教育部審查，正式恢復「湘南大學」名稱。藉此機會重整系所、建立學術評鑑制度，並首度與日本及美國大學簽訂學術交流協議，開啟國際連結的先河。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2001</div>
+          <div class="tl-event-title">留學制度試辦啟動</div>
+          <div class="tl-event-desc">在第六任校長林世澤主導下，湘南大學率先在台灣試辦「強制海外學習學年」，要求全體學生至少修習一學年的海外課程。此制度後來成為改制後湘南高中強制留學制度的直接原型。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2012</div>
+          <div class="tl-event-title">正式改制・更名「國立湘南高級中學」</div>
+          <div class="tl-event-desc">配合大學制高中改制方向，湘南大學正式轉型，更名為「國立湘南高級中學」。校名保留「湘南」二字，既延續創校以來的百年名號，也永久銘記首位台籍教授陳湘南的精神遺產——這個名字，是湘南大學最初的靈魂所在。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">2016</div>
+          <div class="tl-event-title">首屆大學制高中生畢業</div>
+          <div class="tl-event-desc">改制後首屆學生完成修業，以全新學士學位畢業，引發台灣教育界廣泛討論。多名畢業生直接進入國內外研究所就讀，驗證大學制高中學位的學術認可度，為後續招生奠定信心基礎。</div>
+        </div>
+        <div class="tl-spacer"></div>
+
+        <div class="tl-event">
+          <div class="tl-year">113學年</div>
+          <div class="tl-event-title">十院齊發・持續深化</div>
+          <div class="tl-event-desc">現任校長鄭雅文帶領九大學院51科別全面招生，持續與全球逾40所姊妹校維持留學合作，並積極推動AI融入教學的新世代課程改革。</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOUNDERS & PRINCIPALS ═══ -->
+<section class="section" id="founders" style="background:#fff;">
+  <div class="container">
+    <p class="sec-eyebrow">Founders & Leadership</p>
+    <h2 class="sec-title">創辦人與歷屆校長</h2>
+    <p class="sec-lead">三位關鍵人物的命運，交織出這所學校近百年的靈魂。</p>
+
+    <!-- ── 三位關鍵人物 ── -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin:40px 0 56px;">
+
+      <!-- 人物1：田中浩一郎 創辦人 -->
+      <div style="background:var(--navy);border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);">
+        <div style="height:6px;background:linear-gradient(90deg,var(--gold),var(--gold-lt));"></div>
+        <div style="padding:28px;">
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:14px;font-weight:700;">創辦人 Founder</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#b8822a,#e8b45c);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">⛩️</div>
+            <div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">田中浩一郎</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;">Tanaka Kōichirō　1878–1942</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--gold-lt);font-weight:600;margin-bottom:12px;letter-spacing:.04em;">第八任台灣總督府文化教育總督・博士</div>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);">
+            生於東京，東京帝國大學哲學科出身。以少見的「親台派」姿態出任台灣總督府文化教育總督，主張「以知識代替鎮壓」，力推台灣本地青年的高等教育普及化。任內挑選台南適地，以自身聲望及總督府資源促成湘南大學於1928年創立，並特意延攬台籍學者出任首任校長，而非安排日籍官員，此舉在當時極為罕見。
+          </p>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);margin-top:10px;">
+            田中浩一郎卸任後仍持續以私人名義捐助湘南大學，1942年於台南逝世，遺囑將個人藏書全數捐贈本校圖書館。學校至今保存「田中文庫」以作紀念。
+          </p>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="background:rgba(200,146,58,.2);color:var(--gold-lt);font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">台灣總督府文化教育總督</span>
+            <span style="background:rgba(200,146,58,.2);color:var(--gold-lt);font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">湘南大學創校推手</span>
+            <span style="background:rgba(200,146,58,.2);color:var(--gold-lt);font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">田中文庫</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 人物2：陳湘南 改名關鍵 -->
+      <div style="background:var(--navy);border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);">
+        <div style="height:6px;background:linear-gradient(90deg,#3a7a5a,#5ab07a);"></div>
+        <div style="padding:28px;">
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7adaaa;margin-bottom:14px;font-weight:700;">校名由來・文化守護者</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#2a6a4a,#5ab07a);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">📜</div>
+            <div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">陳湘南</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;">Chen Hsiang-Nan　1901–1947</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#7adaaa;font-weight:600;margin-bottom:12px;letter-spacing:.04em;">湘南大學首任台籍教授・台灣文化運動先驅</div>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);">
+            台南人，畢業於日本早稻田大學文學部，為本校第一位台籍正式教授。任教期間以白話文在校內外推廣台灣歷史與民間文學，創辦《湘南文藝》季刊，凝聚一批熱愛本土文化的青年學子。他同時大量蒐集、整理日治時期瀕臨失傳的台灣傳統音樂、民謠與民間故事，建立起日後戲曲學院的原始資料庫。
+          </p>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);margin-top:10px;">
+            1947年二二八事件期間，陳湘南因公開呼籲當局寬待學生、保護校園免遭波及，在校門口與軍隊對峙，被帶走後下落不明，從此再未返校。事件平息後，學生與教職員自發舉行悼念，其精神長存校園。2012年改制更名之際，第七任校長陳毓民提議以「湘南」為新校名，一方面呼應陳湘南在本校文化建設中無可取代的地位，另一方面也讓他的名字永遠刻入這所學校的名字之中。
+          </p>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="background:rgba(90,176,122,.15);color:#7adaaa;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">首任台籍教授</span>
+            <span style="background:rgba(90,176,122,.15);color:#7adaaa;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">台灣文化運動先驅</span>
+            <span style="background:rgba(90,176,122,.15);color:#7adaaa;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">校名「湘南」由來</span>
+            <span style="background:rgba(90,176,122,.15);color:#7adaaa;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">二二八殉難</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 人物3：張誠景 醫學院命名 -->
+      <div style="background:var(--navy);border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.15);">
+        <div style="height:6px;background:linear-gradient(90deg,#8a1818,#c05050);"></div>
+        <div style="padding:28px;">
+          <div style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#f08080;margin-bottom:14px;font-weight:700;">醫學院命名由來・仁醫</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;">
+            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#6a1818,#c05050);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">⚕️</div>
+            <div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:900;color:#fff;line-height:1.2;">張誠景</div>
+              <div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;">Chang Cheng-Ching　1905–1968</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:#f08080;font-weight:600;margin-bottom:12px;letter-spacing:.04em;">湘南大學醫學院附屬醫院首任院長・內科主任醫師</div>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);">
+            台中人，京都帝國大學醫學部畢業，以全額獎學金留學，為當時極少數赴日取得醫學博士的台灣人。1935年返台加入湘南大學醫學院，長期擔任附屬醫院院長，以不分貧富、不計診費聞名全台，許多無力就醫的農工家庭因他而獲救。
+          </p>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);margin-top:10px;">
+            1968年1月某日深夜，醫院老舊電線走火，火勢迅速蔓延至住院病房。張誠景在院內緊急召集醫護人員疏散病患，親自揹負數名無法自行行動的重症患者離開火場。當他確認病房已全數清空、正要離開時，因建築樑柱崩塌遭到波及，不治身亡。火災造成大量財產損失，卻未有任何一名住院病患罹難。
+          </p>
+          <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.6);margin-top:10px;">
+            消息傳開，無數曾被他救治的病患與家屬自發聚集，捐款重建醫院，重建工程完工之日人潮擠滿院門。2018年，第八任校長邱恆義正式將醫學院更名為「張誠景醫學院」，讓這位以生命守護病患的仁醫之名，永遠存在於這所學校之中。
+          </p>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="background:rgba(192,80,80,.2);color:#f08080;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">醫學博士（京都帝大）</span>
+            <span style="background:rgba(192,80,80,.2);color:#f08080;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">附屬醫院首任院長</span>
+            <span style="background:rgba(192,80,80,.2);color:#f08080;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">1968年火災殉職</span>
+            <span style="background:rgba(192,80,80,.2);color:#f08080;font-size:10px;padding:3px 10px;border-radius:100px;font-weight:600;">張誠景醫學院命名由來</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end 三位人物 -->
+
+    <!-- ── 歷屆校長表 ── -->
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:700;color:var(--navy);margin-bottom:24px;">歷屆校長一覽</h3>
+    <div style="display:flex;flex-direction:column;gap:0;border-radius:16px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.08);">
+
+      <!-- 表頭 -->
+      <div style="display:grid;grid-template-columns:56px 1fr 130px 1fr;background:var(--navy);padding:12px 20px;gap:16px;">
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;">屆次</div>
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;">姓名</div>
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;">任期</div>
+        <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;">任內重要事蹟</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fff;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">01</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">林啟堂</div>
+          <div style="font-size:12px;color:var(--muted);">Lin Chi-Tang　首任校長</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1928 – 1935</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">田中浩一郎延攬的首位台籍校長，台南仕紳出身，赴東京帝大留學後返台。建立湘南大學初期學術框架，確立台日學生平等入學原則，聘入包括陳湘南在內的首批台籍教授，奠定本土文化重視的校風。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fafafa;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">02</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">山本健一</div>
+          <div style="font-size:12px;color:var(--muted);">Yamamoto Ken'ichi</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1935 – 1945</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">戰時唯一的日籍校長，任內面臨皇民化運動壓力，卻在職權範圍內保護校內台灣文化研究不被強制中斷。終戰前夕主動協助移交校務，被後世評為「謹守分際的良善管理者」。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fff;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">03</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">吳昌文</div>
+          <div style="font-size:12px;color:var(--muted);">Wu Chang-Wen</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1945 – 1952</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">終戰後銜命接任，主導機構移交國民政府的過渡期；1947年二二八事件中力保校園不受波及，並秘密記錄陳湘南事蹟留存；在被迫降格為「湘南學院」期間力抗行政壓力，維護師生基本學術自由。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fafafa;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">04</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">黎明洲</div>
+          <div style="font-size:12px;color:var(--muted);">Li Ming-Chou</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1952 – 1963</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">來台大陸學者，帶領學院在白色恐怖時代謹慎前行；1955年推動恢復「湘南大學」正式名稱；引進中國哲學、古典文學師資，使人文學科大幅充實，被譽為「穩定時代的燈塔」。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fff;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">05</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">張立行</div>
+          <div style="font-size:12px;color:var(--muted);">Chang Li-Hsing</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1963 – 1979</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">任內首設工學院、理學院，推動校園現代化硬體建設；1968年醫學院附屬醫院火災後，主導重建工程，並宣布日後以張誠景之名永久銘記於醫院之中；與美國密西根大學簽訂首份海外學術交流協議。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fafafa;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">06</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">洪瑞珊</div>
+          <div style="font-size:12px;color:var(--muted);">Hong Ruei-Shan</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1979 – 1995</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">本校第一位女性校長，解嚴後主導學術自由化改革；設立藝術、傳播、社會科學等科系，使校園成為南台灣文化思想重鎮；推動陳湘南相關史料公開展示，於校內設立「湘南文化廳」永久紀念。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fff;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">07</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">林世澤</div>
+          <div style="font-size:12px;color:var(--muted);">Lin Shih-Ze</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">1995 – 2008</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">國際化推動者，2001年試辦「強制海外學習學年」制度，為全台首創；積極拓展歐洲、日韓姊妹校網絡；任末期察覺少子化危機，啟動「下游延伸」改革構想，正式拉開改制序幕。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fafafa;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">08</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">陳毓民</div>
+          <div style="font-size:12px;color:var(--muted);">Chen Yu-Min</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">2008 – 2018</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">改制關鍵推手，以「教育的歸零與重建」為任期主軸；主導與教育部長達7年的法規協商；<strong>2012年主導湘南大學正式轉型改制，更名為「國立湘南高級中學」</strong>，保留百年校名「湘南」，使陳湘南的精神永遠傳承；2015年取得大學制高中教育部認可；2016年首屆學士畢業生完成修業。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fff;border-bottom:1px solid var(--line);align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">09</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">邱恆義</div>
+          <div style="font-size:12px;color:var(--muted);">Chiu Heng-Yi</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">2018 – 2022</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">完成十大學院架構（教育學院與戲曲學院正式分立）；<strong>正式將醫學院更名為「張誠景醫學院」</strong>，讓1968年火災中以生命守護病患的仁醫之名永遠刻入本校；同年推動嚴格外語畢業門檻制度化。</div>
+      </div>
+
+      <div class="principal-row" style="display:grid;grid-template-columns:56px 1fr 130px 1fr;padding:16px 20px;gap:16px;background:#fafafa;align-items:start;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);">10</div>
+        <div>
+          <div style="font-weight:700;color:var(--navy);font-size:15px;">鄭雅文 <span style="font-size:11px;background:#e8f4ee;color:#1a5c3a;padding:2px 8px;border-radius:100px;margin-left:4px;font-weight:600;">現任</span></div>
+          <div style="font-size:12px;color:var(--muted);">Cheng Ya-Wen</div>
+        </div>
+        <div style="font-size:13px;color:var(--ink);">2022 – 現在</div>
+        <div style="font-size:13px;color:#555;line-height:1.7;">本校第二位女性校長，以「根植在地、接軌世界」為施政主軸；積極推動AI融入各學院課程，擴展拉丁美洲姊妹校網絡，強化返台最終年的畢業專題論文輔導機制，帶領湘南邁向創校百年。</div>
+      </div>
+
+    </div><!-- end principals -->
+
+    <!-- 備注小字 -->
+    <p style="font-size:12px;color:var(--muted);margin-top:20px;line-height:1.7;">
+      ＊ 田中浩一郎為創校推手，未擔任本校任何行政職務，故不列入歷屆校長名單。
+    </p>
+
+  </div>
+</section>
+
+<!-- ═══ COLLEGES ═══ -->
+<section class="section" id="colleges">
+  <div class="container">
+    <p class="sec-eyebrow">Academic Colleges</p>
+    <h2 class="sec-title">十大學院總覽</h2>
+    <p class="sec-lead">九大學院依創辦時間先後排列，理學院為建校元老，承載本校近百年學術底蘊；各學院各有獨特的文化與培育目標，入學即選定學院，享受專屬師資、設備與學院環境。</p>
+
+    <div class="colleges-grid">
+
+      <!-- 理學院 1928 — 最早，特別標記 -->
+      <div class="college-card" style="border:2px solid #1a5860;position:relative;">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#1a5860;"></div>
+        <div style="position:absolute;top:12px;right:12px;background:#1a5860;color:#fff;font-size:9px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:100px;">創校元老</div>
+        <div class="college-icon-lg">🔭</div>
+        <div class="college-card-name">理學院</div>
+        <div class="college-card-depts">天文暨宇宙・大氣科學・地球科學・光電科學・海洋科學・太空科學與工程</div>
+        <div style="margin-top:8px;font-size:11px;color:#1a5860;font-weight:700;">🌟 台灣最高天文宇宙研究機構・全台唯一天文暨宇宙學科</div>
+        <div style="margin-top:4px;font-size:11px;color:#888;">多名校友現於 NASA 任職</div>
+        <div class="college-card-count" style="background:#e8f4f5;color:#1a5860;margin-top:10px;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1928 年</div>
+      </div>
+
+      <!-- 工學院 1935 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#2a3a5a;"></div>
+        <div class="college-icon-lg">⚙️</div>
+        <div class="college-card-name">工學院</div>
+        <div class="college-card-depts">建築・土木工程・化學工程・電機工程・航空太空工程・環境工程</div>
+        <div class="college-card-count" style="background:#eaeef5;color:#2a3a5a;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1935 年</div>
+      </div>
+
+      <!-- 醫學院 1935 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#6a1818;"></div>
+        <div class="college-icon-lg">🏥</div>
+        <div class="college-card-name">張誠景醫學院</div>
+        <div class="college-card-depts">醫學・藥學・牙醫・護理・公衛・物理治療・職能治療・醫學檢驗・醫學影像</div>
+        <div class="college-card-count" style="background:#f5e8e8;color:#6a1818;">9 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1935 年</div>
+      </div>
+
+      <!-- 外語學院 1935 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#5a2070;"></div>
+        <div class="college-icon-lg">🌐</div>
+        <div class="college-card-name">外國語文學院</div>
+        <div class="college-card-depts">英文・日文・韓文・德文・法文・西班牙文</div>
+        <div class="college-card-count" style="background:#f0e8f5;color:#5a2070;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1935 年</div>
+      </div>
+
+      <!-- 商管學院 1945 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#1a5c3a;"></div>
+        <div class="college-icon-lg">💼</div>
+        <div class="college-card-name">商管學院</div>
+        <div class="college-card-depts">經濟・會計・財政・運輸管理・國際企業・財務金融</div>
+        <div class="college-card-count" style="background:#e8f4ee;color:#1a5c3a;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1945 年</div>
+      </div>
+
+      <!-- 戲曲學院 1945 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#702a50;"></div>
+        <div class="college-icon-lg">🎭</div>
+        <div class="college-card-name">戲曲學院</div>
+        <div class="college-card-depts">音樂・戲劇・舞蹈</div>
+        <div class="college-card-count" style="background:#f5e8f0;color:#702a50;">3 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1945 年</div>
+      </div>
+
+      <!-- 國際與人文學院 1950 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#4a2a08;"></div>
+        <div class="college-icon-lg">🌏</div>
+        <div class="college-card-name">國際與人文學院</div>
+        <div class="college-card-depts">政治・法律（3組）・外交・地政事務・公共行政</div>
+        <div class="college-card-count" style="background:#f5ede8;color:#4a2a08;">7 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1950 年</div>
+      </div>
+
+      <!-- 傳播學院 1958 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#1a4d7a;"></div>
+        <div class="college-icon-lg">📡</div>
+        <div class="college-card-name">傳播學院</div>
+        <div class="college-card-depts">廣告・新聞・大眾傳播・資訊傳播・廣播電視・圖文傳播</div>
+        <div class="college-card-count" style="background:#e8f0f8;color:#1a4d7a;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1958 年</div>
+      </div>
+
+      <!-- 設計學院 1978 -->
+      <div class="college-card">
+        <div style="position:absolute;top:0;left:0;right:0;height:4px;background:#8a3a10;"></div>
+        <div class="college-icon-lg">🎨</div>
+        <div class="college-card-name">設計學院</div>
+        <div class="college-card-depts">室內設計・都市計畫・景觀設計・數位媒體・工業設計・視覺傳達</div>
+        <div class="college-card-count" style="background:#f5ece8;color:#8a3a10;">6 個科別</div>
+        <div style="margin-top:6px;font-size:10px;color:#aaa;letter-spacing:.06em;">創立 1978 年</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="section" id="features">
+  <div class="container">
+    <p class="sec-eyebrow">What Makes Us Different</p>
+    <h2 class="sec-title">辦學特色</h2>
+    <p class="sec-lead">湘南高中不是一所普通的高中。作為全台唯一大學制高中，它從制度設計到學習文化，都與傳統學校截然不同。</p>
+
+    <div class="features-grid">
+      <div class="feature-card" style="border:2px solid var(--gold-pale);">
+        <div class="feature-num" style="color:var(--gold-pale);">01</div>
+        <div class="feature-title">全台唯一大學制高中・教育部認可</div>
+        <div class="feature-desc">這是湘南最核心的獨特性：國中畢業直接入學，不需再另外參加大學學測或考大學。修業5至7年，整合高中與大學課程，畢業時取得教育部正式認可的<strong>學士學位</strong>，與一般大學學士法律效力完全相同。讀一間學校，拿兩個階段的學歷。</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <div class="feature-title">強制海外留學 1–3 年・最後一年返台</div>
+        <div class="feature-desc">每個科別均規劃強制海外留學，留學時長依科別為1至3年不等。學生在學期間赴歐美、日韓等語言環境深度沉浸，在異鄉的真實生活中磨練語言能力與獨立自主。<strong>所有科別的最後一學年</strong>均須返回台灣，完成畢業專題論文，並確認通過該學院規定的外語畢業門檻，方得正式畢業。</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <div class="feature-title">修業年限依科別深度設計（5–7 年）</div>
+        <div class="feature-desc">修業年限不一刀切，而是依各科別的專業複雜度量身設計。大多數科別為5年；建築、藥學、牙醫、護理等深度專業科系為6年；醫學科作為課程負荷最重的科別，修業年限達7年。年限愈長，代表課程愈深、訓練愈完整。</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <div class="feature-title">學院制沉浸學習・入學即定方向</div>
+        <div class="feature-desc">十大學院共58個科別，學生入學即選定學院，享有該學院專屬師資、實驗設備與學院文化。從第一年就開始修習學院核心課程，讓學生在求學最初就建立專業認同，不再等到畢業後才迷茫地思考「我要做什麼」。</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <div class="feature-title">嚴格外語畢業門檻・保障國際競爭力</div>
+        <div class="feature-desc">每個學院均設有外語能力畢業門檻（TOEIC、托福iBT或雅思三選一），且需於最後一年返台時確認通過方得畢業。外語學院另有日語JLPT N1、韓語TOPIK 5、德/法/西語歐檢B2等語言認證要求，確保每位湘南畢業生都具備真實可驗證的國際語言能力。</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <div class="feature-title">日間 × 進修雙軌・不同人生階段都能就讀</div>
+        <div class="feature-desc">日間部招收應屆及非應屆國中畢業生；進修部則開放持有正式工作證的在職成人夜間就讀（進修部修業年限較短，為3至6年）。兩種部別畢業後均取得教育部認可之學士學位，讓不同人生階段的學子都能在湘南實現自己的夢想。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REFORM STORY ═══ -->
+<section class="section" id="reform" style="background:var(--cream);overflow:hidden;">
+  <div class="container">
+    <p class="sec-eyebrow">The Reform Story · 2008–2015</p>
+    <h2 class="sec-title">為什麼是大學制高中？</h2>
+    <p class="sec-lead">這是許多人對湘南高中的第一個問題。答案不只是一個教育政策，而是一段關於危機、靈魂追問與信念實踐的故事。</p>
+
+    <!-- 大標語 -->
+    <div style="margin:44px 0;padding:36px 40px;background:var(--navy);border-radius:20px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-30px;right:-20px;font-size:160px;opacity:.04;line-height:1;pointer-events:none;font-family:'Cormorant Garamond',serif;font-weight:600;">Why</div>
+      <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:16px;font-weight:700;">陳毓民校長・2008年就職演說</div>
+      <blockquote style="font-family:'Noto Serif TC',serif;font-size:clamp(16px,2.5vw,22px);line-height:1.75;color:#fff;font-weight:400;position:relative;">
+        「台灣的學生在高中三年學的東西，大多數對未來的專業選擇沒有直接幫助。他們在十八歲進大學，又花一到兩年摸索方向，然後才真正開始學習。<strong style="color:var(--gold-lt);">我們浪費了他們最有活力的五年。</strong>如果一個學生在十五歲就知道自己想做什麼，我們為什麼要讓他再等三年？」
+      </blockquote>
+    </div>
+
+    <!-- 五大因素 -->
+    <div style="display:flex;flex-direction:column;gap:0;">
+
+      <!-- 因素一 -->
+      <div class="reform-item">
+        <div class="reform-num">01</div>
+        <div class="reform-body">
+          <div class="reform-title">結構性危機：少子化衝擊與大學過剩</div>
+          <p class="reform-text">2000年代初期，台灣高等教育大規模擴張的後遺症開始顯現。全台大學數量在十年內從不足百所暴增至逾百六十所，招生名額嚴重供過於求。湘南大學雖有深厚歷史底蘊，卻地處中南部、缺乏台北都會區的地利優勢，加上少子化浪潮持續衝擊，入學人數逐年下滑，部分學科出現招不滿額的困境。財務壓力在2008年前後達到頂點，讓學校不得不正視一個更根本的問題——<strong>我們究竟是誰，我們還需要存在嗎？</strong></p>
+        </div>
+      </div>
+
+      <!-- 因素二 -->
+      <div class="reform-item">
+        <div class="reform-num">02</div>
+        <div class="reform-body">
+          <div class="reform-title">辦學靈魂的追問：湘南大學「是誰」？</div>
+          <p class="reform-text">第七任校長林世澤任期末期，校務會議發起一場深刻的自我叩問：<strong>在台灣百所大學中，湘南的不可取代性在哪裡？</strong>討論過程中，教師與校友反覆回溯一個核心事實——湘南從創校第一天起就不是一所普通的大學。田中浩一郎創辦它，是為了打破教育壁壘；陳湘南在此任教，是為了讓台灣人認識自己的文化；張誠景在此行醫教學，是因為他相信知識與醫術是服務人的工具，不是謀取地位的階梯。<strong>湘南的DNA從來就不是「培養大學生」，而是「提前讓人找到方向、深耕一生的志業」。</strong>這場討論的結論是：湘南需要的不是更多補助或招生策略，而是一次根本性的體制重建。</p>
+        </div>
+      </div>
+
+      <!-- 因素三 -->
+      <div class="reform-item">
+        <div class="reform-num">03</div>
+        <div class="reform-body">
+          <div class="reform-title">陳毓民的激進構想：把大學的起點提前</div>
+          <p class="reform-text">2008年接任的第八任校長陳毓民，帶著一個在當時被許多人視為「瘋狂」的想法上任：將大學教育的起點提前到國中畢業之後。他的構想借鑑了歐洲整合型教育模式——尤其是德國的職業培育體系與英國的 Sixth Form College 制度——但他想做的更為激進：不只是職業導向，而是囊括所有學術領域，讓學生在一所學校內完成相當於高中加大學的完整教育，並取得具法律效力的學士學位。<strong>讓十五歲的學生從進校門第一天起，就開始學自己這輩子真正要做的事。</strong></p>
+        </div>
+      </div>
+
+      <!-- 因素四 -->
+      <div class="reform-item">
+        <div class="reform-num">04</div>
+        <div class="reform-body">
+          <div class="reform-title">教育部的七年拉鋸與三項法規修訂</div>
+          <p class="reform-text">構想一提出，隨即遭遇教育部三大質疑：<strong>①學位效力疑慮</strong>——國中後入學的機構頒發的學士學位是否具備等同大學的法律地位？<strong>②課程認定問題</strong>——5至7年的整合課程如何同時取得高中課綱與大學部定課程的雙重認定？<strong>③前例缺失</strong>——台灣從無此類機構，監管標準、師資認定、學術評鑑全需從零建立。陳毓民與教育部進行了長達七年的協商，期間三度修訂相關法規，並在2010至2014年間以「實驗教育」名義試辦兩屆先導學生。試辦期間，首批學生的學習成效、語言能力與職涯方向清晰度均顯著優於同齡對照組，成為說服教育部的關鍵實證。</p>
+        </div>
+      </div>
+
+      <!-- 因素五 -->
+      <div class="reform-item" style="border-bottom:none;">
+        <div class="reform-num" style="color:var(--gold);">05</div>
+        <div class="reform-body">
+          <div class="reform-title">2015年教育部正式認可・制度確立</div>
+          <p class="reform-text">2015年，教育部正式核准湘南的「大學制高中」辦學模式，頒布專屬監管規範，確認其學士學位與一般大學完全等效。2016年，改制後首屆學生完成修業，以全新學士學位畢業，多名畢業生直接進入國內外研究所就讀，驗證了這個制度的學術認可度。消息一出，引發台灣教育界廣泛討論，也讓湘南高中從一所面臨危機的地方大學，一躍成為全台教育改革的話題焦點。<strong>至今，湘南高中仍是全台唯一的大學制高中，無其他機構複製此模式。</strong></p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 更名典禮引言 -->
+    <div style="margin-top:48px;padding:32px 36px;border:1px solid rgba(200,146,58,.3);border-radius:16px;background:var(--gold-pale);position:relative;">
+      <div style="font-size:32px;position:absolute;top:20px;left:28px;color:var(--gold);opacity:.4;font-family:'Cormorant Garamond',serif;line-height:1;">"</div>
+      <div style="padding-left:32px;">
+        <p style="font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.9;color:#5a3a10;font-style:italic;">
+          我們今天改的不是名字——名字從沒有變過。我們改的是體制，讓湘南回到它最初想成為的樣子：一個讓人在最年輕的時候，就找到一生值得投入的事情的地方。
+        </p>
+        <div style="margin-top:14px;font-size:12px;color:#8a6020;font-weight:600;letter-spacing:.06em;">— 陳毓民　第八任校長　2012年更名典禮致詞</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SCIENCE COLLEGE HIGHLIGHT ═══ -->
+<section class="section" id="science" style="background:var(--navy);">
+  <div class="container">
+    <p class="sec-eyebrow" style="color:var(--gold-lt);">Science College · Since 1928</p>
+    <h2 class="sec-title" style="color:#fff;">理學院——<br>台灣天文宇宙研究的起點</h2>
+    <p class="sec-lead" style="color:rgba(255,255,255,.55);">理學院是湘南高中的創校元老，1928年與學校同步創立，近百年來始終是台灣天文學與宇宙科學研究的最高殿堂。</p>
+
+    <!-- 統計數字列 -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden;margin:40px 0;">
+      <div style="background:rgba(255,255,255,.03);padding:24px 20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold-lt);line-height:1;">96</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:6px;text-transform:uppercase;">年歷史</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:24px 20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold-lt);line-height:1;">唯一</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:6px;text-transform:uppercase;">全台天文宇宙學科</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:24px 20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold-lt);line-height:1;">NASA</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:6px;text-transform:uppercase;">多名校友現職任職</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:24px 20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold-lt);line-height:1;">70<span style="font-size:22px;">%</span></div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:6px;text-transform:uppercase;">天文科全英語授課</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);padding:24px 20px;text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:600;color:var(--gold-lt);line-height:1;">6</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.4);letter-spacing:.1em;margin-top:6px;text-transform:uppercase;">年修業（天文科）</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;">
+        <div style="font-size:22px;margin-bottom:12px;">🔭</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;">台灣唯一天文暨宇宙學科</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);">
+          自1928年創校起，理學院天文相關研究即為本校最核心的學術標誌。天文暨宇宙學科是全台各級學校中唯一設置的天文宇宙專業科別，修業年限6年（含3年留學），課程70%以英語授課，是最接近國際天文學術標準的高等教育路徑。
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;">
+        <div style="font-size:22px;margin-bottom:12px;">🚀</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;">校友遍布 NASA 與國際太空機構</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);">
+          理學院長達近百年的學術積累，培育了數代頂尖天文與太空科學人才。多名湘南校友目前任職於美國太空總署（NASA），另有校友活躍於歐洲太空總署（ESA）、日本宇宙航空研究開發機構（JAXA）等國際機構，是台灣輸出天文人才最重要的搖籃。
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;">
+        <div style="font-size:22px;margin-bottom:12px;">🌬️</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;">大氣科學：台灣氣象預報的基石</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);">
+          大氣科學科與天文科並列理學院雙核心，長期與中央氣象署及環境部合作研究。多名畢業生現任中央氣象署氣象預報員或氣候研究員，在全球暖化議題升溫的時代，大氣科學校友正站在台灣氣候防災的第一線。
+        </p>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;">
+        <div style="font-size:22px;margin-bottom:12px;">🏛️</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;">湘南天文台——校內觀測基地</div>
+        <p style="font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);">
+          校內設有「湘南天文台」，配備大型反射式望遠鏡及即時氣象觀測站，為理學院學生提供校內觀測實習場域。天文台每月定期對外開放一次，接受校外參觀預約，是台灣少數對公眾開放的校園天文台之一。
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAMPUS TRAM ═══ -->
+<section class="section" id="tram">
+  <div class="container">
+    <p class="sec-eyebrow">Campus Light Rail · 全台唯一</p>
+    <h2 class="sec-title">校園輕軌系統</h2>
+    <p class="sec-lead">湘南高中校園幅員廣闊，設有正興、繼承、藝學三大校區。為讓學生能在課間有效率地跨校區移動，學校引入<strong>全台唯一校園輕軌系統</strong>，以學生證刷卡搭乘。</p>
+
+    <!-- 三校區說明 -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:36px 0 40px;">
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">🏫</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">正興校區</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">主校區・行政中心<br>理、工、商、國際人文學院</div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">🏛️</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">繼承校區</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">醫療教育中心<br>醫學院、教育學院、傳播學院</div>
+      </div>
+      <div style="background:var(--navy);border-radius:12px;padding:20px;text-align:center;">
+        <div style="font-size:24px;margin-bottom:8px;">🎨</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;">藝學校區</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.45);line-height:1.6;">創意藝術中心<br>設計學院、戲曲學院、外語學院</div>
+      </div>
+    </div>
+
+    <!-- 輕軌資訊主區塊 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+
+      <!-- 發車時刻說明 -->
+      <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.07);">
+        <div style="background:var(--navy);padding:16px 20px;">
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:4px;">班距時刻</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;color:#fff;">發車間距說明</div>
+        </div>
+        <div style="padding:20px;">
+          <div style="margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:10px;height:10px;border-radius:50%;background:#6aaa6a;flex-shrink:0;"></div>
+              <div style="font-size:13px;font-weight:700;color:var(--navy);">上課時間（正常班距）</div>
+            </div>
+            <div style="font-size:13px;color:#555;line-height:1.75;padding-left:20px;">
+              打鐘後第 10 分鐘起，<strong>每 5 分鐘一班</strong><br>
+              <span style="font-size:12px;color:#888;">供非跑班需求的一般往來使用</span>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:16px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <div style="width:10px;height:10px;border-radius:50%;background:#e8922a;flex-shrink:0;"></div>
+              <div style="font-size:13px;font-weight:700;color:var(--navy);">跑班時間（加密班距）</div>
+            </div>
+            <div style="font-size:13px;color:#555;line-height:1.75;padding-left:20px;">
+              下課前 <strong>5 分鐘</strong>起至上課後 <strong>10 分鐘</strong>止<br>
+              <strong>每 2 分鐘一班</strong>，快速疏運跨校區學生<br>
+              <span style="font-size:12px;color:#888;">對應課間 15 分鐘休息的跑班需求</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 票價說明 -->
+      <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.07);">
+        <div style="background:var(--navy);padding:16px 20px;">
+          <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:4px;">Fare System</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:17px;font-weight:700;color:#fff;">票價與搭乘資格</div>
+        </div>
+        <div style="padding:20px;">
+
+          <div style="background:#f0f8f0;border-radius:10px;padding:14px 16px;margin-bottom:12px;border-left:3px solid #4a9a4a;">
+            <div style="font-size:11px;font-weight:700;color:#2a6a2a;letter-spacing:.06em;margin-bottom:6px;">📗 高一生</div>
+            <div style="font-size:20px;font-weight:900;color:#2a6a2a;font-family:'Cormorant Garamond',serif;">免費</div>
+            <div style="font-size:12px;color:#4a7a4a;margin-top:2px;">全學年車票免費，以學生證刷卡搭乘</div>
+          </div>
+
+          <div style="background:#fff8ee;border-radius:10px;padding:14px 16px;margin-bottom:12px;border-left:3px solid #c8922a;">
+            <div style="font-size:11px;font-weight:700;color:#7a5a10;letter-spacing:.06em;margin-bottom:6px;">🎫 高二起（在校生）</div>
+            <div style="font-size:20px;font-weight:900;color:#7a5a10;font-family:'Cormorant Garamond',serif;">NT$ 700 <span style="font-size:14px;font-weight:400;">/ 學期</span></div>
+            <div style="font-size:12px;color:#8a6a20;margin-top:2px;">單程 NT$20・以學生證刷卡</div>
+          </div>
+
+          <div style="background:#f5f5f5;border-radius:10px;padding:14px 16px;border-left:3px solid #888;">
+            <div style="font-size:11px;font-weight:700;color:#555;letter-spacing:.06em;margin-bottom:6px;">👤 校外參訪者</div>
+            <div style="font-size:20px;font-weight:900;color:#444;font-family:'Cormorant Garamond',serif;">NT$ 30 <span style="font-size:14px;font-weight:400;">/ 單程</span></div>
+            <div style="font-size:12px;color:#666;margin-top:2px;">悠遊卡感應計費</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- 注意事項 -->
+    <div style="background:#fffae8;border:1px solid rgba(200,146,58,.3);border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:flex-start;">
+      <span style="font-size:18px;flex-shrink:0;">💡</span>
+      <div style="font-size:13px;color:#6a5010;line-height:1.8;">
+        <strong>課間休息時間為 15 分鐘</strong>，輕軌系統專為課間跑班設計。跑班時間加密班距至每 2 分鐘一班，確保學生能在休息時間內完成跨校區移動並準時抵達下一堂課教室。輕軌路線連接三大校區所有主要教學棟入口，並設有雨棚月台，提供全天候服務。
+      </div>
+    </div>
+
+  </div>
+</section>
+  <div class="container">
+    <p class="sec-eyebrow">Study Abroad Program</p>
+    <h2 class="sec-title">留學制度詳解</h2>
+    <p class="sec-lead">湘南高中規定<strong style="color:var(--gold-lt)">所有科別學生均須強制海外留學</strong>，留學時長依科別規劃為1至3年不等。無論留學幾年，<strong style="color:var(--gold-lt)">最後一學年必須返台</strong>，在台灣完成畢業專題論文並確認外語門檻通過，方得畢業。以下是各學院的留學年度安排。</p>
+
+    <div class="abroad-grid">
+      <div class="abroad-card">
+        <div class="abroad-college">📡 傳播學院</div>
+        <div class="abroad-detail">留學年度：高三（1年）</div>
+        <div class="abroad-note">赴英美傳播名校附設高中，深入英語媒體環境，提升英語與跨文化傳播能力。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">💼 商管學院</div>
+        <div class="abroad-detail">留學年度：高四（1年）</div>
+        <div class="abroad-note">赴英美商業重鎮，多數課程在當地以全英語進行，直接接軌國際商業環境。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🌐 外國語文學院</div>
+        <div class="abroad-detail">留學年度：高三、四（2年）</div>
+        <div class="abroad-note">各語種赴對應國家：英語系赴英美、日語系赴日本、韓語系赴韓國、德語系赴德語區、法語系赴法國、西語系赴西班牙或拉丁美洲，語言沉浸效果最深。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🎨 設計學院</div>
+        <div class="abroad-detail">留學年度：高四（1年）</div>
+        <div class="abroad-note">赴歐洲設計名校所在城市（米蘭、哥本哈根、阿姆斯特丹等）深度體驗設計文化。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🔭 理學院</div>
+        <div class="abroad-detail">留學年度：高三、四（2年）／天文科：高三～五（3年）</div>
+        <div class="abroad-note">理科留學著重學術研究環境，天文暨宇宙學科因修業6年，留學時間長達3年，部分時間在知名天文台所在地進行觀測實習。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🌏 國際與人文學院</div>
+        <div class="abroad-detail">留學年度：高三、四（2年）／部分科系：高四（1年）</div>
+        <div class="abroad-note">政治、外交科留學2年，赴聯合國機構或歐美政治重鎮城市實地觀摩；法律、地政、公行科留學1年。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">📚 教育學院</div>
+        <div class="abroad-detail">留學年度：高四（1年）／音樂、戲劇、舞蹈：高三、四（2年）</div>
+        <div class="abroad-note">教育科系留學1年，深入體驗不同國家的教育制度；藝術三科（歸戲曲學院）留學2年，赴歐美藝術重鎮深造。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🎭 戲曲學院</div>
+        <div class="abroad-detail">留學年度：高三、四（2年）</div>
+        <div class="abroad-note">音樂、戲劇、舞蹈三科赴維也納、倫敦、紐約等藝術重鎮，在世界頂尖的表演藝術環境中磨練技藝與開拓視野。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">⚙️ 工學院</div>
+        <div class="abroad-detail">留學年度：高三、四（2年）／建築科：高三～五（3年）</div>
+        <div class="abroad-note">工程科系赴德國、美國等工程強國；建築科修業6年，留學3年，在歐洲建築重鎮進行設計工作室訓練。</div>
+      </div>
+
+      <div class="abroad-card">
+        <div class="abroad-college">🏥 張誠景醫學院</div>
+        <div class="abroad-detail">留學年度：高三～五（3年）／護理、公衛等：高三、四（2年）</div>
+        <div class="abroad-note">醫、藥、牙醫科修業6～7年，留學3年赴歐美頂尖醫學院；護理、公衛等科留學2年，深入先進醫療體系實習見學。</div>
+      </div>
+      <div class="abroad-card" style="border-color:rgba(200,146,58,.5);background:rgba(200,146,58,.08);grid-column:1/-1;">
+        <div class="abroad-college" style="color:var(--gold-lt);font-size:13px;">📌 所有科別共同規定</div>
+        <div class="abroad-detail" style="font-size:16px;color:#fff;">最後一學年・全體返台</div>
+        <div class="abroad-note" style="font-size:13px;color:rgba(255,255,255,.7);margin-top:6px;">無論各科別留學年數為1至3年，<strong style="color:var(--gold-lt)">所有學生的最後一個學年均須返回台灣</strong>，在台完成畢業專題論文，並通過該學院規定的外語畢業門檻審核，方得正式取得學士學位。</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section life-section" id="life">
+  <div class="container">
+    <p class="sec-eyebrow">Campus Life</p>
+    <h2 class="sec-title">校園生活</h2>
+    <p class="sec-lead">湘南高中不只是學知識的地方，更是一個讓人格完整成長、建立終身友誼、探索自我可能的生命舞台。</p>
+
+    <div class="life-grid">
+      <div class="life-card">
+        <div class="life-card-header">
+          <span class="life-card-icon">🏛️</span>
+          <div class="life-card-title">學院共同體文化</div>
+        </div>
+        <div class="life-card-body">
+          每個學院都有獨立的學院空間、學院節慶與學院精神。學生入學後即成為學院大家庭的一員，與同院同學在高中五至七年間共同成長。各學院定期舉辦學院成果展、跨科聯合論壇與業界參訪活動，讓學生在學習之外建立深厚的同儕情誼與學院認同。
+        </div>
+      </div>
+
+      <div class="life-card">
+        <div class="life-card-header">
+          <span class="life-card-icon">🌍</span>
+          <div class="life-card-title">國際交流與留學生活</div>
+        </div>
+        <div class="life-card-body">
+          除了海外留學，學校每年邀請來自歐美亞各地的外籍交換生到校就讀，讓留台的學生也能享受國際化的校園氛圍。學校設有國際學生宿舍與文化交流中心，定期舉辦各國文化節、語言交換活動與國際志工服務，讓全球視野滲透日常校園生活的每個角落。
+        </div>
+      </div>
+
+      <div class="life-card">
+        <div class="life-card-header">
+          <span class="life-card-icon">🎯</span>
+          <div class="life-card-title">社團與競賽活動</div>
+        </div>
+        <div class="life-card-body">
+          學校設有超過80個社團，涵蓋學術研究、藝術表演、體育競技與服務志工等類型。各學院也積極組隊參與全國性與國際性競賽，如廣告設計大賽、模擬聯合國、工程設計挑戰、辯論賽等，讓學生將課堂所學實際應用於真實競爭舞台。
+        </div>
+      </div>
+
+      <div class="life-card">
+        <div class="life-card-header">
+          <span class="life-card-icon">💡</span>
+          <div class="life-card-title">業界連結與實習機會</div>
+        </div>
+        <div class="life-card-body">
+          湘南高中與各領域知名企業、機構建立長期合作關係，學生在高年級可申請業界實習、參與產學合作專題或聆聽業界講座。從廣告公司到醫院、從建築事務所到科技新創，讓學生在畢業前就建立真實的職場連結，並獲得業界導師的第一手指引。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GRADUATION REQUIREMENTS ═══ -->
+<section class="section grad-section" id="grad">
+  <div class="container">
+    <p class="sec-eyebrow">Graduation Requirements</p>
+    <h2 class="sec-title">各學院英語畢業門檻</h2>
+    <p class="sec-lead">湘南高中每個學院均設有英語能力畢業門檻，確保學生在完成學業時具備國際職場所需的語言競爭力。</p>
+
+    <div class="grad-table-wrap">
+      <table class="grad-table">
+        <thead>
+          <tr>
+            <th>學院</th>
+            <th>TOEIC</th>
+            <th>托福 iBT</th>
+            <th>雅思</th>
+            <th>其他特殊要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>📡 傳播學院</td>
+            <td>700 分</td>
+            <td>65 分</td>
+            <td>5.5</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>💼 商管學院</td>
+            <td>700 分</td>
+            <td>65 分</td>
+            <td>5.5</td>
+            <td>多數課程全英語授課，請審慎評估</td>
+          </tr>
+          <tr>
+            <td>🌐 外國語文學院（非英文科）</td>
+            <td>750 分</td>
+            <td>70 分</td>
+            <td>6.5</td>
+            <td>另依語種：日語 JLPT N1・韓語 TOPIK 5・德/法/西語 歐檢 B2</td>
+          </tr>
+          <tr>
+            <td>🌐 外國語文學院（英文科）</td>
+            <td><span class="grad-tag">850 分</span></td>
+            <td>75 分</td>
+            <td>7.0</td>
+            <td>全院最高英文門檻</td>
+          </tr>
+          <tr>
+            <td>🎨 設計學院</td>
+            <td>700 分</td>
+            <td>70 分</td>
+            <td>6.0</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🔭 理學院</td>
+            <td>750 分</td>
+            <td>70 分</td>
+            <td>6.0</td>
+            <td>天文暨宇宙學科：70% 全英語授課，申請時英文須達 14 級分</td>
+          </tr>
+          <tr>
+            <td>🌏 國際與人文學院</td>
+            <td>750 分</td>
+            <td>70 分</td>
+            <td>6.5</td>
+            <td>外交學科：申請時英文須達 14 級分</td>
+          </tr>
+          <tr>
+            <td>📚 教育學院</td>
+            <td>700 分</td>
+            <td>70 分</td>
+            <td>6.0</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🎭 戲曲學院</td>
+            <td>700 分</td>
+            <td>70 分</td>
+            <td>6.0</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>⚙️ 工學院</td>
+            <td>750 分</td>
+            <td>70 分</td>
+            <td>6.5</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td>🏥 張誠景醫學院</td>
+            <td>750 分</td>
+            <td>70 分</td>
+            <td>6.5</td>
+            <td>醫學・藥學・牙醫科：申請時英文、自然、數學須達 14 級分</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<script src="site-components.js"></script>
+<script>
+const subLinks = document.querySelectorAll('.page-sub-link');
+const sections = document.querySelectorAll('section[id]');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      subLinks.forEach(l=>l.classList.remove('active'));
+      const lnk = document.querySelector(`.page-sub-link[href="#${e.target.id}"]`);
+      if(lnk) lnk.classList.add('active');
+    }
+  });
+},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

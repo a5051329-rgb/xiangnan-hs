@@ -1,0 +1,218 @@
+/* ══════════════════════════════════════════
+   國立湘南高級中學 官方網站 — 共用樣式
+   ══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+  --navy:      #0b1a2e;
+  --navy2:     #132240;
+  --navy3:     #1d3460;
+  --gold:      #c8923a;
+  --gold-lt:   #e8b45c;
+  --gold-pale: #f7e8cc;
+  --cream:     #faf6ef;
+  --white:     #ffffff;
+  --ink:       #1c2b3a;
+  --muted:     #7a8696;
+  --line:      rgba(0,0,0,.08);
+  --line-lt:   rgba(255,255,255,.1);
+  --site-nav-h: 64px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Noto Sans TC', sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  padding-top:var(--site-nav-h);
+}
+
+/* ── SITE-WIDE TOP NAV ── */
+.site-nav {
+  position:fixed; top:0; left:0; right:0; z-index:9000;
+  height:var(--site-nav-h);
+  background:rgba(11,26,46,.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,146,58,.18);
+  display:flex; align-items:center;
+}
+.site-nav-inner {
+  max-width:1200px; margin:0 auto;
+  width:100%;
+  padding:0 28px;
+  display:flex; align-items:center; gap:0;
+}
+.site-logo {
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none; flex-shrink:0; margin-right:auto;
+}
+.site-logo-emblem {
+  width:38px; height:38px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-lt));
+  border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; flex-shrink:0;
+}
+.site-logo-text {
+  display:flex; flex-direction:column; gap:1px;
+}
+.site-logo-tc {
+  font-family:'Noto Serif TC', serif;
+  font-size:15px; font-weight:700;
+  color:var(--white); line-height:1.2;
+  letter-spacing:.04em;
+}
+.site-logo-en {
+  font-size:9.5px; font-weight:400;
+  color:rgba(255,255,255,.4);
+  letter-spacing:.12em; text-transform:uppercase;
+}
+.site-nav-links {
+  display:flex; align-items:stretch; gap:0;
+  height:var(--site-nav-h);
+}
+.site-nav-link {
+  display:flex; align-items:center;
+  padding:0 18px;
+  font-size:13px; font-weight:500;
+  color:rgba(255,255,255,.55);
+  text-decoration:none;
+  letter-spacing:.04em;
+  border-bottom:2px solid transparent;
+  transition:color .18s, border-color .18s;
+  white-space:nowrap;
+}
+.site-nav-link:hover { color:var(--gold-lt); }
+.site-nav-link.active {
+  color:var(--gold-lt);
+  border-bottom-color:var(--gold);
+}
+.site-nav-cta {
+  margin-left:16px;
+  padding:8px 18px;
+  background:var(--gold);
+  color:var(--navy) !important;
+  border-radius:8px;
+  font-weight:700 !important;
+  font-size:13px;
+  border-bottom:none !important;
+  transition:background .18s !important;
+  align-self:center;
+}
+.site-nav-cta:hover { background:var(--gold-lt) !important; color:var(--navy) !important; }
+
+/* hamburger */
+.site-nav-burger {
+  display:none;
+  flex-direction:column; gap:5px;
+  cursor:pointer; padding:8px; margin-left:12px;
+  background:none; border:none;
+}
+.site-nav-burger span {
+  display:block; width:22px; height:2px;
+  background:rgba(255,255,255,.7);
+  border-radius:2px;
+  transition:all .22s;
+}
+.mobile-menu {
+  display:none;
+  position:fixed; top:var(--site-nav-h); left:0; right:0;
+  background:rgba(11,26,46,.98);
+  backdrop-filter:blur(16px);
+  flex-direction:column;
+  border-bottom:1px solid rgba(200,146,58,.2);
+  z-index:8999;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  display:block; padding:16px 28px;
+  font-size:14px; font-weight:500;
+  color:rgba(255,255,255,.65);
+  text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  letter-spacing:.04em;
+  transition:color .18s, background .18s;
+}
+.mobile-menu a:hover, .mobile-menu a.active {
+  color:var(--gold-lt); background:rgba(200,146,58,.06);
+}
+
+@media(max-width:860px) {
+  .site-nav-links { display:none; }
+  .site-nav-burger { display:flex; }
+}
+@media(max-width:480px) {
+  .site-logo-en { display:none; }
+  .site-nav-inner { padding:0 16px; }
+}
+
+/* ── SITE-WIDE FOOTER ── */
+.site-footer {
+  background:var(--navy);
+  padding:56px 28px 32px;
+}
+.site-footer-inner {
+  max-width:1200px; margin:0 auto;
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr 1fr;
+  gap:40px 32px;
+}
+.footer-brand {}
+.footer-brand-name {
+  font-family:'Noto Serif TC', serif;
+  font-size:18px; font-weight:900;
+  color:var(--white); margin-bottom:4px;
+}
+.footer-brand-en {
+  font-size:11px; letter-spacing:.12em;
+  color:rgba(255,255,255,.35);
+  text-transform:uppercase; margin-bottom:16px;
+}
+.footer-brand-desc {
+  font-size:12px; line-height:1.8;
+  color:rgba(255,255,255,.4);
+}
+.footer-col-title {
+  font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--gold-lt); font-weight:700;
+  margin-bottom:14px;
+}
+.footer-col-links { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.footer-col-links a {
+  font-size:13px; color:rgba(255,255,255,.5);
+  text-decoration:none;
+  transition:color .18s;
+}
+.footer-col-links a:hover { color:var(--gold-lt); }
+.footer-bottom {
+  max-width:1200px; margin:40px auto 0;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:8px;
+}
+.footer-bottom-copy {
+  font-size:11px; color:rgba(255,255,255,.25);
+  letter-spacing:.04em;
+}
+.footer-bottom-notice {
+  font-size:11px; color:rgba(255,255,255,.2);
+}
+@media(max-width:720px) {
+  .site-footer-inner { grid-template-columns:1fr 1fr; }
+  .footer-brand { grid-column:1/-1; }
+}
+@media(max-width:440px) {
+  .site-footer-inner { grid-template-columns:1fr; }
+}
+
+/* ── CONTAINER ── */
+.container { max-width:1080px; margin:0 auto; padding:0 24px; }
+
+/* ── SCROLL ANIMATION ── */
+.fade-in {
+  opacity:0; transform:translateY(20px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.fade-in.visible { opacity:1; transform:translateY(0); }
