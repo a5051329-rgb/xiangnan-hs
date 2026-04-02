@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最新消息｜國立湘南高級中學</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.page-header{background:var(--navy);padding:52px 24px 44px;text-align:center;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 20% 60%,rgba(200,146,58,.1),transparent);}
+.page-header-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:12px;position:relative;}
+.page-header-title{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,44px);font-weight:900;color:#fff;position:relative;}
+.page-header-sub{margin-top:10px;font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.06em;position:relative;}
+
+.news-wrap{ max-width:780px; margin:0 auto; padding:52px 24px 72px; }
+
+/* 篩選 chips */
+.filter-row{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+.fchip{
+  padding:6px 16px; border-radius:100px; font-size:12px; font-weight:600;
+  cursor:pointer; border:1.5px solid var(--line); background:var(--white);
+  color:var(--ink); transition:all .18s; user-select:none;
+}
+.fchip:hover{ border-color:var(--gold); color:var(--gold); }
+.fchip.active{ background:var(--navy); color:var(--gold-lt); border-color:var(--navy); }
+
+/* 公告卡片 */
+.news-card{
+  background:var(--white); border-radius:12px;
+  padding:20px 22px; margin-bottom:14px;
+  box-shadow:0 1px 10px rgba(0,0,0,.06);
+  border-left:4px solid var(--gold);
+  transition:transform .18s, box-shadow .18s;
+  display:block; text-decoration:none; color:inherit;
+}
+.news-card:hover{ transform:translateX(3px); box-shadow:0 4px 20px rgba(0,0,0,.1); }
+.news-card[data-cat="exam"]   { border-left-color:#1a5c3a; }
+.news-card[data-cat="event"]  { border-left-color:#702a50; }
+.news-card[data-cat="tram"]   { border-left-color:#c8923a; }
+.news-card[data-cat="general"]{ border-left-color:#7a8696; }
+.news-card.hidden{ display:none; }
+
+.nc-top{ display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.nc-date{ font-size:11px; color:var(--muted); font-family:'Courier New',monospace; }
+.nc-tag{
+  font-size:10px; font-weight:700; padding:2px 9px; border-radius:100px;
+}
+.tag-recruit{ background:#e6eef8; color:#1a3d7a; }
+.tag-exam{    background:#e6f5ee; color:#1a5c3a; }
+.tag-event{   background:#f5e6f0; color:#702a50; }
+.tag-tram{    background:#fff0d4; color:#7a4a10; }
+.tag-general{ background:var(--gold-pale); color:#7a5010; }
+
+.nc-title{ font-size:15px; font-weight:600; color:var(--navy); margin-bottom:6px; line-height:1.45; }
+.nc-body{ font-size:13px; color:#555; line-height:1.75; }
+
+.empty-state{ text-align:center; padding:48px 0; color:var(--muted); font-size:14px; display:none; }
+.empty-state.show{ display:block; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <p class="page-header-eyebrow">News & Announcements</p>
+  <h1 class="page-header-title">最新消息</h1>
+  <p class="page-header-sub">學校公告・招生資訊・活動通知</p>
+</div>
+
+<div class="news-wrap">
+
+  <!-- 篩選列 -->
+  <div class="filter-row">
+    <div class="fchip active" data-cat="all">全部</div>
+    <div class="fchip" data-cat="recruit">招生公告</div>
+    <div class="fchip" data-cat="exam">學力測驗</div>
+    <div class="fchip" data-cat="event">活動通知</div>
+    <div class="fchip" data-cat="tram">輕軌公告</div>
+    <div class="fchip" data-cat="general">一般公告</div>
+  </div>
+
+  <!--
+    ★ 新增公告方式：
+    複製一個 <a class="news-card"> 區塊，放在最上方（最新的放最上面）。
+    修改：
+      data-cat  → 對應篩選類別（recruit/exam/event/tram/general）
+      nc-date   → 日期
+      nc-tag    → 標籤文字和 class（tag-recruit/tag-exam/tag-event/tag-tram/tag-general）
+      nc-title  → 標題
+      nc-body   → 內文（可不填）
+      href      → 點擊後前往的頁面，如無則用 "#"
+  -->
+
+  <a href="admission.html" class="news-card" data-cat="recruit">
+    <div class="nc-top">
+      <span class="nc-date">2024.08.13</span>
+      <span class="nc-tag tag-recruit">招生公告</span>
+    </div>
+    <div class="nc-title">113學年度第一學期新生註冊單已寄發</div>
+    <div class="nc-body">請新生確認收件並依通知完成報到手續。如未收到請致電教務處招生組洽詢。新生到校報到日期：7/28–7/30。</div>
+  </a>
+
+  <a href="admission.html#flow" class="news-card" data-cat="recruit">
+    <div class="nc-top">
+      <span class="nc-date">2024.07.18</span>
+      <span class="nc-tag tag-recruit">錄取公告</span>
+    </div>
+    <div class="nc-title">113學年度日間部申請入學第二階段錄取名單公布</div>
+    <div class="nc-body">第二階段錄取名單已正式公布。第一階段放棄資格之候補學生，請確認是否列入本階段錄取名單。</div>
+  </a>
+
+  <a href="admission.html#flow" class="news-card" data-cat="recruit">
+    <div class="nc-top">
+      <span class="nc-date">2024.07.13</span>
+      <span class="nc-tag tag-recruit">錄取公告</span>
+    </div>
+    <div class="nc-title">113學年度日間部申請入學第一階段錄取名單公布</div>
+    <div class="nc-body">第一階段錄取名單已公布。若確定不就讀，請於7/13–7/15親自至教務處填寫放棄錄取單。放棄後無法重新列入第二階段審查，請謹慎考慮。</div>
+  </a>
+
+  <a href="admission.html#apply" class="news-card" data-cat="exam">
+    <div class="nc-top">
+      <span class="nc-date">2024.06.26</span>
+      <span class="nc-tag tag-exam">面試通知</span>
+    </div>
+    <div class="nc-title">113學年度各學院面試於6/26–6/28舉行</div>
+    <div class="nc-body">請應試學生確認面試場次及時間（6/19公布），並著正式服裝出席。部分學院含實作考試，詳見各學院公告。</div>
+  </a>
+
+  <a href="admission.html#exam" class="news-card" data-cat="exam">
+    <div class="nc-top">
+      <span class="nc-date">2024.05.11</span>
+      <span class="nc-tag tag-exam">成績公告</span>
+    </div>
+    <div class="nc-title">113學年度入學學力測驗成績通知單已寄發</div>
+    <div class="nc-body">成績通知單已於5/11寄出。如未收到，請於5/24–5/25（每日9:00–16:00）向教務處申請補發。成績複查申請期間：5/12–5/14。</div>
+  </a>
+
+  <a href="about.html#tram" class="news-card" data-cat="tram">
+    <div class="nc-top">
+      <span class="nc-date">2024.02.15</span>
+      <span class="nc-tag tag-tram">輕軌公告</span>
+    </div>
+    <div class="nc-title">113學年度第一學期校內輕軌學期票開放購買</div>
+    <div class="nc-body">高二起學生可購買學期票，費用 NT$700。請持學生證至各校區（正興/繼承/藝學）服務台辦理。高一生繼續享有免費搭乘優惠。校外參訪者單程 NT$30，以悠遊卡感應計費。</div>
+  </a>
+
+  <a href="admission.html" class="news-card" data-cat="general">
+    <div class="nc-top">
+      <span class="nc-date">2024.02.05</span>
+      <span class="nc-tag tag-general">一般公告</span>
+    </div>
+    <div class="nc-title">113學年度日間部招生簡章正式發布</div>
+    <div class="nc-body">113學年度日間部入學學力測驗暨招生簡章即日起開放免費下載，或可至本校教務處以 NT$15 購買紙本。</div>
+  </a>
+
+  <div class="empty-state" id="emptyState">找不到相關公告。</div>
+
+</div><!-- /news-wrap -->
+
+<script src="site-components.js"></script>
+<script>
+const chips = document.querySelectorAll('.fchip');
+const cards = document.querySelectorAll('.news-card');
+
+chips.forEach(chip => {
+  chip.addEventListener('click', ()=>{
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const cat = chip.dataset.cat;
+    let any = false;
+    cards.forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.classList.toggle('hidden', !show);
+      if(show) any = true;
+    });
+    document.getElementById('emptyState').classList.toggle('show', !any);
+  });
+});
+</script>
+</body>
+</html>

@@ -4,535 +4,485 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>國立湘南高級中學｜全台唯一大學制高中</title>
-<link rel="stylesheet" href="shared.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* ═══ HOMEPAGE ONLY STYLES ═══ */
-
-/* ── HERO ── */
-.hero{
-  min-height:100vh;
-  background:var(--navy);
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  text-align:center;
-  position:relative; overflow:hidden;
-  padding:80px 24px 72px;
-}
-.hero-grid{
-  position:absolute; inset:0;
-  background-image:
-    linear-gradient(rgba(200,146,58,.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(200,146,58,.055) 1px, transparent 1px);
-  background-size:64px 64px;
-}
-.hero-orb{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;}
-.orb1{width:600px;height:600px;background:rgba(200,146,58,.1);top:-100px;left:-150px;}
-.orb2{width:500px;height:500px;background:rgba(29,52,96,.5);bottom:-80px;right:-80px;}
-.orb3{width:320px;height:320px;background:rgba(200,146,58,.07);bottom:120px;left:38%;}
-
-.hero-eyebrow{
-  position:relative;
-  display:inline-flex; align-items:center; gap:8px;
-  border:1px solid rgba(200,146,58,.4);
-  background:rgba(200,146,58,.08);
-  color:var(--gold-lt);
-  font-size:11px; letter-spacing:.22em; text-transform:uppercase;
-  padding:7px 20px; border-radius:100px;
-  margin-bottom:28px;
-  animation:fadeUp .6s ease both;
-}
-.hero-eyebrow::before{
-  content:''; width:6px; height:6px; border-radius:50%;
-  background:var(--gold); animation:pulse 2.2s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.6);}}
-
-.hero-title{
-  position:relative;
-  font-family:'Noto Serif TC', serif;
-  font-size:clamp(38px,9vw,96px);
-  font-weight:900; color:var(--white);
-  line-height:1.0; letter-spacing:-.01em;
-  margin-bottom:16px;
-  animation:fadeUp .65s .08s ease both;
-}
-.hero-title-accent{
-  color:var(--gold-lt);
-  font-style:italic;
-  font-family:'Cormorant Garamond', serif;
-}
-.hero-tagline{
-  position:relative;
-  font-size:clamp(14px,2.2vw,18px);
-  color:rgba(255,255,255,.5);
-  letter-spacing:.06em;
-  margin-bottom:20px;
-  animation:fadeUp .65s .14s ease both;
-}
-.hero-unique{
-  position:relative;
-  display:inline-block;
-  background:linear-gradient(90deg, rgba(200,146,58,.18), rgba(200,146,58,.08));
-  border:1px solid rgba(200,146,58,.35);
-  border-radius:10px;
-  padding:12px 28px;
-  font-size:clamp(13px,1.8vw,16px);
-  color:var(--gold-lt);
-  font-weight:600;
-  letter-spacing:.06em;
-  margin-bottom:48px;
-  animation:fadeUp .65s .2s ease both;
-}
-
-.hero-stats{
-  position:relative;
-  display:flex; flex-wrap:wrap; justify-content:center; gap:0;
-  animation:fadeUp .65s .28s ease both;
-}
-.hero-stat{
-  padding:18px 32px;
-  border:1px solid rgba(255,255,255,.07);
-  text-align:center;
-  transition:background .2s;
-}
-.hero-stat:hover{background:rgba(255,255,255,.04);}
-.hero-stat:first-child{border-radius:12px 0 0 12px;}
-.hero-stat:last-child{border-radius:0 12px 12px 0;}
-.hero-stat-num{
-  font-family:'Cormorant Garamond', serif;
-  font-size:clamp(26px,4.5vw,40px);
-  font-weight:600; color:var(--gold-lt);
-  line-height:1;
-}
-.hero-stat-label{
-  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
-  color:rgba(255,255,255,.35); margin-top:6px;
-}
-.hero-scroll{
-  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
-  display:flex; flex-direction:column; align-items:center; gap:8px;
-  color:rgba(255,255,255,.25); font-size:10px; letter-spacing:.15em; text-transform:uppercase;
-  animation:fadeUp .8s .5s ease both;
-}
-.hero-scroll-line{
-  width:1px; height:48px;
-  background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);
-  animation:scrollLine 2s infinite;
-}
-@keyframes scrollLine{
-  0%{transform:scaleY(0);transform-origin:top;}
-  50%{transform:scaleY(1);transform-origin:top;}
-  51%{transform-origin:bottom;}
-  100%{transform:scaleY(0);transform-origin:bottom;}
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
-
-@media(max-width:580px){
-  .hero-stat{padding:14px 18px;}
-  .hero-stats{flex-direction:column;gap:1px;}
-  .hero-stat:first-child{border-radius:12px 12px 0 0;}
-  .hero-stat:last-child{border-radius:0 0 12px 12px;}
-}
-
-/* ── INTRO BAND ── */
-.intro-band{
-  background:var(--white);
-  padding:64px 0;
-  border-bottom:1px solid var(--line);
-}
-.intro-band-inner{
-  max-width:1080px; margin:0 auto; padding:0 24px;
-  display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
-}
-.intro-label{
-  font-size:11px; letter-spacing:.18em; text-transform:uppercase;
-  color:var(--gold); font-weight:700; margin-bottom:14px;
-}
-.intro-heading{
-  font-family:'Noto Serif TC', serif;
-  font-size:clamp(22px,3.5vw,34px); font-weight:900;
-  color:var(--navy); line-height:1.25; margin-bottom:20px;
-}
-.intro-body{
-  font-size:14px; line-height:1.95; color:#505050;
-}
-.intro-body p+p{margin-top:14px;}
-.intro-cta{
-  display:inline-flex; align-items:center; gap:8px;
-  margin-top:28px;
-  padding:12px 24px;
-  background:var(--navy);
-  color:var(--gold-lt);
-  border-radius:8px;
-  font-size:13px; font-weight:600;
-  text-decoration:none;
-  letter-spacing:.04em;
-  transition:background .2s;
-}
-.intro-cta:hover{background:var(--navy2);}
-.intro-visual{
-  display:grid; grid-template-columns:1fr 1fr; gap:12px;
-}
-.intro-card{
-  background:var(--navy);
-  border-radius:14px; padding:22px 18px;
-  text-align:center;
-}
-.intro-card-icon{font-size:26px; margin-bottom:10px;}
-.intro-card-val{
-  font-family:'Cormorant Garamond', serif;
-  font-size:32px; font-weight:600;
-  color:var(--gold-lt); line-height:1;
-}
-.intro-card-label{
-  font-size:11px; color:rgba(255,255,255,.45);
-  letter-spacing:.08em; margin-top:5px;
-}
-@media(max-width:700px){
-  .intro-band-inner{grid-template-columns:1fr;}
-}
-
-/* ── THREE PILLARS ── */
-.pillars{
-  padding:72px 0;
-  background:var(--cream);
-}
-.pillars-head{text-align:center; margin-bottom:48px;}
-.pillars-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;}
-.pillars-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,3.5vw,32px);font-weight:900;color:var(--navy);}
-.pillars-grid{
-  display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
-}
-.pillar{
-  background:var(--white);
-  border-radius:16px; overflow:hidden;
-  box-shadow:0 2px 16px rgba(0,0,0,.06);
-  transition:transform .22s, box-shadow .22s;
-  text-decoration:none; color:inherit;
-  display:flex; flex-direction:column;
-}
-.pillar:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1);}
-.pillar-stripe{height:5px;}
-.pillar-body{padding:28px 24px; flex:1;}
-.pillar-icon{font-size:32px; margin-bottom:14px;}
-.pillar-title{
-  font-family:'Noto Serif TC',serif;
-  font-size:19px; font-weight:700; color:var(--navy);
-  margin-bottom:10px;
-}
-.pillar-desc{font-size:13px; line-height:1.85; color:#505050;}
-.pillar-foot{
-  padding:14px 24px 20px;
-  font-size:12px; font-weight:600;
-  display:flex; align-items:center; gap:6px;
-}
-@media(max-width:680px){.pillars-grid{grid-template-columns:1fr;}}
-
-/* ── HIGHLIGHT QUOTE ── */
-.highlight-quote{
-  background:var(--navy); padding:72px 24px; text-align:center;
-}
-.quote-text{
-  font-family:'Noto Serif TC',serif;
-  font-size:clamp(18px,3vw,28px);
-  line-height:1.75; color:var(--white);
-  max-width:780px; margin:0 auto 24px;
-  font-weight:400;
-}
-.quote-text strong{color:var(--gold-lt);}
-.quote-attr{
-  font-size:12px; letter-spacing:.1em;
-  color:rgba(255,255,255,.35); text-transform:uppercase;
-}
-
-/* ── COLLEGES STRIP ── */
-.colleges-strip{padding:64px 0; background:var(--white); border-bottom:1px solid var(--line);}
-.strip-head{
-  max-width:1080px;margin:0 auto;padding:0 24px;
-  display:flex; align-items:baseline; justify-content:space-between;
-  margin-bottom:32px; flex-wrap:wrap; gap:12px;
-}
-.strip-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:var(--navy);}
-.strip-link{font-size:13px;color:var(--gold);font-weight:600;text-decoration:none;letter-spacing:.04em;}
-.strip-link:hover{text-decoration:underline;}
-.strip-scroll{
-  padding:0 24px;
-  display:flex; gap:12px; overflow-x:auto;
-  scrollbar-width:none; max-width:1080px; margin:0 auto;
-}
-.strip-scroll::-webkit-scrollbar{display:none;}
-.strip-chip{
-  flex-shrink:0;
-  background:var(--cream);
-  border:1px solid var(--line);
-  border-radius:100px;
-  padding:8px 18px;
-  font-size:13px; font-weight:500;
-  color:var(--ink);
-  text-decoration:none;
-  white-space:nowrap;
-  transition:all .18s;
-}
-.strip-chip:hover{background:var(--navy);color:var(--gold-lt);border-color:var(--navy);}
-
-/* ── NEWS / ANNOUNCE (placeholder) ── */
-.announce{padding:64px 0; background:var(--cream);}
-.announce-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:20px;
-  margin-top:32px;
-}
-.announce-card{
-  background:var(--white);
-  border-radius:14px; padding:22px 24px;
-  box-shadow:0 1px 10px rgba(0,0,0,.06);
-  display:flex; flex-direction:column; gap:10px;
-  border-left:4px solid var(--gold);
-}
-.announce-date{font-size:11px;color:var(--muted);letter-spacing:.06em;}
-.announce-title{font-size:14px;font-weight:600;color:var(--navy);line-height:1.45;}
-.announce-tag{
-  align-self:flex-start;
-  font-size:10px;padding:3px 10px;
-  border-radius:100px;font-weight:700;
-  background:var(--gold-pale);color:#7a5010;
-}
-@media(max-width:640px){.announce-grid{grid-template-columns:1fr;}}
-
-/* ── CTA BAND ── */
-.cta-band{
-  background:linear-gradient(135deg,var(--navy2),var(--navy));
-  padding:72px 24px; text-align:center;
-}
-.cta-title{
-  font-family:'Noto Serif TC',serif;
-  font-size:clamp(22px,4vw,36px); font-weight:900;
-  color:var(--white); margin-bottom:12px;
-}
-.cta-sub{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:36px;line-height:1.7;}
-.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-.cta-btn{
-  padding:14px 32px;
-  border-radius:10px;
-  font-size:14px;font-weight:700;
-  text-decoration:none;
-  letter-spacing:.04em;
-  transition:all .18s;
-}
-.cta-btn-primary{background:var(--gold);color:var(--navy);}
-.cta-btn-primary:hover{background:var(--gold-lt);}
-.cta-btn-secondary{
-  background:transparent;
-  color:var(--white);
-  border:1.5px solid rgba(255,255,255,.35);
-}
-.cta-btn-secondary:hover{border-color:var(--gold-lt);color:var(--gold-lt);}
+:root{--navy:#0b1a2e;--navy2:#132240;--gold:#c8923a;--gold-lt:#e8b45c;--gold-pale:#f7e8cc;--cream:#faf6ef;--white:#fff;--ink:#1c2b3a;--muted:#7a8696;--line:rgba(0,0,0,.08);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);}
+/* ══ 三層導覽列 CSS ══ */
+.nav-util{background:#06101e;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:flex-end;}
+.nav-util-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;padding:7px 14px;border-left:1px solid rgba(255,255,255,.07);letter-spacing:.06em;transition:color .18s;}
+.nav-util-link:first-child{border-left:none;}
+.nav-util-link:hover{color:var(--gold-lt);}
+.nav-role{background:#0e1f38;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-role-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;}
+.nav-role-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:7px 14px 7px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;white-space:nowrap;}
+.nav-role-link{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;padding:7px 14px;border-right:1px solid rgba(255,255,255,.07);letter-spacing:.04em;transition:color .18s,background .18s;}
+.nav-role-link:last-child{border-right:none;}
+.nav-role-link:hover{color:var(--gold-lt);background:rgba(255,255,255,.04);}
+.nav-main{position:sticky;top:0;z-index:9000;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,146,58,.18);box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-main-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;height:56px;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:auto;}
+.nav-logo-emblem{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.nav-logo-tc{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:#fff;line-height:1.2;letter-spacing:.04em;}
+.nav-logo-en{font-size:9px;font-weight:400;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;}
+.nav-items{display:flex;align-items:stretch;}
+.nav-item{position:relative;}
+.nav-item-link{display:flex;align-items:center;gap:5px;height:56px;padding:0 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;letter-spacing:.04em;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;}
+.nav-item-link:hover{color:var(--gold-lt);}
+.nav-item.active .nav-item-link{color:var(--gold-lt);border-bottom-color:var(--gold);}
+.nav-item-arrow{font-size:8px;opacity:.5;transition:transform .2s;}
+.nav-item:hover .nav-item-arrow{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 2px);left:0;background:var(--navy2);border:1px solid rgba(200,146,58,.2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);min-width:180px;padding:8px 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:100;}
+.nav-item:hover .nav-dropdown,.nav-item:focus-within .nav-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.nav-dropdown-link{display:block;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;letter-spacing:.03em;transition:background .15s,color .15s;white-space:nowrap;}
+.nav-dropdown-link:hover{background:rgba(200,146,58,.1);color:var(--gold-lt);}
+.nav-dropdown-divider{height:1px;background:rgba(255,255,255,.08);margin:6px 0;}
+.nav-cta{align-self:center;margin-left:12px;padding:8px 18px;background:var(--gold);color:var(--navy);border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;letter-spacing:.04em;white-space:nowrap;transition:background .18s;}
+.nav-cta:hover{background:var(--gold-lt);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:8px;background:none;border:none;align-self:center;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;transition:all .22s;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(11,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;z-index:8999;border-bottom:1px solid rgba(200,146,58,.2);max-height:calc(100vh - 56px);overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 24px;font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);letter-spacing:.04em;transition:color .18s;}
+.mobile-menu a:hover,.mobile-menu a.active{color:var(--gold-lt);}
+.mobile-menu-section{padding:8px 24px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mobile-menu .cta-mobile{color:var(--gold-lt);font-weight:700;background:rgba(200,146,58,.1);}
+@media(max-width:860px){.nav-items{display:none;}.nav-cta{display:none;}.nav-burger{display:flex;}}
+@media(max-width:540px){.nav-util,.nav-role{display:none;}.nav-logo-en{display:none;}}
+/* ══ BANNER ══ */
+.banner{position:relative;width:100%;height:min(600px,72vw);min-height:320px;overflow:hidden;background:var(--navy);}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;align-items:flex-end;}
+.slide.active{opacity:1;z-index:1;}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease;transform:scale(1.04);}
+.slide.active .slide-bg{transform:scale(1);}
+.slide-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,22,44,.84) 0%,rgba(10,22,44,.3) 55%,transparent 100%);}
+.slide-content{position:relative;z-index:2;padding:32px 52px 52px;max-width:760px;}
+.slide-tag{display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);border:1px solid rgba(200,146,58,.45);padding:4px 14px;border-radius:100px;margin-bottom:16px;}
+.slide-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,4.5vw,44px);font-weight:900;color:#fff;line-height:1.18;margin-bottom:14px;}
+.slide-sub{font-size:clamp(13px,1.8vw,16px);color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:26px;max-width:520px;}
+.slide-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;background:var(--gold);color:var(--navy);border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;transition:background .2s;}
+.slide-btn:hover{background:var(--gold-lt);}
+.slide:nth-child(1) .slide-bg{background:linear-gradient(135deg,#0b1a2e 0%,#1d3460 45%,#0b2840 100%);}
+.slide:nth-child(2) .slide-bg{background:linear-gradient(135deg,#0d2818 0%,#0d3860 55%,#1a1a2e 100%);}
+.slide:nth-child(3) .slide-bg{background:linear-gradient(135deg,#25101c 0%,#1a2a5a 50%,#0b1a2e 100%);}
+.slide-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.slide-deco::before{content:'';position:absolute;width:580px;height:580px;border-radius:50%;border:1px solid rgba(200,146,58,.07);top:-140px;right:-100px;}
+.slide-deco::after{content:'';position:absolute;width:340px;height:340px;border-radius:50%;border:1px solid rgba(200,146,58,.04);top:50px;right:90px;}
+.banner-arrow{position:absolute;top:50%;z-index:10;transform:translateY(-50%);width:46px;height:46px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:20px;transition:background .2s;backdrop-filter:blur(6px);user-select:none;outline:none;}
+.banner-arrow:hover{background:rgba(255,255,255,.22);}
+.banner-arrow.prev{left:22px;}.banner-arrow.next{right:22px;}
+.banner-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .28s;border:none;padding:0;outline:none;}
+.dot.active{background:var(--gold);width:26px;border-radius:4px;}
+@media(max-width:600px){.slide-content{padding:20px 22px 44px;}.banner-arrow{display:none;}}
+/* ══ 共用 ══ */
+.section{padding:60px 24px;}
+.section-inner{max-width:1080px;margin:0 auto;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;padding-bottom:13px;border-bottom:2px solid var(--line);}
+.section-title{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';display:inline-block;width:4px;height:20px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+.section-more{font-size:12px;color:var(--gold);font-weight:600;text-decoration:none;letter-spacing:.04em;}
+.section-more:hover{text-decoration:underline;}
+/* ══ 校訊快報 ══ */
+.bulletin-band{background:var(--white);border-bottom:1px solid var(--line);}
+.bulletin-list{display:flex;flex-direction:column;}
+.bulletin-item{display:grid;grid-template-columns:90px 1fr;gap:0 20px;padding:14px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;}
+.bulletin-item:last-child{border-bottom:none;}
+.bulletin-item:hover{background:rgba(200,146,58,.05);}
+.bulletin-date{display:flex;flex-direction:column;gap:2px;}
+.bulletin-date-day{font-size:24px;font-weight:700;color:var(--navy);font-family:'Cormorant Garamond',serif;line-height:1;}
+.bulletin-date-my{font-size:10px;color:var(--muted);letter-spacing:.04em;}
+.bulletin-text{font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;}
+.bulletin-text strong{color:var(--navy);}
+/* ══ WHY ══ */
+.why-band{background:var(--cream);border-bottom:1px solid var(--line);}
+.why-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:48px;}
+@media(max-width:760px){.why-top{grid-template-columns:1fr;gap:32px;margin-bottom:32px;}}
+.why-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px;}
+.why-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,3vw,32px);font-weight:900;color:var(--navy);line-height:1.25;margin-bottom:16px;}
+.why-body{font-size:15px;line-height:1.95;color:#505050;}
+.why-body p+p{margin-top:12px;}
+.why-cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:11px 22px;background:var(--navy);color:var(--gold-lt);border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s;}
+.why-cta:hover{background:var(--navy2);}
+.why-points{display:flex;flex-direction:column;gap:14px;}
+.why-point{display:flex;gap:15px;align-items:start;padding:17px 19px;background:var(--white);border-radius:12px;border-left:4px solid var(--gold);}
+.why-point-icon{font-size:22px;flex-shrink:0;margin-top:2px;}
+.why-point-title{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.why-point-desc{font-size:13px;line-height:1.8;color:#555;}
+.portals-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center;margin-bottom:14px;}
+.portals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:640px){.portals-grid{grid-template-columns:1fr;}}
+.portal-card{background:var(--navy);border-radius:13px;padding:24px 20px;text-decoration:none;display:flex;flex-direction:column;transition:opacity .2s,transform .2s;}
+.portal-card:hover{opacity:.88;transform:translateY(-2px);}
+.portal-icon{font-size:26px;margin-bottom:12px;}
+.portal-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:8px;}
+.portal-desc{font-size:13px;line-height:1.8;color:rgba(255,255,255,.5);flex:1;}
+.portal-link{margin-top:16px;font-size:12px;font-weight:700;color:var(--gold-lt);letter-spacing:.06em;}
+/* ══ 校園生活 ══ */
+.life-band{background:var(--white);border-bottom:1px solid var(--line);}
+.life-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+@media(max-width:760px){.life-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:420px){.life-grid{grid-template-columns:1fr;}}
+.life-card{border-radius:13px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .22s,box-shadow .22s;}
+.life-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.12);}
+.life-card-img{height:155px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.life-card:nth-child(1) .life-card-img{background:linear-gradient(135deg,#1d3460,#0b2840);}
+.life-card:nth-child(2) .life-card-img{background:linear-gradient(135deg,#1a3020,#0d3860);}
+.life-card:nth-child(3) .life-card-img{background:linear-gradient(135deg,#3a1a30,#1a2a5a);}
+.life-card:nth-child(4) .life-card-img{background:linear-gradient(135deg,#1a3a1a,#0d2840);}
+.life-card-body{padding:15px 17px;background:var(--white);flex:1;}
+.life-card-icon{font-size:18px;margin-bottom:7px;}
+.life-card-title{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.life-card-desc{font-size:12px;line-height:1.75;color:#666;}
+/* ══ 活動快報 ══ */
+.events-band{background:var(--cream);border-bottom:1px solid var(--line);}
+.events-scroll-wrap{overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:4px;}
+.events-scroll-wrap::-webkit-scrollbar{display:none;}
+.events-grid{display:grid;grid-template-columns:repeat(5,200px);gap:14px;width:max-content;}
+@media(min-width:1080px){.events-scroll-wrap{overflow-x:visible;}.events-grid{grid-template-columns:repeat(5,1fr);width:auto;}}
+.event-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;}
+.event-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12);}
+.event-poster{height:136px;position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.event-card:nth-child(1) .event-poster{background:linear-gradient(135deg,#1d3460,#2a5090);}
+.event-card:nth-child(2) .event-poster{background:linear-gradient(135deg,#3a1a30,#702a50);}
+.event-card:nth-child(3) .event-poster{background:linear-gradient(135deg,#1a3a1a,#2a6a2a);}
+.event-card:nth-child(4) .event-poster{background:linear-gradient(135deg,#3a2a0a,#8a5a10);}
+.event-card:nth-child(5) .event-poster{background:linear-gradient(135deg,#1a2a5a,#1a5860);}
+.event-poster-icon{font-size:34px;opacity:.38;}
+.event-deadline{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10px;padding:3px 8px;border-radius:100px;backdrop-filter:blur(4px);}
+.event-body{padding:13px 14px;flex:1;display:flex;flex-direction:column;}
+.event-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;align-self:flex-start;margin-bottom:7px;}
+.etag-open{background:#e6f5ee;color:#1a5c3a;}.etag-recruit{background:#e6eef8;color:#1a3d7a;}.etag-art{background:#f5e6f0;color:#702a50;}.etag-science{background:#e6f4f5;color:#1a5860;}.etag-tram{background:#fff0d4;color:#7a4a10;}
+.event-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.5;flex:1;}
+.event-date{font-size:11px;color:var(--muted);margin-top:8px;}
+/* ══ 快速入口 ══ */
+.quick-band{background:var(--white);border-bottom:1px solid var(--line);}
+.quick-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.quick-item{display:flex;flex-direction:column;align-items:center;gap:5px;padding:18px 12px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);transition:background .18s,color .18s;}
+.quick-item:last-child{border-right:none;}
+.quick-item:hover{background:var(--cream);color:var(--gold);}
+.quick-icon{font-size:22px;}.quick-label{font-size:12px;font-weight:700;letter-spacing:.04em;}.quick-sub{font-size:10px;color:var(--muted);}
+@media(max-width:500px){.quick-inner{grid-template-columns:repeat(2,1fr);}.quick-item:nth-child(2){border-right:none;}}
+/* ══ FOOTER ══ */
+.site-footer{background:var(--navy);padding:52px 24px 28px;}
+.site-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px 28px;}
+.footer-brand-name{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;}
+.footer-brand-en{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;}
+.footer-brand-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,.38);}
+.footer-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;margin-bottom:14px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .18s;}
+.footer-col-links a:hover{color:var(--gold-lt);}
+.footer-bottom{max-width:1200px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.22);letter-spacing:.04em;}
+@media(max-width:720px){.site-footer-inner{grid-template-columns:1fr 1fr;}.footer-brand{grid-column:1/-1;}}
+@media(max-width:440px){.site-footer-inner{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
-
-<!-- ── HERO ── -->
-<section class="hero">
-  <div class="hero-grid"></div>
-  <div class="hero-orb orb1"></div>
-  <div class="hero-orb orb2"></div>
-  <div class="hero-orb orb3"></div>
-
-  <div class="hero-eyebrow">113 學年度招生中</div>
-
-  <h1 class="hero-title">
-    國立<span class="hero-title-accent">湘南</span><br>高級中學
-  </h1>
-
-  <p class="hero-tagline">National Xiangnan Senior High School</p>
-
-  <div class="hero-unique">
-    🏅 全台唯一・教育部認可・大學制高中
+<!-- ══ 層1：工具列 ══ -->
+<div class="nav-util">
+  <div class="nav-util-inner">
+    <a href="#" class="nav-util-link">網站導覽</a>
+    <a href="#" class="nav-util-link">English</a>
   </div>
-
-  <div class="hero-stats">
-    <div class="hero-stat">
-      <div class="hero-stat-num">9</div>
-      <div class="hero-stat-label">學院</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">51</div>
-      <div class="hero-stat-label">科別</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">5–7</div>
-      <div class="hero-stat-label">年修業</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">1–3</div>
-      <div class="hero-stat-label">年強制留學</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">學士</div>
-      <div class="hero-stat-label">畢業即取得</div>
-    </div>
-  </div>
-
-  <div class="hero-scroll">
-    <span>向下探索</span>
-    <div class="hero-scroll-line"></div>
-  </div>
-</section>
-
-<!-- ── INTRO BAND ── -->
-<section class="intro-band">
-  <div class="intro-band-inner fade-in">
-    <div>
-      <p class="intro-label">What Is 大學制高中</p>
-      <h2 class="intro-heading">國中畢業，直接讀大學？<br>是的——這就是湘南。</h2>
-      <div class="intro-body">
-        <p>台灣傳統求學路徑是：國中 → 高中3年 → 大學4年，共7年，才能取得學士學位。<strong>湘南高中打破了這個模式。</strong></p>
-        <p>國中畢業後直接入學湘南，不需另外考大學學測，在5至7年的整合式課程中，同步完成相當於高中與大學的學習，畢業時取得教育部正式認可的學士學位，法律效力與一般大學完全相同。</p>
-        <p>湘南不是為了「快一點畢業」而設計。它是為了讓你在最年輕的時候，就開始真正學你這一輩子要做的事。</p>
-      </div>
-      <a href="about.html#reform" class="intro-cta">了解改制故事 →</a>
-    </div>
-    <div class="intro-visual">
-      <div class="intro-card">
-        <div class="intro-card-icon">🎓</div>
-        <div class="intro-card-val">高中<br>+ 大學</div>
-        <div class="intro-card-label">一次完成</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">🏅</div>
-        <div class="intro-card-val">學士</div>
-        <div class="intro-card-label">畢業即取得</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">✈️</div>
-        <div class="intro-card-val">1–3年</div>
-        <div class="intro-card-label">強制海外留學</div>
-      </div>
-      <div class="intro-card">
-        <div class="intro-card-icon">🚃</div>
-        <div class="intro-card-val">全台唯一</div>
-        <div class="intro-card-label">校園輕軌</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── THREE PILLARS ── -->
-<section class="pillars">
-  <div class="container">
-    <div class="pillars-head fade-in">
-      <p class="pillars-eyebrow">Three Things That Define Us</p>
-      <h2 class="pillars-title">讓湘南與眾不同的三件事</h2>
-    </div>
-    <div class="pillars-grid fade-in">
-      <a href="about.html#reform" class="pillar">
-        <div class="pillar-stripe" style="background:linear-gradient(90deg,var(--gold),var(--gold-lt));"></div>
-        <div class="pillar-body">
-          <div class="pillar-icon">🎓</div>
-          <div class="pillar-title">大學制高中<br>台灣唯一、教育部認可</div>
-          <p class="pillar-desc">不是高中，不只是大學。湘南是台灣首創、至今唯一獲教育部認可的大學制高中。國中畢業入學，修業5至7年，取得學士學位。從第一天起，你學的就是你這輩子要做的事。</p>
-        </div>
-        <div class="pillar-foot" style="color:var(--gold);">了解改制故事 →</div>
-      </a>
-      <a href="about.html#abroad" class="pillar">
-        <div class="pillar-stripe" style="background:linear-gradient(90deg,#1a5860,#3a8890);"></div>
-        <div class="pillar-body">
-          <div class="pillar-icon">✈️</div>
-          <div class="pillar-title">強制海外留學<br>1–3年・最後一年返台</div>
-          <p class="pillar-desc">每位湘南學生，無論選擇哪個科別，都必須赴海外留學1至3年。在真實的異國環境中浸泡語言與文化，最後一學年返台完成畢業論文，確認外語門檻通過，方得畢業。</p>
-        </div>
-        <div class="pillar-foot" style="color:#3a8890;">查看留學安排 →</div>
-      </a>
-      <a href="departments.html" class="pillar">
-        <div class="pillar-stripe" style="background:linear-gradient(90deg,#5a2070,#9a50b0);"></div>
-        <div class="pillar-body">
-          <div class="pillar-icon">🏛️</div>
-          <div class="pillar-title">學院制・入學即定方向<br>9院51科任你選</div>
-          <p class="pillar-desc">傳播、商管、外語、設計、理學、國際人文、戲曲、工學、醫學，九大學院51個科別，涵蓋所有主要領域。入學時選定學院，享有專屬師資、設施與學院文化，從第一年就建立專業認同。</p>
-        </div>
-        <div class="pillar-foot" style="color:#5a2070;">瀏覽所有科別 →</div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ── QUOTE ── -->
-<div class="highlight-quote fade-in">
-  <p class="quote-text">
-    「我們今天改的不是名字——名字從沒有變過。我們改的是體制，讓湘南回到它最初想成為的樣子：<strong>一個讓人在最年輕的時候，就找到一生值得投入的事情的地方。</strong>」
-  </p>
-  <p class="quote-attr">— 陳毓民　第八任校長　2012年更名典禮</p>
 </div>
 
-<!-- ── COLLEGES STRIP ── -->
-<section class="colleges-strip fade-in">
-  <div class="strip-head">
-    <div class="strip-title">🏛️ 九大學院</div>
-    <a href="departments.html" class="strip-link">查看全部 51 個科別 →</a>
+<!-- ══ 層2：身分別 ══ -->
+<div class="nav-role">
+  <div class="nav-role-inner">
+    <span class="nav-role-label">我是</span>
+    <a href="admission.html" class="nav-role-link">應屆考生</a>
+    <a href="admission.html" class="nav-role-link">家長</a>
+    <a href="#" class="nav-role-link">在校生</a>
+    <a href="#" class="nav-role-link">訪客</a>
   </div>
-  <div class="strip-scroll">
-    <a href="departments.html?filter=sci"    class="strip-chip">🔭 理學院 <span style="font-size:10px;color:#888;">創立 1928</span></a>
-    <a href="departments.html?filter=eng"    class="strip-chip">⚙️ 工學院 <span style="font-size:10px;color:#888;">創立 1935</span></a>
-    <a href="departments.html?filter=med"    class="strip-chip">🏥 張誠景醫學院 <span style="font-size:10px;color:#888;">創立 1935</span></a>
-    <a href="departments.html?filter=lang"   class="strip-chip">🌐 外國語文學院 <span style="font-size:10px;color:#888;">創立 1935</span></a>
-    <a href="departments.html?filter=biz"    class="strip-chip">💼 商管學院 <span style="font-size:10px;color:#888;">創立 1945</span></a>
-    <a href="departments.html?filter=drama"  class="strip-chip">🎭 戲曲學院 <span style="font-size:10px;color:#888;">創立 1945</span></a>
-    <a href="departments.html?filter=intl"   class="strip-chip">🌏 國際與人文學院 <span style="font-size:10px;color:#888;">創立 1950</span></a>
-    <a href="departments.html?filter=comm"   class="strip-chip">📡 傳播學院 <span style="font-size:10px;color:#888;">創立 1958</span></a>
-    <a href="departments.html?filter=design" class="strip-chip">🎨 設計學院 <span style="font-size:10px;color:#888;">創立 1978</span></a>
-  </div>
-</section>
+</div>
 
-<!-- ── ANNOUNCEMENTS ── -->
-<section class="announce fade-in">
-  <div class="container">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:var(--navy);">📌 最新消息</h2>
-      <a href="admission.html" style="font-size:13px;color:var(--gold);font-weight:600;text-decoration:none;">查看完整招生資訊 →</a>
+<!-- ══ 層3：主導覽 ══ -->
+<nav class="nav-main">
+  <div class="nav-main-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-emblem">🏛️</div>
+      <div>
+        <div class="nav-logo-tc">國立湘南高級中學</div>
+        <div class="nav-logo-en">Xiangnan Senior High School</div>
+      </div>
+    </a>
+    <div class="nav-items">
+      <div class="nav-item NAV_HOME">
+        <a href="index.html" class="nav-item-link">首頁</a>
+      </div>
+      <div class="nav-item NAV_ABOUT">
+        <a href="about.html" class="nav-item-link">認識湘南 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="about.html#about"    class="nav-dropdown-link">學校簡介</a>
+          <a href="about.html#history"  class="nav-dropdown-link">發展歷程</a>
+          <a href="about.html#founders" class="nav-dropdown-link">創辦人與校長</a>
+        </div>
+      </div>
+      <div class="nav-item NAV_ACADEMIC">
+        <a href="#" class="nav-item-link">學術單位 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="college-sci.html"    class="nav-dropdown-link">🔭 理學院</a>
+          <a href="college-eng.html"    class="nav-dropdown-link">⚙️ 工學院</a>
+          <a href="college-med.html"    class="nav-dropdown-link">🏥 張誠景醫學院</a>
+          <a href="college-lang.html"   class="nav-dropdown-link">🌐 外國語文學院</a>
+          <a href="college-biz.html"    class="nav-dropdown-link">💼 商管學院</a>
+          <a href="college-drama.html"  class="nav-dropdown-link">🎭 戲曲學院</a>
+          <a href="college-intl.html"   class="nav-dropdown-link">🌏 國際與人文學院</a>
+          <a href="college-comm.html"   class="nav-dropdown-link">📡 傳播學院</a>
+          <a href="college-design.html" class="nav-dropdown-link">🎨 設計學院</a>
+        </div>
+      </div>
+      <div class="nav-item NAV_ADMIN">
+        <a href="admin.html" class="nav-item-link">行政單位</a>
+      </div>
+      <div class="nav-item NAV_ADMISSION">
+        <a href="admission.html" class="nav-item-link">入學資訊 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="admission.html#newstu"   class="nav-dropdown-link">應屆新生專區</a>
+          <a href="admission.html#exam"     class="nav-dropdown-link">學力測驗</a>
+          <a href="admission.html#apply"    class="nav-dropdown-link">申請入學</a>
+        </div>
+      </div>
+      <div class="nav-item NAV_CAMPUS">
+        <a href="#" class="nav-item-link">校園生活 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="about.html#colleges"       class="nav-dropdown-link">學院共同體</a>
+          <a href="about.html#abroad"         class="nav-dropdown-link">海外留學</a>
+          <a href="campus-tram.html"          class="nav-dropdown-link">輕軌系統</a>
+          <a href="campus-clubs.html"         class="nav-dropdown-link">課外社團</a>
+          <a href="campus-competition.html"   class="nav-dropdown-link">校園競賽</a>
+          <a href="campus-student-council.html" class="nav-dropdown-link">學生自治會</a>
+          <a href="campus-shops.html"         class="nav-dropdown-link">校內商家資訊</a>
+          <a href="campus-services.html"      class="nav-dropdown-link">校內服務申請</a>
+        </div>
+      </div>
+      <div class="nav-item NAV_NEWS">
+        <a href="news.html" class="nav-item-link">最新消息</a>
+      </div>
     </div>
-    <div class="announce-grid">
-      <div class="announce-card">
-        <span class="announce-tag">招生公告</span>
-        <div class="announce-date">2024.02.05</div>
-        <div class="announce-title">113學年度日間部申請入學簡章正式發布，即日起開放下載。</div>
+    <a href="admission.html" class="nav-cta">立即申請</a>
+    <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- 手機選單 -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-section">認識湘南</div>
+  <a href="about.html#about">學校簡介</a>
+  <a href="about.html#history">發展歷程</a>
+  <a href="about.html#founders">創辦人與校長</a>
+  <div class="mobile-menu-section">學術單位</div>
+  <a href="college-sci.html">🔭 理學院</a>
+  <a href="college-eng.html">⚙️ 工學院</a>
+  <a href="college-med.html">🏥 張誠景醫學院</a>
+  <a href="college-lang.html">🌐 外國語文學院</a>
+  <a href="college-biz.html">💼 商管學院</a>
+  <a href="college-drama.html">🎭 戲曲學院</a>
+  <a href="college-intl.html">🌏 國際與人文學院</a>
+  <a href="college-comm.html">📡 傳播學院</a>
+  <a href="college-design.html">🎨 設計學院</a>
+  <div class="mobile-menu-section">行政單位</div>
+  <a href="admin.html">行政單位一覽</a>
+  <div class="mobile-menu-section">入學資訊</div>
+  <a href="admission.html#newstu">應屆新生專區</a>
+  <a href="admission.html#exam">學力測驗</a>
+  <a href="admission.html#apply">申請入學</a>
+  <div class="mobile-menu-section">校園生活</div>
+  <a href="about.html#abroad">海外留學</a>
+  <a href="campus-tram.html">輕軌系統</a>
+  <a href="campus-clubs.html">課外社團</a>
+  <a href="campus-competition.html">校園競賽</a>
+  <a href="campus-student-council.html">學生自治會</a>
+  <a href="campus-shops.html">校內商家資訊</a>
+  <a href="campus-services.html">校內服務申請</a>
+  <div class="mobile-menu-section">其他</div>
+  <a href="news.html">最新消息</a>
+  <a href="admission.html" class="cta-mobile">✦ 立即申請入學</a>
+</div>
+<!-- ══ BANNER ══ -->
+<div class="banner" id="banner">
+  <div class="slide active">
+    <div class="slide-bg"></div><div class="slide-deco"></div><div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag">全台唯一大學制高中</span>
+      <h2 class="slide-title">找到方向，<br>然後全力以赴。</h2>
+      <p class="slide-sub">湘南是全台唯一的大學制高中。這裡的學生從入學第一天起，就在學自己選擇的領域——不是在準備，而是已經開始了。</p>
+      <a href="about.html#reform" class="slide-btn">認識湘南 →</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div><div class="slide-deco"></div><div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag">113 學年度招生中</span>
+      <h2 class="slide-title">9 學院・51 科別，<br>每一個都是一種未來。</h2>
+      <p class="slide-sub">從天文宇宙到醫學，從戲曲藝術到航空工程。選擇你真正想投入的領域，湘南陪你走完全程。</p>
+      <a href="admission.html" class="slide-btn">查看入學資訊 →</a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div><div class="slide-deco"></div><div class="slide-overlay"></div>
+    <div class="slide-content">
+      <span class="slide-tag">理學院・天文暨宇宙學科</span>
+      <h2 class="slide-title">台灣最近距離<br>通往 NASA 的路。</h2>
+      <p class="slide-sub">全台唯一天文暨宇宙學科，創立於1928年。多名湘南校友現任職於NASA及國際太空機構。</p>
+      <a href="college-sci.html" class="slide-btn">瀏覽所有科別 →</a>
+    </div>
+  </div>
+  <button class="banner-arrow prev" id="prevBtn">&#8592;</button>
+  <button class="banner-arrow next" id="nextBtn">&#8594;</button>
+  <div class="banner-dots">
+    <button class="dot active" data-index="0"></button>
+    <button class="dot" data-index="1"></button>
+    <button class="dot" data-index="2"></button>
+  </div>
+</div>
+<!-- ══ 校訊快報 ══ -->
+<section class="section bulletin-band">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">校訊快報</h2>
+      <a href="news.html" class="section-more">查看所有公告 →</a>
+    </div>
+    <div class="bulletin-list">
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">13</span><span class="bulletin-date-my">2024 / 08</span></div><div class="bulletin-text">113學年度第一學期<strong>新生註冊單已寄發</strong>，請新生確認收件並依通知完成報到手續。</div></a>
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">18</span><span class="bulletin-date-my">2024 / 07</span></div><div class="bulletin-text">113學年度日間部申請入學<strong>第二階段錄取名單</strong>已公布，請至公告頁面查詢。</div></a>
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">13</span><span class="bulletin-date-my">2024 / 07</span></div><div class="bulletin-text">113學年度<strong>第一階段錄取名單</strong>公布。放棄資格期限：7/13–7/15，請親自至教務處辦理。</div></a>
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">26</span><span class="bulletin-date-my">2024 / 06</span></div><div class="bulletin-text">各學院<strong>面試</strong>於6/26–6/28舉行，請確認場次並著正式服裝出席。</div></a>
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">15</span><span class="bulletin-date-my">2024 / 02</span></div><div class="bulletin-text">113學年度第一學期<strong>校內輕軌學期票</strong>開放購買（高二起），費用 NT$700。</div></a>
+      <a href="news.html" class="bulletin-item"><div class="bulletin-date"><span class="bulletin-date-day">05</span><span class="bulletin-date-my">2024 / 02</span></div><div class="bulletin-text">113學年度日間部<strong>招生簡章</strong>正式發布，即日起開放免費下載。</div></a>
+    </div>
+  </div>
+</section>
+<!-- ══ 為什麼選擇大學制高中 ══ -->
+<section class="section why-band">
+  <div class="section-inner">
+    <div class="why-top">
+      <div>
+        <p class="why-eyebrow">Why Xiangnan</p>
+        <h2 class="why-title">為什麼選擇<br>大學制高中？</h2>
+        <div class="why-body">
+          <p>湘南高中是全台唯一獲教育部認可的大學制高中。這種辦學方式打破了傳統求學路徑的分隔，讓學生在最有活力的青春年華，就能全心投入自己選擇的專業領域。</p>
+          <p>這不只是制度上的創新，更是一種對年輕人的信任：相信他們有能力在十五歲做出有意義的選擇，並為這個選擇負責。</p>
+        </div>
+        <a href="about.html#reform" class="why-cta">閱讀完整改制故事 →</a>
       </div>
-      <div class="announce-card">
-        <span class="announce-tag">學力測驗</span>
-        <div class="announce-date">2024.04.27–28</div>
-        <div class="announce-title">113學年度入學學力測驗將於4月27–28日（六、日）舉行，全台20個考場同步開考。</div>
+      <div class="why-points">
+        <div class="why-point"><div class="why-point-icon">🎯</div><div><div class="why-point-title">從第一天就開始，不是準備開始</div><div class="why-point-desc">入學即選定學院，從高一就修習學院核心課程。每一堂課都與你的未來直接相關，每一年都在累積真實的專業深度。</div></div></div>
+        <div class="why-point"><div class="why-point-icon">🌍</div><div><div class="why-point-title">走出去，帶著視野回來</div><div class="why-point-desc">每位湘南學生在學期間都必須赴海外留學一到三年。在異鄉的生活與學習，讓你帶回的不只是語言能力，而是看待世界的不同方式。</div></div></div>
+        <div class="why-point"><div class="why-point-icon">🏅</div><div><div class="why-point-title">畢業即取得學士學位</div><div class="why-point-desc">修業5至7年，完成畢業專題論文後，取得教育部正式認可的學士學位，與一般大學完全等效。</div></div></div>
       </div>
-      <div class="announce-card">
-        <span class="announce-tag">申請入學</span>
-        <div class="announce-date">2024.06.04–10</div>
-        <div class="announce-title">113學年度申請入學開放報名，請備妥相關資料於期限內完成申請。</div>
-      </div>
-      <div class="announce-card" style="border-left-color:var(--navy);">
-        <span class="announce-tag" style="background:#e8eef8;color:#1a3060;">輕軌公告</span>
-        <div class="announce-date">113學年度</div>
-        <div class="announce-title">113學年度第一學期校內輕軌學期票（高二起）開放購買，每學期NT$700。</div>
+    </div>
+    <p class="portals-label">你想先了解什麼？</p>
+    <div class="portals-grid">
+      <a href="about.html" class="portal-card"><div class="portal-icon">🏫</div><div class="portal-title">認識這所學校</div><div class="portal-desc">湘南的歷史、辦學理念、改制故事，以及讓這所學校與眾不同的每一個細節。</div><div class="portal-link">學校介紹 →</div></a>
+      <a href="college-sci.html" class="portal-card"><div class="portal-icon">🏛️</div><div class="portal-title">找到你的學院</div><div class="portal-desc">9大學院，從天文到醫學，從設計到外交。選擇你真正想投入的領域。</div><div class="portal-link">學術單位 →</div></a>
+      <a href="admission.html" class="portal-card"><div class="portal-icon">📋</div><div class="portal-title">了解入學方式</div><div class="portal-desc">113學年度的學力測驗時程、申請條件、各科別招生名額與成績比序公式，一頁看完。</div><div class="portal-link">入學資訊 →</div></a>
+    </div>
+  </div>
+</section>
+<!-- ══ 校園生活 ══ -->
+<section class="section life-band">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">校園生活</h2>
+      <a href="about.html#life" class="section-more">了解更多 →</a>
+    </div>
+    <div class="life-grid">
+      <a href="about.html#colleges" class="life-card"><div class="life-card-img"><span style="font-size:38px;opacity:.3;">🏛️</span></div><div class="life-card-body"><div class="life-card-icon">🏛️</div><div class="life-card-title">學院共同體</div><div class="life-card-desc">入學即成為學院大家庭一員，學院成果展、業界參訪、跨科交流，五至七年的深厚情誼。</div></div></a>
+      <a href="about.html#abroad" class="life-card"><div class="life-card-img"><span style="font-size:38px;opacity:.3;">✈️</span></div><div class="life-card-body"><div class="life-card-icon">✈️</div><div class="life-card-title">海外留學生活</div><div class="life-card-desc">每位學生在學期間赴海外深度生活1至3年，融入當地、開拓視野，是湘南最珍貴的成長經歷。</div></div></a>
+      <a href="campus-tram.html" class="life-card"><div class="life-card-img"><span style="font-size:38px;opacity:.3;">🚃</span></div><div class="life-card-body"><div class="life-card-icon">🚃</div><div class="life-card-title">校園輕軌</div><div class="life-card-desc">全台唯一校園輕軌連結正興、繼承、藝學三大校區，課間跑班最快2分鐘一班。</div></div></a>
+      <a href="campus-clubs.html" class="life-card"><div class="life-card-img"><span style="font-size:38px;opacity:.3;">🎯</span></div><div class="life-card-body"><div class="life-card-icon">🎯</div><div class="life-card-title">社團與競賽</div><div class="life-card-desc">超過80個社團，模擬聯合國、設計大賽、工程挑戰——課堂之外，同樣精彩。</div></div></a>
+    </div>
+  </div>
+</section>
+<!-- ══ 活動快報 ══ -->
+<section class="section events-band">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 class="section-title">活動快報</h2>
+      <a href="news.html" class="section-more">查看更多 →</a>
+    </div>
+    <div class="events-scroll-wrap">
+      <div class="events-grid">
+        <a href="news.html" class="event-card"><div class="event-poster"><div class="event-poster-icon">🎓</div><span class="event-deadline">截止 07/30</span></div><div class="event-body"><span class="event-tag etag-recruit">招生</span><div class="event-title">113學年度新生到校報到</div><div class="event-date">2024.07.28 – 07.30</div></div></a>
+        <a href="college-sci.html" class="event-card"><div class="event-poster"><div class="event-poster-icon">🔭</div><span class="event-deadline">每月開放</span></div><div class="event-body"><span class="event-tag etag-science">理學院</span><div class="event-title">湘南天文台 公眾開放觀測日</div><div class="event-date">每月第一個週六 19:00</div></div></a>
+        <a href="college-drama.html" class="event-card"><div class="event-poster"><div class="event-poster-icon">🎭</div><span class="event-deadline">05/18</span></div><div class="event-body"><span class="event-tag etag-art">戲曲學院</span><div class="event-title">113學年度戲曲學院年度公演《鏡中月》</div><div class="event-date">2024.05.18 正興校區大講堂</div></div></a>
+        <a href="news.html" class="event-card"><div class="event-poster"><div class="event-poster-icon">🌏</div><span class="event-deadline">04/14</span></div><div class="event-body"><span class="event-tag etag-open">國際交流</span><div class="event-title">國際文化週・16國留學生共同參展</div><div class="event-date">2024.04.10 – 04.14 繼承校區廣場</div></div></a>
+        <a href="campus-tram.html" class="event-card"><div class="event-poster"><div class="event-poster-icon">🚃</div><span class="event-deadline">常設</span></div><div class="event-body"><span class="event-tag etag-tram">輕軌</span><div class="event-title">113學年度第一學期輕軌學期票開放購買</div><div class="event-date">即日起・NT$700 / 學期</div></div></a>
       </div>
     </div>
   </div>
 </section>
-
-<!-- ── CTA BAND ── -->
-<section class="cta-band fade-in">
-  <h2 class="cta-title">準備好了嗎？</h2>
-  <p class="cta-sub">了解完整的入學條件、報名時程與各科別招生名額，<br>或瀏覽所有學院科別，找到屬於你的方向。</p>
-  <div class="cta-buttons">
-    <a href="admission.html" class="cta-btn cta-btn-primary">查看入學資訊</a>
-    <a href="departments.html" class="cta-btn cta-btn-secondary">瀏覽所有科別</a>
-    <a href="about.html" class="cta-btn cta-btn-secondary">認識學校</a>
+<!-- ══ 快速入口 ══ -->
+<nav class="quick-band">
+  <div class="quick-inner">
+    <a href="about.html#reform" class="quick-item"><span class="quick-icon">🎓</span><span class="quick-label">大學制高中</span><span class="quick-sub">什麼是湘南？</span></a>
+    <a href="college-sci.html"  class="quick-item"><span class="quick-icon">🏛️</span><span class="quick-label">學術單位</span><span class="quick-sub">9 院・51 科</span></a>
+    <a href="admission.html"    class="quick-item"><span class="quick-icon">📋</span><span class="quick-label">入學資訊</span><span class="quick-sub">113 學年度招生</span></a>
+    <a href="news.html"         class="quick-item"><span class="quick-icon">📢</span><span class="quick-label">所有公告</span><span class="quick-sub">校訊・活動・招生</span></a>
   </div>
-</section>
-
-<script src="site-components.js"></script>
+</nav>
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div class="footer-brand">
+      <div class="footer-brand-name">國立湘南高級中學</div>
+      <div class="footer-brand-en">National Xiangnan Senior High School</div>
+      <p class="footer-brand-desc">全台唯一大學制高中，教育部正式認可。<br>國中畢業直接入學，修業5至7年，<br>畢業取得學士學位。</p>
+    </div>
+    <div>
+      <div class="footer-col-title">認識湘南</div>
+      <ul class="footer-col-links">
+        <li><a href="about.html#about">學校簡介</a></li>
+        <li><a href="about.html#history">發展歷程</a></li>
+        <li><a href="about.html#founders">創辦人與校長</a></li>
+        <li><a href="about.html#reform">為何大學制高中</a></li>
+        <li><a href="admin.html">行政單位</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">學術單位</div>
+      <ul class="footer-col-links">
+        <li><a href="college-sci.html">理學院</a></li>
+        <li><a href="college-med.html">張誠景醫學院</a></li>
+        <li><a href="college-eng.html">工學院</a></li>
+        <li><a href="college-lang.html">外國語文學院</a></li>
+        <li><a href="college-biz.html">商管學院</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">入學資訊</div>
+      <ul class="footer-col-links">
+        <li><a href="admission.html#newstu">應屆新生專區</a></li>
+        <li><a href="admission.html#exam">學力測驗</a></li>
+        <li><a href="admission.html#apply">申請入學</a></li>
+        <li><a href="campus-tram.html">輕軌系統</a></li>
+        <li><a href="news.html">最新消息</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2024 國立湘南高級中學 教務處招生組・本網站資料依113學年度官方簡章整理，如有異動以學校公告為準</span>
+  </div>
+</footer>
 <script>
-  // 若從其他頁面帶 filter 參數到首頁的學院連結，跳轉到 departments.html 並帶參數
-  document.querySelectorAll('a[href^="departments.html?filter="]').forEach(link=>{
-    link.addEventListener('click', e=>{
-      // let normal navigation handle it
-    });
-  });
+const slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('.dot');
+let current=0,timer;
+function goTo(n){slides[current].classList.remove('active');dots[current].classList.remove('active');current=(n+slides.length)%slides.length;slides[current].classList.add('active');dots[current].classList.add('active');}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>goTo(current+1),5500);}
+document.getElementById('nextBtn').addEventListener('click',()=>{goTo(current+1);startTimer();});
+document.getElementById('prevBtn').addEventListener('click',()=>{goTo(current-1);startTimer();});
+dots.forEach(d=>d.addEventListener('click',()=>{goTo(+d.dataset.index);startTimer();}));
+let tx=0;
+document.getElementById('banner').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.getElementById('banner').addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40){goTo(d>0?current+1:current-1);startTimer();}});
+startTimer();
+document.getElementById('navBurger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
 </script>
 </body>
 </html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行政單位｜國立湘南高級中學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a2e;--navy2:#132240;--gold:#c8923a;--gold-lt:#e8b45c;--gold-pale:#f7e8cc;--cream:#faf6ef;--white:#fff;--ink:#1c2b3a;--muted:#7a8696;--line:rgba(0,0,0,.08);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);}
+.nav-util{background:#06101e;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:flex-end;}
+.nav-util-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;padding:7px 14px;border-left:1px solid rgba(255,255,255,.07);letter-spacing:.06em;transition:color .18s;}
+.nav-util-link:first-child{border-left:none;}.nav-util-link:hover{color:var(--gold-lt);}
+.nav-role{background:#0e1f38;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-role-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;}
+.nav-role-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:7px 14px 7px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;white-space:nowrap;}
+.nav-role-link{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;padding:7px 14px;border-right:1px solid rgba(255,255,255,.07);letter-spacing:.04em;transition:color .18s;}
+.nav-role-link:hover{color:var(--gold-lt);}
+.nav-main{position:sticky;top:0;z-index:9000;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,146,58,.18);box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-main-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;height:56px;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:auto;}
+.nav-logo-emblem{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:17px;}
+.nav-logo-tc{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.nav-logo-en{font-size:9px;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;}
+.nav-items{display:flex;align-items:stretch;}
+.nav-item{position:relative;}
+.nav-item-link{display:flex;align-items:center;gap:5px;height:56px;padding:0 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;letter-spacing:.04em;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;}
+.nav-item-link:hover{color:var(--gold-lt);}
+.nav-item.active .nav-item-link{color:var(--gold-lt);border-bottom-color:var(--gold);}
+.nav-item-arrow{font-size:8px;opacity:.5;transition:transform .2s;}
+.nav-item:hover .nav-item-arrow{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 2px);left:0;background:var(--navy2);border:1px solid rgba(200,146,58,.2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);min-width:180px;padding:8px 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:100;}
+.nav-item:hover .nav-dropdown,.nav-item:focus-within .nav-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.nav-dropdown-link{display:block;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;transition:background .15s,color .15s;white-space:nowrap;}
+.nav-dropdown-link:hover{background:rgba(200,146,58,.1);color:var(--gold-lt);}
+.nav-cta{align-self:center;margin-left:12px;padding:8px 18px;background:var(--gold);color:var(--navy);border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:background .18s;}
+.nav-cta:hover{background:var(--gold-lt);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:8px;background:none;border:none;align-self:center;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(11,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;z-index:8999;border-bottom:1px solid rgba(200,146,58,.2);max-height:calc(100vh - 56px);overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 24px;font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);}
+.mobile-menu a:hover{color:var(--gold-lt);}
+.mobile-menu-section{padding:8px 24px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mobile-menu .cta-mobile{color:var(--gold-lt);font-weight:700;}
+@media(max-width:860px){.nav-items{display:none;}.nav-cta{display:none;}.nav-burger{display:flex;}}
+@media(max-width:540px){.nav-util,.nav-role{display:none;}.nav-logo-en{display:none;}}
+
+/* PAGE */
+.page-header{background:var(--navy);padding:48px 24px 40px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 100% at 20% 60%,rgba(200,146,58,.08),transparent);}
+.page-header-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:10px;position:relative;}
+.page-header-title{font-family:'Noto Serif TC',serif;font-size:clamp(26px,4vw,40px);font-weight:900;color:#fff;position:relative;}
+.page-header-sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.4);position:relative;}
+
+.admin-wrap{max-width:960px;margin:0 auto;padding:52px 24px 72px;}
+
+/* 區塊 */
+.admin-section{margin-bottom:40px;}
+.admin-dept{
+  background:var(--white);border-radius:14px;
+  overflow:hidden;box-shadow:0 1px 10px rgba(0,0,0,.07);
+  margin-bottom:14px;
+}
+.admin-dept-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;background:var(--navy);cursor:pointer;
+  user-select:none;
+}
+.admin-dept-name{
+  font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;
+  display:flex;align-items:center;gap:10px;
+}
+.admin-dept-icon{font-size:18px;}
+.admin-dept-meta{font-size:12px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:14px;}
+.admin-dept-toggle{font-size:14px;color:rgba(255,255,255,.5);transition:transform .25s;}
+.admin-dept.open .admin-dept-toggle{transform:rotate(180deg);}
+
+.admin-dept-body{display:none;padding:18px 22px;}
+.admin-dept.open .admin-dept-body{display:block;}
+
+.admin-unit-list{display:flex;flex-direction:column;gap:0;}
+.admin-unit{
+  display:flex;align-items:start;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--line);gap:16px;
+  flex-wrap:wrap;
+}
+.admin-unit:last-child{border-bottom:none;}
+.admin-unit-name{
+  font-size:14px;font-weight:500;color:var(--navy);
+  display:flex;align-items:center;gap:6px;
+}
+.admin-unit-name a{color:var(--gold);text-decoration:none;}
+.admin-unit-name a:hover{text-decoration:underline;}
+.admin-unit-ext{font-size:12px;color:var(--muted);}
+.admin-unit-subs{width:100%;padding-left:16px;margin-top:4px;display:flex;flex-direction:column;gap:0;}
+.admin-unit-sub{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:6px 0;border-bottom:1px dashed var(--line);
+  font-size:13px;color:#555;
+}
+.admin-unit-sub:last-child{border-bottom:none;}
+.admin-unit-sub a{color:var(--gold);text-decoration:none;font-size:13px;}
+.admin-unit-sub a:hover{text-decoration:underline;}
+.admin-unit-sub-ext{font-size:11px;color:var(--muted);}
+
+/* 區塊標題 */
+.admin-cat-title{
+  font-family:'Noto Serif TC',serif;font-size:13px;font-weight:700;
+  color:var(--muted);letter-spacing:.12em;text-transform:uppercase;
+  margin:32px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);
+}
+.admin-cat-title:first-child{margin-top:0;}
+
+/* Footer */
+.site-footer{background:var(--navy);padding:48px 24px 24px;}
+.site-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px 24px;}
+.footer-brand-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:900;color:#fff;margin-bottom:4px;}
+.footer-brand-en{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.footer-brand-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,.38);}
+.footer-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;margin-bottom:12px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.footer-col-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .18s;}
+.footer-col-links a:hover{color:var(--gold-lt);}
+.footer-bottom{max-width:1200px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.22);}
+@media(max-width:720px){.site-footer-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:440px){.site-footer-inner{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- 導覽列 -->
+<div class="nav-util"><div class="nav-util-inner"><a href="#" class="nav-util-link">網站導覽</a><a href="#" class="nav-util-link">English</a></div></div>
+<div class="nav-role"><div class="nav-role-inner"><span class="nav-role-label">我是</span><a href="admission.html" class="nav-role-link">應屆考生</a><a href="admission.html" class="nav-role-link">家長</a><a href="#" class="nav-role-link">在校生</a><a href="#" class="nav-role-link">訪客</a></div></div>
+<nav class="nav-main">
+  <div class="nav-main-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-emblem">🏛️</div><div><div class="nav-logo-tc">國立湘南高級中學</div><div class="nav-logo-en">Xiangnan Senior High School</div></div></a>
+    <div class="nav-items">
+      <div class="nav-item"><a href="index.html" class="nav-item-link">首頁</a></div>
+      <div class="nav-item"><a href="about.html" class="nav-item-link">認識湘南 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#about" class="nav-dropdown-link">學校簡介</a><a href="about.html#history" class="nav-dropdown-link">發展歷程</a><a href="about.html#founders" class="nav-dropdown-link">創辦人與校長</a></div></div>
+      <div class="nav-item"><a href="college-sci.html" class="nav-item-link">學術單位 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="college-sci.html" class="nav-dropdown-link">🔭 理學院</a><a href="college-eng.html" class="nav-dropdown-link">⚙️ 工學院</a><a href="college-med.html" class="nav-dropdown-link">🏥 張誠景醫學院</a><a href="college-lang.html" class="nav-dropdown-link">🌐 外國語文學院</a><a href="college-biz.html" class="nav-dropdown-link">💼 商管學院</a><a href="college-drama.html" class="nav-dropdown-link">🎭 戲曲學院</a><a href="college-intl.html" class="nav-dropdown-link">🌏 國際與人文學院</a><a href="college-comm.html" class="nav-dropdown-link">📡 傳播學院</a><a href="college-design.html" class="nav-dropdown-link">🎨 設計學院</a></div></div>
+      <div class="nav-item active"><a href="admin.html" class="nav-item-link">行政單位</a></div>
+      <div class="nav-item"><a href="admission.html" class="nav-item-link">入學資訊 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="admission.html#newstu" class="nav-dropdown-link">應屆新生專區</a><a href="admission.html#exam" class="nav-dropdown-link">學力測驗</a><a href="admission.html#apply" class="nav-dropdown-link">申請入學</a></div></div>
+      <div class="nav-item"><a href="#" class="nav-item-link">校園生活 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#colleges" class="nav-dropdown-link">學院共同體</a><a href="about.html#abroad" class="nav-dropdown-link">海外留學</a><a href="campus-tram.html" class="nav-dropdown-link">輕軌系統</a><a href="campus-clubs.html" class="nav-dropdown-link">課外社團</a><a href="campus-competition.html" class="nav-dropdown-link">校園競賽</a><a href="campus-student-council.html" class="nav-dropdown-link">學生自治會</a><a href="campus-shops.html" class="nav-dropdown-link">校內商家資訊</a><a href="campus-services.html" class="nav-dropdown-link">校內服務申請</a></div></div>
+      <div class="nav-item"><a href="news.html" class="nav-item-link">最新消息</a></div>
+    </div>
+    <a href="admission.html" class="nav-cta">立即申請</a>
+    <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-section">認識湘南</div><a href="about.html#about">學校簡介</a><a href="about.html#history">發展歷程</a><a href="about.html#founders">創辦人與校長</a>
+  <div class="mobile-menu-section">學術單位</div><a href="college-sci.html">🔭 理學院</a><a href="college-eng.html">⚙️ 工學院</a><a href="college-med.html">🏥 張誠景醫學院</a><a href="college-lang.html">🌐 外國語文學院</a><a href="college-biz.html">💼 商管學院</a><a href="college-drama.html">🎭 戲曲學院</a><a href="college-intl.html">🌏 國際與人文學院</a><a href="college-comm.html">📡 傳播學院</a><a href="college-design.html">🎨 設計學院</a>
+  <div class="mobile-menu-section">行政單位</div><a href="admin.html" class="active">行政單位一覽</a>
+  <div class="mobile-menu-section">入學資訊</div><a href="admission.html#newstu">應屆新生專區</a><a href="admission.html#exam">學力測驗</a><a href="admission.html#apply">申請入學</a>
+  <div class="mobile-menu-section">校園生活</div><a href="about.html#abroad">海外留學</a><a href="campus-tram.html">輕軌系統</a><a href="campus-clubs.html">課外社團</a><a href="campus-competition.html">校園競賽</a>
+  <div class="mobile-menu-section">其他</div><a href="news.html">最新消息</a><a href="admission.html" class="cta-mobile">✦ 立即申請入學</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <p class="page-header-eyebrow">Administration</p>
+  <h1 class="page-header-title">行政單位</h1>
+  <p class="page-header-sub">各處室聯絡資訊與業務說明</p>
+</div>
+
+<div class="admin-wrap">
+
+  <!-- 校長室 -->
+  <p class="admin-cat-title">校務領導</p>
+
+  <div class="admin-section">
+    <div class="admin-dept open">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">🏛️</span>校長室</div>
+        <div class="admin-dept-meta"><span>分機 2001</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit">
+            <div class="admin-unit-name">校長室・秘書組</div>
+            <div class="admin-unit-ext">分機 2001、2002</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">文書組</div>
+            <div class="admin-unit-ext">分機 2003</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">媒體公關組</div>
+            <div class="admin-unit-ext">分機 2004</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 教學行政 -->
+  <p class="admin-cat-title">教學行政</p>
+
+  <div class="admin-section">
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">📚</span>教務處</div>
+        <div class="admin-dept-meta"><span>分機 2101</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit">
+            <div class="admin-unit-name">招生組</div>
+            <div class="admin-unit-ext">分機 2102、2103</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">課務組</div>
+            <div class="admin-unit-ext">分機 2104</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">註冊組</div>
+            <div class="admin-unit-ext">分機 2105</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">海外留學業務組</div>
+            <div class="admin-unit-ext">分機 2106、2107</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">教學品質中心</div>
+            <div class="admin-unit-ext">分機 2110</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">👩‍🎓</span>學生事務處</div>
+        <div class="admin-dept-meta"><span>分機 2201</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit">
+            <div class="admin-unit-name">生活輔導組</div>
+            <div class="admin-unit-ext">分機 2202</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">課外活動輔導組</div>
+            <div class="admin-unit-ext">分機 2203</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">住宿輔導組</div>
+            <div class="admin-unit-ext">分機 2204、2205</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">衛生保健組</div>
+            <div class="admin-unit-ext">分機 2206</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">諮商輔導中心</div>
+            <div class="admin-unit-ext">分機 2210、2211</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">原住民族學生資源中心</div>
+            <div class="admin-unit-ext">分機 2215</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">🌐</span>國際事務處</div>
+        <div class="admin-dept-meta"><span>分機 2301</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit">
+            <div class="admin-unit-name">國際交流組</div>
+            <div class="admin-unit-ext">分機 2302</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">境外生輔導組</div>
+            <div class="admin-unit-ext">分機 2303</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">留學業務組</div>
+            <div class="admin-unit-ext">分機 2304、2305</div>
+          </div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">姊妹校合作組</div>
+            <div class="admin-unit-ext">分機 2306</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 行政支援 -->
+  <p class="admin-cat-title">行政支援</p>
+
+  <div class="admin-section">
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">🏗️</span>總務處</div>
+        <div class="admin-dept-meta"><span>分機 2401</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">事務組</div><div class="admin-unit-ext">分機 2402</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">資產管理組</div><div class="admin-unit-ext">分機 2403</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">出納組</div><div class="admin-unit-ext">分機 2404</div></div>
+          <div class="admin-unit">
+            <div class="admin-unit-name">輕軌系統管理中心</div>
+            <div class="admin-unit-ext">分機 2410、2411</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">💻</span>資訊處</div>
+        <div class="admin-dept-meta"><span>分機 2501</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">網路管理組</div><div class="admin-unit-ext">分機 2502</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">校務資訊組</div><div class="admin-unit-ext">分機 2503</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">教學支援組</div><div class="admin-unit-ext">分機 2504</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">💰</span>財務處</div>
+        <div class="admin-dept-meta"><span>分機 2601</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">會計組</div><div class="admin-unit-ext">分機 2602</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">預算組</div><div class="admin-unit-ext">分機 2603</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">獎助學金業務組</div><div class="admin-unit-ext">分機 2604</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">👥</span>人力資源處</div>
+        <div class="admin-dept-meta"><span>分機 2701</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">教師人事組</div><div class="admin-unit-ext">分機 2702</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">職員人事組</div><div class="admin-unit-ext">分機 2703</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">薪資福利組</div><div class="admin-unit-ext">分機 2704</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 學術資源 -->
+  <p class="admin-cat-title">學術資源</p>
+
+  <div class="admin-section">
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">📖</span>圖書館</div>
+        <div class="admin-dept-meta"><span>分機 2801</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">採編組</div><div class="admin-unit-ext">分機 2802</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">典藏閱覽組</div><div class="admin-unit-ext">分機 2803</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">數位資訊組</div><div class="admin-unit-ext">分機 2804</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">校史館</div><div class="admin-unit-ext">分機 2805</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dept">
+      <div class="admin-dept-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="admin-dept-name"><span class="admin-dept-icon">🏥</span>醫學院附屬醫院行政處</div>
+        <div class="admin-dept-meta"><span>分機 3001</span><span class="admin-dept-toggle">▾</span></div>
+      </div>
+      <div class="admin-dept-body">
+        <div class="admin-unit-list">
+          <div class="admin-unit"><div class="admin-unit-name">醫務行政組</div><div class="admin-unit-ext">分機 3002</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">醫學教育組</div><div class="admin-unit-ext">分機 3003</div></div>
+          <div class="admin-unit"><div class="admin-unit-name">病患服務中心</div><div class="admin-unit-ext">分機 3010</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /admin-wrap -->
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div><div class="footer-brand-name">國立湘南高級中學</div><div class="footer-brand-en">National Xiangnan Senior High School</div><p class="footer-brand-desc">全台唯一大學制高中，教育部正式認可。</p></div>
+    <div><div class="footer-col-title">認識湘南</div><ul class="footer-col-links"><li><a href="about.html#about">學校簡介</a></li><li><a href="about.html#history">發展歷程</a></li><li><a href="about.html#founders">創辦人與校長</a></li><li><a href="admin.html">行政單位</a></li></ul></div>
+    <div><div class="footer-col-title">學術單位</div><ul class="footer-col-links"><li><a href="college-sci.html">理學院</a></li><li><a href="college-med.html">張誠景醫學院</a></li><li><a href="college-eng.html">工學院</a></li><li><a href="college-lang.html">外國語文學院</a></li><li><a href="college-biz.html">商管學院</a></li></ul></div>
+    <div><div class="footer-col-title">入學資訊</div><ul class="footer-col-links"><li><a href="admission.html#newstu">應屆新生專區</a></li><li><a href="admission.html#exam">學力測驗</a></li><li><a href="admission.html#apply">申請入學</a></li><li><a href="news.html">最新消息</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2024 國立湘南高級中學 教務處・如有異動以學校公告為準</span></div>
+</footer>
+
+<script>
+document.getElementById('navBurger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+</script>
+</body>
+</html>
