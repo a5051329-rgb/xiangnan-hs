@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>理學院｜國立湘南高級中學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1a2e;--navy2:#132240;--gold:#c8923a;--gold-lt:#e8b45c;--gold-pale:#f7e8cc;
+  --cream:#faf6ef;--white:#fff;--ink:#1c2b3a;--muted:#7a8696;--line:rgba(0,0,0,.08);
+  --sci:#1a5860;--sci-lt:#2a7a80;--sci-pale:#e6f4f5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);}
+
+/* ══ NAV (三層) ══ */
+.nav-util{background:#06101e;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:flex-end;}
+.nav-util-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;padding:7px 14px;border-left:1px solid rgba(255,255,255,.07);letter-spacing:.06em;transition:color .18s;}
+.nav-util-link:first-child{border-left:none;}.nav-util-link:hover{color:var(--gold-lt);}
+.nav-role{background:#0e1f38;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-role-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;}
+.nav-role-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:7px 14px 7px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;white-space:nowrap;}
+.nav-role-link{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;padding:7px 14px;border-right:1px solid rgba(255,255,255,.07);transition:color .18s;}
+.nav-role-link:hover{color:var(--gold-lt);}
+.nav-main{position:sticky;top:0;z-index:9000;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,146,58,.18);box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-main-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;height:56px;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:auto;}
+.nav-logo-emblem{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:17px;}
+.nav-logo-tc{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.nav-logo-en{font-size:9px;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;}
+.nav-items{display:flex;align-items:stretch;}
+.nav-item{position:relative;}
+.nav-item-link{display:flex;align-items:center;gap:5px;height:56px;padding:0 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;}
+.nav-item-link:hover{color:var(--gold-lt);}
+.nav-item.active .nav-item-link{color:var(--gold-lt);border-bottom-color:var(--gold);}
+.nav-item-arrow{font-size:8px;opacity:.5;transition:transform .2s;}
+.nav-item:hover .nav-item-arrow{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 2px);left:0;background:var(--navy2);border:1px solid rgba(200,146,58,.2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);min-width:180px;padding:8px 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:100;}
+.nav-item:hover .nav-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.nav-dropdown-link{display:block;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
+.nav-dropdown-link:hover,.nav-dropdown-link.current{background:rgba(200,146,58,.1);color:var(--gold-lt);}
+.nav-cta{align-self:center;margin-left:12px;padding:8px 18px;background:var(--gold);color:var(--navy);border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:background .18s;}
+.nav-cta:hover{background:var(--gold-lt);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:8px;background:none;border:none;align-self:center;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(11,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;z-index:8999;border-bottom:1px solid rgba(200,146,58,.2);max-height:calc(100vh - 56px);overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 24px;font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);}
+.mobile-menu a:hover{color:var(--gold-lt);}
+.mobile-menu-section{padding:8px 24px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mobile-menu .cta-mobile{color:var(--gold-lt);font-weight:700;}
+@media(max-width:860px){.nav-items{display:none;}.nav-cta{display:none;}.nav-burger{display:flex;}}
+@media(max-width:540px){.nav-util,.nav-role{display:none;}.nav-logo-en{display:none;}}
+
+/* ══ PAGE SUB-NAV ══ */
+.page-subnav{
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  position:sticky;top:56px;z-index:800;
+}
+.page-subnav-inner{
+  max-width:1080px;margin:0 auto;padding:0 24px;
+  display:flex;overflow-x:auto;scrollbar-width:none;
+}
+.page-subnav-inner::-webkit-scrollbar{display:none;}
+.subnav-link{
+  padding:13px 16px;font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:all .18s;
+}
+.subnav-link:hover{color:var(--sci);}
+.subnav-link.active{color:var(--sci);border-bottom-color:var(--sci);}
+
+/* ══ HERO ══ */
+.college-hero{
+  background:var(--sci);
+  min-height:360px;
+  display:flex;align-items:flex-end;
+  position:relative;overflow:hidden;
+  padding:52px 24px 48px;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.hero-orb-1{width:500px;height:500px;background:rgba(255,255,255,.06);top:-120px;right:-60px;}
+.hero-orb-2{width:300px;height:300px;background:rgba(42,120,128,.4);bottom:-60px;left:10%;}
+.hero-inner{max-width:1080px;margin:0 auto;width:100%;position:relative;z-index:1;}
+.hero-breadcrumb{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-breadcrumb a{color:rgba(255,255,255,.45);text-decoration:none;}
+.hero-breadcrumb a:hover{color:rgba(255,255,255,.8);}
+.hero-top{display:flex;align-items:flex-start;gap:32px;flex-wrap:wrap;}
+.hero-left{max-width:680px;}
+.hero-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:10px;}
+.hero-icon{font-size:48px;margin-bottom:12px;line-height:1;}
+.hero-name{font-family:'Noto Serif TC',serif;font-size:clamp(32px,5vw,52px);font-weight:900;color:#fff;line-height:1.1;margin-bottom:6px;}
+.hero-en{font-size:15px;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-bottom:8px;}
+.hero-stats-row{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;}
+.hero-stat-inline{display:flex;align-items:baseline;gap:5px;}
+.hero-stat-inline-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:#fff;line-height:1;}
+.hero-stat-inline-label{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;}
+
+/* ══ 共用 section ══ */
+.section{padding:60px 24px;}
+.container{max-width:1080px;margin:0 auto;}
+.sec-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--sci);font-weight:700;margin-bottom:10px;}
+.sec-title{font-family:'Noto Serif TC',serif;font-size:clamp(22px,3vw,30px);font-weight:900;color:var(--navy);line-height:1.25;margin-bottom:16px;}
+.sec-lead{font-size:15px;line-height:1.9;color:#505050;max-width:720px;margin-bottom:32px;}
+
+/* ══ 學院介紹 ══ */
+.intro-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start;}
+@media(max-width:760px){.intro-grid{grid-template-columns:1fr;}}
+.intro-body{font-size:14px;line-height:2;color:#444;}
+.intro-body p+p{margin-top:14px;}
+.intro-sidebar{}
+.intro-info-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 10px rgba(0,0,0,.07);}
+.info-card-head{background:var(--sci);padding:14px 18px;}
+.info-card-head-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px;}
+.info-card-head-val{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;}
+.info-row{display:flex;gap:10px;padding:11px 18px;border-bottom:1px solid var(--line);font-size:13px;align-items:start;}
+.info-row:last-child{border-bottom:none;}
+.info-key{color:var(--muted);flex-shrink:0;font-size:12px;padding-top:1px;min-width:72px;}
+.info-val{color:var(--ink);font-weight:500;line-height:1.6;}
+
+/* ══ 學院特色 ══ */
+.features-section{background:var(--navy);}
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(max-width:580px){.features-grid{grid-template-columns:1fr;}}
+.feature-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:26px 22px;
+}
+.feature-icon{font-size:28px;margin-bottom:14px;}
+.feature-title{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:#fff;margin-bottom:10px;}
+.feature-desc{font-size:13px;line-height:1.85;color:rgba(255,255,255,.55);}
+
+/* ══ 特色課程 ══ */
+.courses-section{background:var(--white);border-bottom:1px solid var(--line);}
+.course-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:28px;}
+.course-tab{
+  padding:12px 22px;font-size:13px;font-weight:600;
+  color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;
+  margin-bottom:-2px;transition:all .18s;user-select:none;
+}
+.course-tab.active{color:var(--sci);border-bottom-color:var(--sci);}
+.course-panel{display:none;}
+.course-panel.active{display:block;}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;}
+.course-card{
+  background:var(--cream);border-radius:10px;padding:16px 18px;
+  border-left:3px solid var(--sci);
+}
+.course-name{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.course-desc{font-size:12px;line-height:1.75;color:#555;}
+.course-tag{
+  display:inline-block;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:100px;margin-top:8px;
+  background:var(--sci-pale);color:var(--sci);
+}
+
+/* ══ 學院單位 ══ */
+.units-section{background:var(--cream);border-bottom:1px solid var(--line);}
+.units-type-title{
+  font-family:'Noto Serif TC',serif;font-size:18px;font-weight:700;
+  color:var(--navy);margin-bottom:16px;margin-top:36px;
+  padding-bottom:10px;border-bottom:2px solid var(--line);
+  display:flex;align-items:center;gap:10px;
+}
+.units-type-title:first-child{margin-top:0;}
+.units-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
+.unit-card{
+  background:var(--white);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 8px rgba(0,0,0,.07);
+  text-decoration:none;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s;
+}
+.unit-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.11);}
+.unit-card-stripe{height:4px;background:var(--sci);}
+.unit-card-body{padding:18px 20px;flex:1;}
+.unit-card-icon{font-size:20px;margin-bottom:10px;}
+.unit-card-name{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.unit-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.unit-meta-tag{
+  font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;
+  background:var(--sci-pale);color:var(--sci);
+}
+.unit-card-desc{font-size:12px;line-height:1.75;color:#666;}
+.unit-card-foot{
+  padding:11px 20px;background:var(--cream);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--sci);font-weight:600;
+}
+
+/* dept expand cards */
+.dept-expand-card{
+  background:var(--white);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 8px rgba(0,0,0,.07);margin-bottom:12px;
+}
+.dept-expand-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;cursor:pointer;user-select:none;
+  transition:background .18s;
+}
+.dept-expand-head:hover{background:var(--sci-pale);}
+.dept-head-left{display:flex;align-items:center;gap:14px;}
+.dept-head-icon{font-size:20px;}
+.dept-head-name{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:var(--navy);}
+.dept-head-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.dept-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;background:var(--sci-pale);color:var(--sci);}
+.dept-tag-years{background:#e8f4ee;color:#1a5c3a;}
+.dept-tag-abroad{background:#fff0d4;color:#7a4a10;}
+.dept-expand-arrow{font-size:14px;color:var(--muted);transition:transform .25s;flex-shrink:0;}
+.dept-expand-card.open .dept-expand-arrow{transform:rotate(180deg);}
+.dept-expand-body{display:none;padding:0 22px 22px;border-top:1px solid var(--line);}
+.dept-expand-card.open .dept-expand-body{display:block;}
+.dept-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px;}
+@media(max-width:560px){.dept-detail-grid{grid-template-columns:1fr;}}
+.dept-detail-box{background:var(--cream);border-radius:10px;padding:14px 16px;}
+.dept-detail-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:700;}
+.dept-detail-text{font-size:13px;line-height:1.8;color:var(--ink);}
+.dept-intro{font-size:14px;line-height:1.9;color:#444;margin-top:14px;}
+.dept-career-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.dept-career-list li{font-size:11px;background:var(--navy);color:rgba(255,255,255,.75);padding:3px 10px;border-radius:100px;}
+
+/* grad school card */
+.grad-card{
+  background:var(--white);border-radius:12px;overflow:hidden;
+  box-shadow:0 1px 8px rgba(0,0,0,.07);
+  text-decoration:none;display:block;
+  transition:transform .2s,box-shadow .2s;
+  border-top:3px solid var(--sci);
+  padding:18px 20px;
+}
+.grad-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.11);}
+.grad-card-icon{font-size:20px;margin-bottom:8px;}
+.grad-card-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:var(--navy);margin-bottom:5px;}
+.grad-card-desc{font-size:12px;line-height:1.7;color:#666;}
+.grad-card-foot{margin-top:12px;font-size:12px;color:var(--sci);font-weight:600;}
+
+/* ══ 畢業門檻 ══ */
+.grad-req-section{background:var(--white);border-bottom:1px solid var(--line);}
+.grad-req-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+@media(max-width:560px){.grad-req-grid{grid-template-columns:1fr;}}
+.grad-req-card{
+  background:var(--cream);border-radius:12px;padding:20px;
+  text-align:center;border-top:3px solid var(--sci);
+}
+.grad-req-badge{font-size:24px;margin-bottom:8px;}
+.grad-req-exam{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.grad-req-score{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--sci);line-height:1;}
+.grad-req-unit{font-size:12px;color:var(--muted);margin-top:2px;}
+.grad-alert{
+  background:var(--sci-pale);border:1px solid rgba(26,88,96,.25);
+  border-radius:10px;padding:14px 18px;
+  font-size:13px;color:var(--sci);line-height:1.8;
+  display:flex;gap:10px;align-items:start;
+}
+
+/* ══ 特色活動 ══ */
+.events-section{background:var(--cream);border-bottom:1px solid var(--line);}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}
+.event-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.07);}
+.event-card-header{padding:20px;background:var(--sci);display:flex;align-items:center;gap:12px;}
+.event-card-icon{font-size:28px;}
+.event-card-title{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;}
+.event-card-period{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;}
+.event-card-body{padding:16px 20px;}
+.event-card-desc{font-size:13px;line-height:1.8;color:#555;}
+
+/* ══ FOOTER ══ */
+.site-footer{background:var(--navy);padding:52px 24px 28px;}
+.site-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px 28px;}
+.footer-brand-name{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;}
+.footer-brand-en{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;}
+.footer-brand-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,.38);}
+.footer-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;margin-bottom:14px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .18s;}
+.footer-col-links a:hover{color:var(--gold-lt);}
+.footer-bottom{max-width:1200px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.22);}
+@media(max-width:720px){.site-footer-inner{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<!-- ══ 三層導覽列 ══ -->
+<div class="nav-util">
+  <div class="nav-util-inner">
+    <a href="#" class="nav-util-link">網站導覽</a>
+    <a href="#" class="nav-util-link">English</a>
+  </div>
+</div>
+<div class="nav-role">
+  <div class="nav-role-inner">
+    <span class="nav-role-label">我是</span>
+    <a href="admission.html" class="nav-role-link">應屆考生</a>
+    <a href="admission.html" class="nav-role-link">家長</a>
+    <a href="#" class="nav-role-link">在校生</a>
+    <a href="#" class="nav-role-link">訪客</a>
+  </div>
+</div>
+<nav class="nav-main">
+  <div class="nav-main-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-emblem">🏛️</div>
+      <div>
+        <div class="nav-logo-tc">國立湘南高級中學</div>
+        <div class="nav-logo-en">Xiangnan Senior High School</div>
+      </div>
+    </a>
+    <div class="nav-items">
+      <div class="nav-item"><a href="index.html" class="nav-item-link">首頁</a></div>
+      <div class="nav-item">
+        <a href="about.html" class="nav-item-link">認識湘南 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="about.html#about" class="nav-dropdown-link">學校簡介</a>
+          <a href="about.html#history" class="nav-dropdown-link">發展歷程</a>
+          <a href="about.html#founders" class="nav-dropdown-link">創辦人與校長</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="news.html" class="nav-item-link">最新消息</a></div>
+      <div class="nav-item active">
+        <a href="#" class="nav-item-link">學術單位 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="college-sci.html" class="nav-dropdown-link current">🔭 理學院</a>
+          <a href="college-eng.html" class="nav-dropdown-link">⚙️ 工學院</a>
+          <a href="college-med.html" class="nav-dropdown-link">🏥 張誠景醫學院</a>
+          <a href="college-lang.html" class="nav-dropdown-link">🌐 外國語文學院</a>
+          <a href="college-biz.html" class="nav-dropdown-link">💼 商管學院</a>
+          <a href="college-drama.html" class="nav-dropdown-link">🎭 戲曲學院</a>
+          <a href="college-intl.html" class="nav-dropdown-link">🌏 國際與人文學院</a>
+          <a href="college-comm.html" class="nav-dropdown-link">📡 傳播學院</a>
+          <a href="college-design.html" class="nav-dropdown-link">🎨 設計學院</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="admin.html" class="nav-item-link">行政單位</a></div>
+      <div class="nav-item">
+        <a href="admission.html" class="nav-item-link">入學資訊 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="admission.html#newstu" class="nav-dropdown-link">應屆新生專區</a>
+          <a href="admission.html#exam" class="nav-dropdown-link">學力測驗</a>
+          <a href="admission.html#apply" class="nav-dropdown-link">申請入學</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#" class="nav-item-link">校園生活 <span class="nav-item-arrow">▾</span></a>
+        <div class="nav-dropdown">
+          <a href="about.html#colleges" class="nav-dropdown-link">學院共同體</a>
+          <a href="about.html#abroad" class="nav-dropdown-link">海外留學</a>
+          <a href="campus-tram.html" class="nav-dropdown-link">輕軌系統</a>
+          <a href="campus-clubs.html" class="nav-dropdown-link">課外社團</a>
+          <a href="campus-competition.html" class="nav-dropdown-link">校園競賽</a>
+          <a href="campus-student-council.html" class="nav-dropdown-link">學生自治會</a>
+          <a href="campus-shops.html" class="nav-dropdown-link">校內商家資訊</a>
+          <a href="campus-services.html" class="nav-dropdown-link">校內服務申請</a>
+        </div>
+      </div>
+    </div>
+    <a href="admission.html" class="nav-cta">立即申請</a>
+    <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-section">學術單位</div>
+  <a href="college-sci.html">🔭 理學院</a><a href="college-eng.html">⚙️ 工學院</a>
+  <a href="college-med.html">🏥 張誠景醫學院</a><a href="college-lang.html">🌐 外國語文學院</a>
+  <a href="college-biz.html">💼 商管學院</a><a href="college-drama.html">🎭 戲曲學院</a>
+  <a href="college-intl.html">🌏 國際與人文學院</a><a href="college-comm.html">📡 傳播學院</a>
+  <a href="college-design.html">🎨 設計學院</a>
+  <div class="mobile-menu-section">其他</div>
+  <a href="index.html">首頁</a><a href="admin.html">行政單位</a>
+  <a href="news.html">最新消息</a>
+  <a href="admission.html" class="cta-mobile">✦ 立即申請入學</a>
+</div>
+
+<!-- ══ PAGE SUB-NAV ══ -->
+<nav class="page-subnav">
+  <div class="page-subnav-inner">
+    <a href="#intro"        class="subnav-link active">學院介紹</a>
+    <a href="#features"     class="subnav-link">學院特色</a>
+    <a href="#courses"      class="subnav-link">特色課程</a>
+    <a href="#units"        class="subnav-link">學院單位</a>
+    <a href="#grad-req"     class="subnav-link">畢業門檻</a>
+    <a href="#events"       class="subnav-link">特色活動</a>
+    <a href="#college-news" class="subnav-link">學院消息</a>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="college-hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-breadcrumb">
+      <a href="index.html">首頁</a> ／ <a href="#">學術單位</a> ／ 理學院
+    </div>
+    <div class="hero-top">
+      <div class="hero-left">
+        <p class="hero-eyebrow">College of Science · Since 1928</p>
+        <div class="hero-icon">🔭</div>
+        <h1 class="hero-name">理學院</h1>
+        <p class="hero-en">探索自然法則・拓展人類認知疆界</p>
+        <div class="hero-stats-row">
+          <div class="hero-stat-inline"><span class="hero-stat-inline-num">6</span><span class="hero-stat-inline-label">科別</span></div>
+          <div class="hero-stat-inline"><span class="hero-stat-inline-num">3</span><span class="hero-stat-inline-label">研究所</span></div>
+          <div class="hero-stat-inline"><span class="hero-stat-inline-num">96</span><span class="hero-stat-inline-label">年歷史</span></div>
+          <div class="hero-stat-inline"><span class="hero-stat-inline-num">1928</span><span class="hero-stat-inline-label">創院年份</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 學院介紹 ══ -->
+<section class="section" id="intro" style="background:var(--white);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">About the College</p>
+    <h2 class="sec-title">學院介紹</h2>
+    <div class="intro-grid">
+      <div class="intro-body">
+        <p>理學院是國立湘南高級中學的創院元老，1928年與學校同步成立，迄今已有近百年歷史。作為全校歷史最悠久的學院，理學院始終是湘南學術精神的核心象徵，也是台灣基礎科學研究的重要據點。</p>
+        <p>學院以「探索自然法則、拓展人類認知疆界」為辦學使命，涵蓋天文暨宇宙、大氣科學、地球科學、光電科學、海洋科學、太空科學與工程六大領域。學生從高一起即浸淫於科學思維訓練，以觀測、實驗、計算建模為三大學習支柱，培養既有理論深度又具實作能力的科學人才。</p>
+        <p>理學院設有「湘南天文台」，配備口徑720mm大型反射式望遠鏡及全自動氣象觀測站，是少數對外開放的校園天文台之一。學院與中央研究院天文及天文物理研究所、中央氣象署、國家太空中心維持長期產學合作，為學生提供真實科研現場的實習機會。</p>
+        <p>現任院長葉宇恆博士，畢業於加州理工學院天文學系，曾任職美國太空總署噴射推進實驗室，主導深空探測任務的資料分析工作，2019年返台後投身湘南理學院，持續帶領學院走向國際學術前沿。</p>
+      </div>
+      <div class="intro-sidebar">
+        <div class="intro-info-card">
+          <div class="info-card-head">
+            <div class="info-card-head-label">學院基本資訊</div>
+            <div class="info-card-head-val">理學院</div>
+          </div>
+          <div class="info-row"><span class="info-key">英文名</span><span class="info-val">College of Science</span></div>
+          <div class="info-row"><span class="info-key">創立年份</span><span class="info-val">1928年（創校元老）</span></div>
+          <div class="info-row"><span class="info-key">院長</span><span class="info-val">葉宇恆 博士</span></div>
+          <div class="info-row"><span class="info-key">所在校區</span><span class="info-val">正興校區（主）</span></div>
+          <div class="info-row"><span class="info-key">科別數</span><span class="info-val">6 個科別</span></div>
+          <div class="info-row"><span class="info-key">研究所</span><span class="info-val">3 個研究所</span></div>
+          <div class="info-row"><span class="info-key">特殊設施</span><span class="info-val">湘南天文台・氣象觀測站・遙測數據中心</span></div>
+          <div class="info-row"><span class="info-key">合作機構</span><span class="info-val">中央研究院天文所・中央氣象署・國家太空中心・歐洲南天天文台（ESO）</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 學院特色 ══ -->
+<section class="section features-section" id="features">
+  <div class="container">
+    <p class="sec-eyebrow" style="color:rgba(255,255,255,.55);">What Makes Us Different</p>
+    <h2 class="sec-title" style="color:#fff;margin-bottom:36px;">學院特色</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🌌</div>
+        <div class="feature-title">全台唯一天文暨宇宙學科</div>
+        <div class="feature-desc">天文暨宇宙學科是全台各級學校中唯一設置的天文宇宙專業科別，修業6年，課程70%以英語授課，直接接軌國際天文學術標準。英文入學門檻14級分，確保學生具備參與國際研究的語言能力。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <div class="feature-title">NASA 及國際太空機構校友網絡</div>
+        <div class="feature-desc">理學院近百年的學術積累，培育數代頂尖天文與太空科學人才。多名畢業生目前任職於美國太空總署（NASA）、歐洲太空總署（ESA）與日本宇宙航空研究開發機構（JAXA），是台灣輸出天文人才最重要的搖籃。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔬</div>
+        <div class="feature-title">湘南天文台與校內科研設施</div>
+        <div class="feature-desc">校內設有「湘南天文台」，配備720mm大型反射式望遠鏡及全自動氣象觀測站。學生從高一起即可進行真實天文觀測實習，天文台每月第一個週六對外開放，是台灣少數可供校外人士參觀的校園天文台。</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <div class="feature-title">跨科域整合的理學教育</div>
+        <div class="feature-desc">理學院六個科別雖各有專精，卻共享核心的數理基礎訓練。院內設有跨科整合課程，學生可修讀鄰近科別的選修，形成「天文×氣候」、「光電×太空工程」等複合專業，培育在交叉領域具備競爭力的科學人才。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 特色課程 ══ -->
+<section class="section courses-section" id="courses">
+  <div class="container">
+    <p class="sec-eyebrow">Curriculum Highlights</p>
+    <h2 class="sec-title">特色課程</h2>
+    <p class="sec-lead">理學院的課程設計兼顧學院核心必修與全校開放選修，讓理科知識不只在理學院內流動。</p>
+    <div class="course-tabs">
+      <div class="course-tab active" data-tab="required">院必修課程</div>
+      <div class="course-tab" data-tab="elective">校選修課程（全校開放）</div>
+    </div>
+    <div class="course-panel active" id="tab-required">
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-name">微積分與線性代數</div>
+          <div class="course-desc">理學院所有科別必修。以嚴謹的數學語言建立科學分析基礎，涵蓋極限、微分、積分、向量空間與矩陣運算。</div>
+          <span class="course-tag">高一必修</span>
+        </div>
+        <div class="course-card">
+          <div class="course-name">普通物理學</div>
+          <div class="course-desc">從古典力學到現代物理，建立理解自然現象的基礎框架。含實驗課，強調觀測、測量與數據分析能力。</div>
+          <span class="course-tag">高一必修</span>
+        </div>
+        <div class="course-card">
+          <div class="course-name">科學程式設計</div>
+          <div class="course-desc">以 Python 為主，學習資料分析、數值模擬與科學視覺化。為日後各科別的計算建模工作奠定實作基礎。</div>
+          <span class="course-tag">高一必修</span>
+        </div>
+        <div class="course-card">
+          <div class="course-name">科學英文閱讀與寫作</div>
+          <div class="course-desc">閱讀國際學術期刊選文，練習撰寫英文實驗報告與學術摘要，為留學期間及畢業後的國際研究環境做準備。</div>
+          <span class="course-tag">高二必修</span>
+        </div>
+        <div class="course-card">
+          <div class="course-name">觀測與實驗方法論</div>
+          <div class="course-desc">涵蓋實驗設計、誤差分析、統計檢定與科學倫理，培養學生進行嚴謹科學研究的基本素養。</div>
+          <span class="course-tag">高二必修</span>
+        </div>
+        <div class="course-card">
+          <div class="course-name">理學院研究專題（一）（二）</div>
+          <div class="course-desc">與合作機構（中研院、氣象署、太空中心）共同規劃的實習研究課程，學生在教師指導下參與真實科研計畫。</div>
+          <span class="course-tag">高三選修</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-panel" id="tab-elective">
+      <p style="font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.8;">以下課程由理學院開設，全校各學院學生均可選修，無需具備理科背景，歡迎對科學有興趣的同學報名。</p>
+      <div class="course-grid">
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">宇宙的起源與演化</div>
+          <div class="course-desc">從大霹靂到銀河系形成，以生動的方式介紹現代宇宙學的核心概念，不需數學背景，適合對星空與宇宙好奇的所有人。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">全院開放</span>
+        </div>
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">氣候變遷與地球科學</div>
+          <div class="course-desc">從地球歷史的角度認識氣候系統，理解當代全球暖化的科學依據與潛在衝擊，培養科學公民素養。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">全院開放</span>
+        </div>
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">資料科學入門</div>
+          <div class="course-desc">以生活化案例學習資料整理、視覺化與基礎統計，適合商管、傳播、設計等非理科學院學生建立數據思維。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">全院開放</span>
+        </div>
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">天文台觀測實習</div>
+          <div class="course-desc">親赴湘南天文台進行夜間觀測，學習使用望遠鏡並記錄天象。每學期開放40名非理學院學生報名，先搶先得。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">限額開放</span>
+        </div>
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">海洋與台灣</div>
+          <div class="course-desc">從台灣四面環海的地理出發，認識海洋生態、海洋資源與海洋政策，結合野外實察，感受台灣與海洋的深厚連結。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">全院開放</span>
+        </div>
+        <div class="course-card" style="border-left-color:#702a50;">
+          <div class="course-name">光電科技與日常生活</div>
+          <div class="course-desc">從手機螢幕到太陽能板，解析光電科技如何改變現代生活，不需工程背景，適合想了解科技原理的非理工科系學生。</div>
+          <span class="course-tag" style="background:#f5e6f0;color:#702a50;">全院開放</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 學院單位 ══ -->
+<section class="section units-section" id="units">
+  <div class="container">
+    <p class="sec-eyebrow">Departments & Graduate Programs</p>
+    <h2 class="sec-title">學院單位</h2>
+    <p class="sec-lead">理學院設有 6 個科別及 3 個研究所，點擊各科別查看詳細介紹、課程規劃與畢業出路。</p>
+
+    <!-- 科別 -->
+    <div class="units-type-title">🎓 科別（6個）</div>
+
+    <!-- 天文暨宇宙學科 -->
+    <div class="dept-expand-card" id="dept-astro">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">🌌</div>
+          <div>
+            <div class="dept-head-name">天文暨宇宙學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 6 年 ／ 進修 5 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 3 年（高三～五）</span>
+              <span class="dept-tag">全英授課 70%</span>
+              <span class="dept-tag" style="background:#fde8e8;color:#8a1818;">英文入學門檻 14 級分</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">天文暨宇宙學科是理學院旗艦科系，也是全台各級學校中唯一設置的天文宇宙專業科別。招生名額74人，修業6年，課程70%以英語授課，深入宇宙學理論、觀測天文學、天體物理與太空任務設計。畢業生多赴國際頂尖機構攻讀博士或直接投入太空研究領域。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">普通物理・微積分・天文學概論・宇宙學・觀測天文學・天體物理・電磁學・量子力學・太空科學・科學程式設計</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">入學特殊門檻</div>
+            <div class="dept-detail-text">學力測驗英文須達 14 級分以上<br>總級分 60 以上<br>在校成績全校前 40%</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>天文研究員</li><li>NASA / ESA 研究員</li><li>大學教授</li>
+              <li>太空科技公司</li><li>國家天文台</li><li>科學傳播</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">英文能力頂尖、對宇宙充滿終極好奇、願意投入6年深度研習的科學夢想家。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 大氣科學學科 -->
+    <div class="dept-expand-card">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">🌬️</div>
+          <div>
+            <div class="dept-head-name">大氣科學學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 5 年 ／ 進修 4 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 2 年（高三、四）</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">大氣科學學科培養能分析大氣現象、建立氣象預報模式與研究氣候變遷的科學家。在氣候危機升溫的時代，大氣科學人才需求持續上升，本科畢業生長期是中央氣象署與各氣候研究機構的重要來源。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">大氣熱力學・大氣動力學・天氣分析・數值天氣預報・氣候學・大氣化學・衛星氣象・氣候變遷科學</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">留學安排</div>
+            <div class="dept-detail-text">高三、四赴歐美大氣科學重點大學，深化氣象觀測與數值模擬實作能力。</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>中央氣象署預報員</li><li>氣候研究員</li><li>環境顧問</li>
+              <li>航空氣象分析師</li><li>國際氣候組織</li><li>學術研究</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">對天氣現象充滿好奇、數理能力強、關心氣候變遷議題、想用科學守護地球的你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 地球科學學科 -->
+    <div class="dept-expand-card">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">🌍</div>
+          <div>
+            <div class="dept-head-name">地球科學學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 5 年 ／ 進修 4 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 2 年（高三、四）</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">地球科學學科涵蓋地質學、地球物理、海洋地質與行星科學，培養能深入解讀地球46億年歷史的科學家。台灣位於地震帶，地球科學人才在防災、資源勘探、環境調查等領域發揮關鍵作用。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">地質學・礦物學・岩石學・地球物理・地形學・地層學・地震學・地球化學・野外調查實習</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">留學安排</div>
+            <div class="dept-detail-text">高三、四赴日本、紐西蘭等地震與火山地質資源豐富的國家，進行野外實察與研究。</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>地質師</li><li>地震研究員</li><li>礦業資源探勘</li>
+              <li>環境地質顧問</li><li>國家地調所</li><li>學術研究</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">喜歡野外踏查、對地球的地質奧秘充滿好奇、希望在防災或資源領域貢獻專業的你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 光電科學學科 -->
+    <div class="dept-expand-card">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">💡</div>
+          <div>
+            <div class="dept-head-name">光電科學學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 5 年 ／ 進修 4 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 2 年（高三、四）</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">光電科學學科位於物理學與工程應用的交界，研究光的產生、傳播與探測，以及光與物質的交互作用。從雷射、太陽能電池到光纖通訊，光電科技已滲透現代生活的每個角落。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">光學・電磁學・固態物理・半導體物理・雷射物理・光纖通訊・太陽能技術・光電元件</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">留學安排</div>
+            <div class="dept-detail-text">高三、四赴日本、德國等光電科技強國，深入半導體與光電實驗室的前沿研究環境。</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>半導體研發工程師</li><li>光電元件設計</li><li>太陽能技術</li>
+              <li>顯示技術研發</li><li>光纖通訊</li><li>學術研究</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">對光的本質充滿好奇、喜歡動手做實驗、希望在半導體或新能源產業發揮影響力的你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 海洋科學學科 -->
+    <div class="dept-expand-card">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">🌊</div>
+          <div>
+            <div class="dept-head-name">海洋科學學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 5 年 ／ 進修 4 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 2 年（高三、四）</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">海洋科學學科研究覆蓋地球71%面積的海洋——從海流、潮汐到深海生態，從海洋化學到氣候調節機制。台灣四面環海，海洋科學人才在海洋資源、防災與環境保護上具有不可取代的戰略價值。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">海洋學概論・物理海洋學・海洋化學・海洋生物學・海洋地質・氣候與海洋・海洋調查技術・遙測應用</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">留學安排</div>
+            <div class="dept-detail-text">高三、四赴挪威、澳洲等海洋科研強國，參與深海調查船實習及海洋數據分析計畫。</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>海洋研究員</li><li>海巡署技術人員</li><li>海洋資源管理</li>
+              <li>水下工程顧問</li><li>漁業署</li><li>學術研究</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">熱愛大海、對深海世界充滿想像、希望用科學守護台灣海洋資源的你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 太空科學與工程學科 -->
+    <div class="dept-expand-card">
+      <div class="dept-expand-head" onclick="toggleDept(this)">
+        <div class="dept-head-left">
+          <div class="dept-head-icon">🛸</div>
+          <div>
+            <div class="dept-head-name">太空科學與工程學科</div>
+            <div class="dept-head-tags">
+              <span class="dept-tag dept-tag-years">日間 5 年 ／ 進修 4 年</span>
+              <span class="dept-tag dept-tag-abroad">留學 2 年（高三、四）</span>
+            </div>
+          </div>
+        </div>
+        <div class="dept-expand-arrow">▾</div>
+      </div>
+      <div class="dept-expand-body">
+        <p class="dept-intro">太空科學與工程學科橫跨科學與工程的邊界，涵蓋衛星設計、火箭推進、太空環境與遙測技術。本科是理學院與工學院的橋接科系，課程中融入大量工程實作，培養能從理論走向實際太空任務的複合型人才。</p>
+        <div class="dept-detail-grid">
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">核心課程</div>
+            <div class="dept-detail-text">軌道力學・火箭推進・衛星系統設計・太空環境・遙測技術・太空任務規劃・地面系統工程</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">留學安排</div>
+            <div class="dept-detail-text">高三、四赴美國或法國頂尖太空工程學府，直接接觸商業太空產業的最前沿。</div>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">畢業出路</div>
+            <ul class="dept-career-list">
+              <li>國家太空中心</li><li>衛星工程師</li><li>商業太空公司</li>
+              <li>遙測技術應用</li><li>國防科研</li><li>學術研究</li>
+            </ul>
+          </div>
+          <div class="dept-detail-box">
+            <div class="dept-detail-label">適合你的人</div>
+            <div class="dept-detail-text">同時熱愛科學與工程、對太空任務充滿熱情、希望有一天能讓自己設計的衛星上天的你。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 研究所 -->
+    <div class="units-type-title">🎓 研究所（3個）</div>
+    <div class="units-grid">
+      <a href="#" class="grad-card">
+        <div class="grad-card-icon">🛰️</div>
+        <div class="grad-card-name">太空及遙測研究所</div>
+        <div class="grad-card-desc">聚焦衛星遙測技術、地球觀測數據分析與太空科學應用研究，與國家太空中心及國際太空機構維持緊密合作關係。</div>
+        <div class="grad-card-foot">查看研究所詳情 →</div>
+      </a>
+      <a href="#" class="grad-card">
+        <div class="grad-card-icon">🌡️</div>
+        <div class="grad-card-name">氣候變遷與永續發展研究所</div>
+        <div class="grad-card-desc">以跨領域視角研究全球氣候變遷的科學機制、社會衝擊與永續因應策略，長期與環境部及IPCC相關工作組合作。</div>
+        <div class="grad-card-foot">查看研究所詳情 →</div>
+      </a>
+      <a href="#" class="grad-card">
+        <div class="grad-card-icon">💻</div>
+        <div class="grad-card-name">計算與建模科學研究所</div>
+        <div class="grad-card-desc">專注於科學計算、數值模擬與機器學習在自然科學中的應用，為大氣、海洋、天文各領域提供計算科學支援。</div>
+        <div class="grad-card-foot">查看研究所詳情 →</div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 畢業門檻 ══ -->
+<section class="section grad-req-section" id="grad-req">
+  <div class="container">
+    <p class="sec-eyebrow">Graduation Requirements</p>
+    <h2 class="sec-title">外語畢業門檻</h2>
+    <p class="sec-lead">理學院所有科別學生須於最後一學年返台時，確認通過以下英語能力門檻之一，方得畢業。</p>
+    <div class="grad-req-grid">
+      <div class="grad-req-card">
+        <div class="grad-req-badge">📝</div>
+        <div class="grad-req-exam">TOEIC</div>
+        <div class="grad-req-score">750</div>
+        <div class="grad-req-unit">分以上</div>
+      </div>
+      <div class="grad-req-card">
+        <div class="grad-req-badge">🎓</div>
+        <div class="grad-req-exam">托福 iBT</div>
+        <div class="grad-req-score">70</div>
+        <div class="grad-req-unit">分以上</div>
+      </div>
+      <div class="grad-req-card">
+        <div class="grad-req-badge">🌐</div>
+        <div class="grad-req-exam">雅思 IELTS</div>
+        <div class="grad-req-score">6.0</div>
+        <div class="grad-req-unit">分以上</div>
+      </div>
+    </div>
+    <div class="grad-alert">
+      <span style="font-size:18px;flex-shrink:0;">⭐</span>
+      <div>
+        天文暨宇宙學科特別規定：入學學力測驗英文須達 14 級分以上，且課程 70% 以英語授課。英文能力是就讀本科的核心門檻，請申請前審慎評估。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 學院特色活動 ══ -->
+<section class="section events-section" id="events">
+  <div class="container">
+    <p class="sec-eyebrow">College Events</p>
+    <h2 class="sec-title">學院特色活動</h2>
+    <p class="sec-lead">理學院每年舉辦多項標誌性活動，是學生建立科研認同、拓展視野的重要舞台。</p>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🔭</div>
+          <div>
+            <div class="event-card-title">湘南之夜・天文台開放觀測日</div>
+            <div class="event-card-period">每月第一個週六 19:00</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">每月定期開放湘南天文台，接受全校師生及校外民眾預約參觀。由天文暨宇宙學科學生擔任解說員，介紹當月星空亮點，並開放望遠鏡實際觀測。</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🌌</div>
+          <div>
+            <div class="event-card-title">理學院科學週</div>
+            <div class="event-card-period">每年 4 月（第三週）</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">一年一度的理學院年度盛事，六個科別各自舉辦成果展示、實驗示範與研究海報發表。配合邀請國際知名科學家進行公開演講，對全校及高中生開放參觀。</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🚀</div>
+          <div>
+            <div class="event-card-title">模擬太空任務設計競賽</div>
+            <div class="event-card-period">每年 11 月</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">以小組為單位，設計一套完整的虛擬太空探測任務，涵蓋任務目標、衛星設計、軌道規劃與科學酬載。由葉院長帶領評審團審核，得獎方案有機會獲得與國家太空中心的交流機會。</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🌊</div>
+          <div>
+            <div class="event-card-title">海洋與地質野外實察營</div>
+            <div class="event-card-period">每年寒假（3天2夜）</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">海洋科學與地球科學學科聯合舉辦，前往東北角海岸或花東進行野外地質調查與海洋採樣實習，由教師帶隊、專業科研人員協同指導，是學生最期待的實察型課外活動之一。</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🌡️</div>
+          <div>
+            <div class="event-card-title">氣候青年論壇</div>
+            <div class="event-card-period">每年 9 月</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">由大氣科學與地球科學學科聯合主辦，邀請來自台灣各地的高中生共同討論氣候變遷議題，結合科學報告與政策辯論，培養下一代科學公民的批判性思維與表達能力。</div>
+        </div>
+      </div>
+      <div class="event-card">
+        <div class="event-card-header">
+          <div class="event-card-icon">🏆</div>
+          <div>
+            <div class="event-card-title">NASA 校友返校分享會</div>
+            <div class="event-card-period">每年 7 月（暑假）</div>
+          </div>
+        </div>
+        <div class="event-card-body">
+          <div class="event-card-desc">邀請任職於 NASA 及各國際太空機構的理學院校友返校，與在校學生進行面對面交流，分享從湘南到世界頂尖科研機構的求學與職涯歷程，是理學院最具激勵性的年度傳承活動。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 學院消息 ══ -->
+<section class="section" id="college-news" style="background:var(--white);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">College News</p>
+    <h2 class="sec-title">學院消息</h2>
+    <div style="display:flex;flex-direction:column;gap:0;">
+
+      <a href="news.html" style="display:grid;grid-template-columns:80px 1fr;gap:0 20px;padding:16px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;" onmouseover="this.style.background='rgba(26,88,96,.04)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:24px;font-weight:700;color:var(--sci);font-family:'Cormorant Garamond',serif;line-height:1;">15</span>
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.04em;">2024 / 07</span>
+        </div>
+        <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;">理學院葉宇恆院長受邀出席國際天文聯合會（IAU）大會，代表台灣發表行星形成最新研究成果。</div>
+      </a>
+
+      <a href="news.html" style="display:grid;grid-template-columns:80px 1fr;gap:0 20px;padding:16px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;" onmouseover="this.style.background='rgba(26,88,96,.04)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:24px;font-weight:700;color:var(--sci);font-family:'Cormorant Garamond',serif;line-height:1;">03</span>
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.04em;">2024 / 06</span>
+        </div>
+        <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;">115學年度理學院科學週圓滿落幕，共吸引逾800人次參觀，六科別研究成果海報全數展出。</div>
+      </a>
+
+      <a href="news.html" style="display:grid;grid-template-columns:80px 1fr;gap:0 20px;padding:16px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;" onmouseover="this.style.background='rgba(26,88,96,.04)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:24px;font-weight:700;color:var(--sci);font-family:'Cormorant Garamond',serif;line-height:1;">18</span>
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.04em;">2024 / 05</span>
+        </div>
+        <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;">太空科學與工程學科兩名學生獲選參與國家太空中心「青年研究員計畫」，將於暑期赴新竹進行實習研究。</div>
+      </a>
+
+      <a href="news.html" style="display:grid;grid-template-columns:80px 1fr;gap:0 20px;padding:16px 10px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;" onmouseover="this.style.background='rgba(26,88,96,.04)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:24px;font-weight:700;color:var(--sci);font-family:'Cormorant Garamond',serif;line-height:1;">29</span>
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.04em;">2024 / 04</span>
+        </div>
+        <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;">大氣科學學科與中央氣象署合作發表論文，研究台灣梅雨季極端降雨事件，獲《大氣科學期刊》接受刊登。</div>
+      </a>
+
+      <a href="news.html" style="display:grid;grid-template-columns:80px 1fr;gap:0 20px;padding:16px 10px;text-decoration:none;color:inherit;border-radius:7px;transition:background .15s;align-items:center;" onmouseover="this.style.background='rgba(26,88,96,.04)'" onmouseout="this.style.background='transparent'">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-size:24px;font-weight:700;color:var(--sci);font-family:'Cormorant Garamond',serif;line-height:1;">12</span>
+          <span style="font-size:10px;color:var(--muted);letter-spacing:.04em;">2024 / 03</span>
+        </div>
+        <div style="font-size:14px;font-weight:500;color:var(--ink);line-height:1.6;">海洋科學學科海洋調查船實習成果展示於正興校區科學展廳，包含東海珊瑚礁生態監測完整數據集。</div>
+      </a>
+
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <a href="news.html" style="display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1.5px solid var(--sci);color:var(--sci);border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:all .18s;" onmouseover="this.style.background='var(--sci)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--sci)'">查看所有學院消息 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div>
+      <div class="footer-brand-name">國立湘南高級中學</div>
+      <div class="footer-brand-en">National Xiangnan Senior High School</div>
+      <p class="footer-brand-desc">全台唯一大學制高中，教育部正式認可。<br>國中畢業直接入學，修業5至7年，取得學士學位。</p>
+    </div>
+    <div>
+      <div class="footer-col-title">學術單位</div>
+      <ul class="footer-col-links">
+        <li><a href="college-sci.html">🔭 理學院</a></li>
+        <li><a href="college-eng.html">⚙️ 工學院</a></li>
+        <li><a href="college-med.html">🏥 張誠景醫學院</a></li>
+        <li><a href="college-lang.html">🌐 外國語文學院</a></li>
+        <li><a href="college-biz.html">💼 商管學院</a></li>
+        <li><a href="college-drama.html">🎭 戲曲學院</a></li>
+        <li><a href="college-intl.html">🌏 國際與人文學院</a></li>
+        <li><a href="college-comm.html">📡 傳播學院</a></li>
+        <li><a href="college-design.html">🎨 設計學院</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">認識湘南</div>
+      <ul class="footer-col-links">
+        <li><a href="about.html">學校介紹</a></li>
+        <li><a href="admin.html">行政單位</a></li>
+        <li><a href="news.html">最新消息</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">入學資訊</div>
+      <ul class="footer-col-links">
+        <li><a href="admission.html#newstu">應屆新生專區</a></li>
+        <li><a href="admission.html#exam">學力測驗</a></li>
+        <li><a href="admission.html#apply">申請入學</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 國立湘南高級中學・如有異動以學校公告為準</span>
+  </div>
+</footer>
+
+<script>
+/* 導覽列漢堡 */
+document.getElementById('navBurger').addEventListener('click',()=>{
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+
+/* 科別展開收合 */
+function toggleDept(head){
+  head.parentElement.classList.toggle('open');
+}
+
+/* 課程分頁 */
+document.querySelectorAll('.course-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.course-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.course-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* 頁內子導覽列 active 追蹤 */
+const subLinks = document.querySelectorAll('.subnav-link');
+const sections = document.querySelectorAll('section[id]');
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      subLinks.forEach(l=>l.classList.remove('active'));
+      const lnk = document.querySelector(`.subnav-link[href="#${e.target.id}"]`);
+      if(lnk) lnk.classList.add('active');
+    }
+  });
+},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

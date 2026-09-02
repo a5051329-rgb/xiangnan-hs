@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>張誠景醫學院｜國立湘南高級中學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1a2e;--navy2:#132240;--gold:#c8923a;--gold-lt:#e8b45c;--cream:#faf6ef;--white:#fff;--ink:#1c2b3a;--muted:#7a8696;--line:rgba(0,0,0,.08);--college:#6a1818;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);}
+.nav-util{background:#06101e;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:flex-end;}
+.nav-util-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;padding:7px 14px;border-left:1px solid rgba(255,255,255,.07);}
+.nav-util-link:first-child{border-left:none;}
+.nav-role{background:#0e1f38;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-role-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;}
+.nav-role-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:7px 14px 7px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;white-space:nowrap;}
+.nav-role-link{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;padding:7px 14px;border-right:1px solid rgba(255,255,255,.07);}
+.nav-main{position:sticky;top:0;z-index:9000;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,146,58,.18);box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-main-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;height:56px;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:auto;}
+.nav-logo-emblem{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,#c8923a,#e8b45c);display:flex;align-items:center;justify-content:center;font-size:17px;}
+.nav-logo-tc{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.nav-logo-en{font-size:9px;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;}
+.nav-items{display:flex;align-items:stretch;}
+.nav-item{position:relative;}
+.nav-item-link{display:flex;align-items:center;gap:5px;height:56px;padding:0 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s;}
+.nav-item-link:hover,.nav-item.active .nav-item-link{color:#e8b45c;}
+.nav-item.active .nav-item-link{border-bottom-color:#c8923a;}
+.nav-item-arrow{font-size:8px;opacity:.5;transition:transform .2s;}
+.nav-item:hover .nav-item-arrow{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 2px);left:0;background:#132240;border:1px solid rgba(200,146,58,.2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);min-width:180px;padding:8px 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:100;}
+.nav-item:hover .nav-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.nav-dropdown-link{display:block;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;white-space:nowrap;}
+.nav-dropdown-link:hover{background:rgba(200,146,58,.1);color:#e8b45c;}
+.nav-cta{align-self:center;margin-left:12px;padding:8px 18px;background:#c8923a;color:#0b1a2e;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:8px;background:none;border:none;align-self:center;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(11,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;z-index:8999;border-bottom:1px solid rgba(200,146,58,.2);max-height:calc(100vh - 56px);overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 24px;font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);}
+.mobile-menu a:hover{color:#e8b45c;}
+.mobile-menu-section{padding:8px 24px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mobile-menu .cta-mobile{color:#e8b45c;font-weight:700;}
+@media(max-width:860px){.nav-items{display:none;}.nav-cta{display:none;}.nav-burger{display:flex;}}
+@media(max-width:540px){.nav-util,.nav-role{display:none;}.nav-logo-en{display:none;}}
+
+.college-hero{background:var(--college);padding:56px 24px 48px;position:relative;overflow:hidden;}
+.college-hero::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.4),rgba(0,0,0,.1));}
+.college-hero-inner{max-width:960px;margin:0 auto;position:relative;}
+.college-hero-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px;}
+.college-hero-icon{font-size:52px;margin-bottom:14px;}
+.college-hero-name{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:#fff;margin-bottom:6px;}
+.college-hero-en{font-size:14px;color:rgba(255,255,255,.5);letter-spacing:.08em;margin-bottom:20px;}
+.college-hero-depts{font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;}
+.college-content{max-width:960px;margin:0 auto;padding:52px 24px 72px;}
+.wip-notice{background:var(--white);border-radius:16px;padding:52px 40px;text-align:center;box-shadow:0 2px 20px rgba(0,0,0,.07);border-top:4px solid var(--college);}
+.wip-icon{font-size:48px;margin-bottom:16px;}
+.wip-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:var(--navy);margin-bottom:10px;}
+.wip-desc{font-size:14px;color:var(--muted);line-height:1.8;max-width:480px;margin:0 auto 28px;}
+.wip-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--college);color:#fff;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;}
+.site-footer{background:var(--navy);padding:48px 24px 24px;}
+.site-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px 24px;}
+.footer-brand-name{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:900;color:#fff;margin-bottom:4px;}
+.footer-brand-en{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.footer-brand-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,.38);}
+.footer-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8b45c;font-weight:700;margin-bottom:12px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.footer-col-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;}
+.footer-col-links a:hover{color:#e8b45c;}
+.footer-bottom{max-width:1200px;margin:28px auto 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.22);}
+@media(max-width:720px){.site-footer-inner{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<div class="nav-util"><div class="nav-util-inner"><a href="#" class="nav-util-link">網站導覽</a><a href="#" class="nav-util-link">English</a></div></div>
+<div class="nav-role"><div class="nav-role-inner"><span class="nav-role-label">我是</span><a href="admission.html" class="nav-role-link">應屆考生</a><a href="admission.html" class="nav-role-link">家長</a><a href="#" class="nav-role-link">在校生</a><a href="#" class="nav-role-link">訪客</a></div></div>
+<nav class="nav-main">
+  <div class="nav-main-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-emblem">🏛️</div><div><div class="nav-logo-tc">國立湘南高級中學</div><div class="nav-logo-en">Xiangnan Senior High School</div></div></a>
+    <div class="nav-items">
+      <div class="nav-item"><a href="index.html" class="nav-item-link">首頁</a></div>
+      <div class="nav-item"><a href="about.html" class="nav-item-link">認識湘南 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#about" class="nav-dropdown-link">學校簡介</a><a href="about.html#history" class="nav-dropdown-link">發展歷程</a><a href="about.html#founders" class="nav-dropdown-link">創辦人與校長</a></div></div>
+      <div class="nav-item active"><a href="#" class="nav-item-link">學術單位 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="college-sci.html" class="nav-dropdown-link">🔭 理學院</a><a href="college-eng.html" class="nav-dropdown-link">⚙️ 工學院</a><a href="college-med.html" class="nav-dropdown-link">🏥 張誠景醫學院</a><a href="college-lang.html" class="nav-dropdown-link">🌐 外國語文學院</a><a href="college-biz.html" class="nav-dropdown-link">💼 商管學院</a><a href="college-drama.html" class="nav-dropdown-link">🎭 戲曲學院</a><a href="college-intl.html" class="nav-dropdown-link">🌏 國際與人文學院</a><a href="college-comm.html" class="nav-dropdown-link">📡 傳播學院</a><a href="college-design.html" class="nav-dropdown-link">🎨 設計學院</a></div></div>
+      <div class="nav-item"><a href="admin.html" class="nav-item-link">行政單位</a></div>
+      <div class="nav-item"><a href="admission.html" class="nav-item-link">入學資訊 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="admission.html#newstu" class="nav-dropdown-link">應屆新生專區</a><a href="admission.html#exam" class="nav-dropdown-link">學力測驗</a><a href="admission.html#apply" class="nav-dropdown-link">申請入學</a></div></div>
+      <div class="nav-item"><a href="#" class="nav-item-link">校園生活 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#colleges" class="nav-dropdown-link">學院共同體</a><a href="about.html#abroad" class="nav-dropdown-link">海外留學</a><a href="campus-tram.html" class="nav-dropdown-link">輕軌系統</a><a href="campus-clubs.html" class="nav-dropdown-link">課外社團</a><a href="campus-competition.html" class="nav-dropdown-link">校園競賽</a><a href="campus-student-council.html" class="nav-dropdown-link">學生自治會</a><a href="campus-shops.html" class="nav-dropdown-link">校內商家資訊</a><a href="campus-services.html" class="nav-dropdown-link">校內服務申請</a></div></div>
+      <div class="nav-item"><a href="news.html" class="nav-item-link">最新消息</a></div>
+    </div>
+    <a href="admission.html" class="nav-cta">立即申請</a>
+    <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-section">學術單位</div><a href="college-sci.html">🔭 理學院</a><a href="college-eng.html">⚙️ 工學院</a><a href="college-med.html">🏥 張誠景醫學院</a><a href="college-lang.html">🌐 外國語文學院</a><a href="college-biz.html">💼 商管學院</a><a href="college-drama.html">🎭 戲曲學院</a><a href="college-intl.html">🌏 國際與人文學院</a><a href="college-comm.html">📡 傳播學院</a><a href="college-design.html">🎨 設計學院</a>
+  <div class="mobile-menu-section">其他</div><a href="index.html">首頁</a><a href="admin.html">行政單位</a><a href="news.html">最新消息</a><a href="admission.html" class="cta-mobile">✦ 立即申請入學</a>
+</div>
+<div class="college-hero">
+  <div class="college-hero-inner">
+    <p class="college-hero-eyebrow">Academic College</p>
+    <div class="college-hero-icon">🏥</div>
+    <h1 class="college-hero-name">張誠景醫學院</h1>
+    <p class="college-hero-en">Chang Cheng-Ching Medical College</p>
+    <p class="college-hero-depts">開設科別：醫學・藥學・牙醫・護理・公衛・物理治療・職能治療・醫學檢驗・醫學影像</p>
+  </div>
+</div>
+<div class="college-content">
+  <div class="wip-notice">
+    <div class="wip-icon">🔧</div>
+    <div class="wip-title">學院頁面建置中</div>
+    <p class="wip-desc">張誠景醫學院的完整介紹、科別說明、師資陣容與升學出路，即將上線。<br>目前可先至「科別介紹」頁面查閱相關資訊。</p>
+    <a href="departments.html" class="wip-btn">前往科別介紹 →</a>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div><div class="footer-brand-name">國立湘南高級中學</div><div class="footer-brand-en">National Xiangnan Senior High School</div><p class="footer-brand-desc">全台唯一大學制高中，教育部正式認可。</p></div>
+    <div><div class="footer-col-title">學術單位</div><ul class="footer-col-links"><li><a href="college-sci.html">理學院</a></li><li><a href="college-med.html">張誠景醫學院</a></li><li><a href="college-eng.html">工學院</a></li><li><a href="college-lang.html">外國語文學院</a></li><li><a href="college-biz.html">商管學院</a></li><li><a href="college-drama.html">戲曲學院</a></li><li><a href="college-intl.html">國際與人文學院</a></li><li><a href="college-comm.html">傳播學院</a></li><li><a href="college-design.html">設計學院</a></li></ul></div>
+    <div><div class="footer-col-title">認識湘南</div><ul class="footer-col-links"><li><a href="about.html">學校介紹</a></li><li><a href="admin.html">行政單位</a></li><li><a href="news.html">最新消息</a></li></ul></div>
+    <div><div class="footer-col-title">入學資訊</div><ul class="footer-col-links"><li><a href="admission.html#newstu">應屆新生專區</a></li><li><a href="admission.html#exam">學力測驗</a></li><li><a href="admission.html#apply">申請入學</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 國立湘南高級中學</span></div>
+</footer>
+<script>document.getElementById('navBurger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));</script>
+</body>
+</html>

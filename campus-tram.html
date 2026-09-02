@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>輕軌系統｜國立湘南高級中學</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1a2e;--navy2:#132240;--gold:#c8923a;--gold-lt:#e8b45c;--gold-pale:#f7e8cc;
+  --cream:#faf6ef;--white:#fff;--ink:#1c2b3a;--muted:#7a8696;--line:rgba(0,0,0,.08);
+  --tram:#2a5a3a;--tram-lt:#3a7a52;--tram-pale:#e8f5ee;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);}
+
+/* NAV */
+.nav-util{background:#06101e;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-util-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;justify-content:flex-end;}
+.nav-util-link{font-size:11px;color:rgba(255,255,255,.45);text-decoration:none;padding:7px 14px;border-left:1px solid rgba(255,255,255,.07);letter-spacing:.06em;transition:color .18s;}
+.nav-util-link:first-child{border-left:none;}.nav-util-link:hover{color:var(--gold-lt);}
+.nav-role{background:#0e1f38;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-role-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;}
+.nav-role-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:7px 14px 7px 0;border-right:1px solid rgba(255,255,255,.1);margin-right:4px;white-space:nowrap;}
+.nav-role-link{font-size:11px;color:rgba(255,255,255,.5);text-decoration:none;padding:7px 14px;border-right:1px solid rgba(255,255,255,.07);transition:color .18s;}
+.nav-role-link:hover{color:var(--gold-lt);}
+.nav-main{position:sticky;top:0;z-index:9000;background:rgba(11,26,46,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,146,58,.18);box-shadow:0 2px 16px rgba(0,0,0,.3);}
+.nav-main-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:stretch;height:56px;}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;margin-right:auto;}
+.nav-logo-emblem{width:36px;height:36px;border-radius:7px;background:linear-gradient(135deg,var(--gold),var(--gold-lt));display:flex;align-items:center;justify-content:center;font-size:17px;}
+.nav-logo-tc{font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em;}
+.nav-logo-en{font-size:9px;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;}
+.nav-items{display:flex;align-items:stretch;}
+.nav-item{position:relative;}
+.nav-item-link{display:flex;align-items:center;gap:5px;height:56px;padding:0 14px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .18s,border-color .18s;}
+.nav-item-link:hover{color:var(--gold-lt);}
+.nav-item.active .nav-item-link{color:var(--gold-lt);border-bottom-color:var(--gold);}
+.nav-item-arrow{font-size:8px;opacity:.5;transition:transform .2s;}
+.nav-item:hover .nav-item-arrow{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 2px);left:0;background:var(--navy2);border:1px solid rgba(200,146,58,.2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);min-width:180px;padding:8px 0;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;z-index:100;}
+.nav-item:hover .nav-dropdown{opacity:1;pointer-events:all;transform:translateY(0);}
+.nav-dropdown-link{display:block;padding:9px 18px;font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s;}
+.nav-dropdown-link:hover{background:rgba(200,146,58,.1);color:var(--gold-lt);}
+.nav-cta{align-self:center;margin-left:12px;padding:8px 18px;background:var(--gold);color:var(--navy);border-radius:7px;font-size:13px;font-weight:700;text-decoration:none;transition:background .18s;}
+.nav-cta:hover{background:var(--gold-lt);}
+.nav-burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;margin-left:8px;background:none;border:none;align-self:center;}
+.nav-burger span{display:block;width:22px;height:2px;background:rgba(255,255,255,.7);border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(11,26,46,.98);backdrop-filter:blur(16px);flex-direction:column;z-index:8999;border-bottom:1px solid rgba(200,146,58,.2);max-height:calc(100vh - 56px);overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 24px;font-size:14px;color:rgba(255,255,255,.65);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.06);}
+.mobile-menu a:hover{color:var(--gold-lt);}
+.mobile-menu-section{padding:8px 24px 4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mobile-menu .cta-mobile{color:var(--gold-lt);font-weight:700;}
+@media(max-width:860px){.nav-items{display:none;}.nav-cta{display:none;}.nav-burger{display:flex;}}
+@media(max-width:540px){.nav-util,.nav-role{display:none;}.nav-logo-en{display:none;}}
+
+/* PAGE */
+.page-header{
+  background:var(--tram);padding:52px 24px 44px;
+  position:relative;overflow:hidden;
+}
+.page-header::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.3),rgba(0,0,0,.05));
+}
+.page-header-inner{max-width:1080px;margin:0 auto;position:relative;}
+.page-header-eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px;}
+.page-header-title{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,44px);font-weight:900;color:#fff;margin-bottom:8px;}
+.page-header-sub{font-size:14px;color:rgba(255,255,255,.55);letter-spacing:.04em;}
+
+/* SUB NAV */
+.page-subnav{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:56px;z-index:800;}
+.page-subnav-inner{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;overflow-x:auto;scrollbar-width:none;}
+.page-subnav-inner::-webkit-scrollbar{display:none;}
+.subnav-link{padding:13px 16px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:all .18s;}
+.subnav-link:hover{color:var(--tram);}
+.subnav-link.active{color:var(--tram);border-bottom-color:var(--tram);}
+
+/* SECTIONS */
+.section{padding:56px 24px;}
+.container{max-width:1080px;margin:0 auto;}
+.sec-eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--tram);font-weight:700;margin-bottom:10px;}
+.sec-title{font-family:'Noto Serif TC',serif;font-size:clamp(20px,3vw,28px);font-weight:900;color:var(--navy);line-height:1.25;margin-bottom:20px;}
+.sec-body{font-size:14px;line-height:2;color:#444;max-width:720px;}
+.sec-body p+p{margin-top:12px;}
+
+/* ROUTE MAP */
+.route-section{background:var(--white);border-bottom:1px solid var(--line);}
+.route-diagram{
+  background:var(--navy);border-radius:16px;padding:36px 28px;
+  margin-bottom:32px;position:relative;overflow:hidden;
+}
+.route-diagram::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(42,90,58,.4),rgba(11,26,46,.8));
+}
+.route-inner{position:relative;z-index:1;}
+.route-line-label{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,255,255,.45);margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.route-line-label::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.1);}
+
+/* SVG route map */
+.route-svg-wrap{overflow-x:auto;scrollbar-width:none;}
+.route-svg-wrap::-webkit-scrollbar{display:none;}
+
+.route-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;}
+@media(max-width:580px){.route-stats{grid-template-columns:repeat(2,1fr);}}
+.route-stat{background:rgba(255,255,255,.07);border-radius:10px;padding:14px 16px;border:1px solid rgba(255,255,255,.1);}
+.route-stat-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#fff;line-height:1;}
+.route-stat-label{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px;letter-spacing:.04em;}
+
+/* STATION CARDS */
+.stations-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:640px){.stations-grid{grid-template-columns:1fr;}}
+.station-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 1px 10px rgba(0,0,0,.07);}
+.station-card-head{padding:18px 20px;display:flex;align-items:center;gap:14px;}
+.station-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--tram);color:#fff;
+  font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.station-name-tc{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:700;color:var(--navy);}
+.station-name-en{font-size:11px;color:var(--muted);letter-spacing:.06em;}
+.station-body{padding:0 20px 18px;}
+.station-info-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.station-info-row:last-child{border-bottom:none;}
+.station-info-key{color:var(--muted);font-size:12px;flex-shrink:0;min-width:60px;}
+.station-info-val{color:var(--ink);}
+.station-badge{
+  display:inline-block;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:100px;
+  background:var(--tram-pale);color:var(--tram);
+  margin-top:10px;margin-left:20px;margin-bottom:12px;
+}
+
+/* SCHEDULE */
+.schedule-section{background:var(--cream);border-bottom:1px solid var(--line);}
+.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:600px){.schedule-grid{grid-template-columns:1fr;}}
+.schedule-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.06);}
+.schedule-head{background:var(--tram);padding:14px 18px;}
+.schedule-head-title{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:700;color:#fff;}
+.schedule-head-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:3px;}
+.schedule-row{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px;}
+.schedule-row:last-child{border-bottom:none;}
+.schedule-label{color:var(--muted);font-size:12px;}
+.schedule-val{color:var(--ink);font-weight:500;text-align:right;}
+
+/* FARE */
+.fare-section{background:var(--white);border-bottom:1px solid var(--line);}
+.fare-table-wrap{overflow-x:auto;}
+.fare-table{width:100%;border-collapse:collapse;font-size:13px;}
+.fare-table th{background:var(--navy);color:rgba(255,255,255,.75);padding:10px 16px;text-align:left;font-weight:600;font-size:11px;letter-spacing:.06em;}
+.fare-table td{padding:11px 16px;border-bottom:1px solid var(--line);}
+.fare-table tr:last-child td{border-bottom:none;}
+.fare-table tr:hover td{background:var(--cream);}
+.fare-highlight{background:var(--tram-pale) !important;}
+.fare-note{background:var(--tram-pale);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--tram);line-height:1.8;margin-top:16px;}
+
+/* RULES */
+.rules-section{background:var(--cream);border-bottom:1px solid var(--line);}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;}
+.rule-card{background:var(--white);border-radius:10px;padding:18px 20px;border-left:3px solid var(--tram);box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.rule-icon{font-size:20px;margin-bottom:8px;}
+.rule-title{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:6px;}
+.rule-desc{font-size:13px;line-height:1.8;color:#555;}
+
+/* FOOTER */
+.site-footer{background:var(--navy);padding:52px 24px 28px;}
+.site-footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px 28px;}
+.footer-brand-name{font-family:'Noto Serif TC',serif;font-size:16px;font-weight:900;color:#fff;margin-bottom:4px;}
+.footer-brand-en{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:14px;}
+.footer-brand-desc{font-size:12px;line-height:1.8;color:rgba(255,255,255,.38);}
+.footer-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt);font-weight:700;margin-bottom:14px;}
+.footer-col-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-col-links a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .18s;}
+.footer-col-links a:hover{color:var(--gold-lt);}
+.footer-bottom{max-width:1200px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.22);}
+@media(max-width:720px){.site-footer-inner{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+
+<div class="nav-util"><div class="nav-util-inner"><a href="#" class="nav-util-link">網站導覽</a><a href="#" class="nav-util-link">English</a></div></div>
+<div class="nav-role"><div class="nav-role-inner"><span class="nav-role-label">我是</span><a href="admission.html" class="nav-role-link">應屆考生</a><a href="admission.html" class="nav-role-link">家長</a><a href="#" class="nav-role-link">在校生</a><a href="#" class="nav-role-link">訪客</a></div></div>
+<nav class="nav-main">
+  <div class="nav-main-inner">
+    <a href="index.html" class="nav-logo"><div class="nav-logo-emblem">🏛️</div><div><div class="nav-logo-tc">國立湘南高級中學</div><div class="nav-logo-en">Xiangnan Senior High School</div></div></a>
+    <div class="nav-items">
+      <div class="nav-item"><a href="index.html" class="nav-item-link">首頁</a></div>
+      <div class="nav-item"><a href="about.html" class="nav-item-link">認識湘南 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#about" class="nav-dropdown-link">學校簡介</a><a href="about.html#history" class="nav-dropdown-link">發展歷程</a><a href="about.html#founders" class="nav-dropdown-link">創辦人與校長</a></div></div>
+      <div class="nav-item"><a href="news.html" class="nav-item-link">最新消息</a></div>
+      <div class="nav-item"><a href="college-sci.html" class="nav-item-link">學術單位 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="college-sci.html" class="nav-dropdown-link">🔭 理學院</a><a href="college-eng.html" class="nav-dropdown-link">⚙️ 工學院</a><a href="college-med.html" class="nav-dropdown-link">🏥 張誠景醫學院</a><a href="college-lang.html" class="nav-dropdown-link">🌐 外國語文學院</a><a href="college-biz.html" class="nav-dropdown-link">💼 商管學院</a><a href="college-drama.html" class="nav-dropdown-link">🎭 戲曲學院</a><a href="college-intl.html" class="nav-dropdown-link">🌏 國際與人文學院</a><a href="college-comm.html" class="nav-dropdown-link">📡 傳播學院</a><a href="college-design.html" class="nav-dropdown-link">🎨 設計學院</a></div></div>
+      <div class="nav-item"><a href="admin.html" class="nav-item-link">行政單位</a></div>
+      <div class="nav-item"><a href="admission.html" class="nav-item-link">入學資訊 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="admission.html#newstu" class="nav-dropdown-link">應屆新生專區</a><a href="admission.html#exam" class="nav-dropdown-link">學力測驗</a><a href="admission.html#apply" class="nav-dropdown-link">申請入學</a></div></div>
+      <div class="nav-item active"><a href="campus-tram.html" class="nav-item-link">校園生活 <span class="nav-item-arrow">▾</span></a><div class="nav-dropdown"><a href="about.html#colleges" class="nav-dropdown-link">學院共同體</a><a href="about.html#abroad" class="nav-dropdown-link">海外留學</a><a href="campus-tram.html" class="nav-dropdown-link">輕軌系統</a><a href="campus-clubs.html" class="nav-dropdown-link">課外社團</a><a href="campus-competition.html" class="nav-dropdown-link">校園競賽</a><a href="campus-student-council.html" class="nav-dropdown-link">學生自治會</a><a href="campus-shops.html" class="nav-dropdown-link">校內商家資訊</a><a href="campus-services.html" class="nav-dropdown-link">校內服務申請</a></div></div>
+    </div>
+    <a href="admission.html" class="nav-cta">立即申請</a>
+    <button class="nav-burger" id="navBurger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu-section">校園生活</div>
+  <a href="campus-tram.html">🚃 輕軌系統</a><a href="campus-clubs.html">課外社團</a><a href="campus-competition.html">校園競賽</a><a href="campus-student-council.html">學生自治會</a>
+  <div class="mobile-menu-section">其他</div>
+  <a href="index.html">首頁</a><a href="about.html">認識湘南</a><a href="news.html">最新消息</a><a href="admission.html" class="cta-mobile">✦ 立即申請入學</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <p class="page-header-eyebrow">Campus Tram System</p>
+    <h1 class="page-header-title">輕軌系統</h1>
+    <p class="page-header-sub">連結正興・繼承・藝學三校區・全線約3公里</p>
+  </div>
+</div>
+
+<!-- SUB NAV -->
+<nav class="page-subnav">
+  <div class="page-subnav-inner">
+    <a href="#overview"  class="subnav-link active">系統概覽</a>
+    <a href="#route"     class="subnav-link">路線圖</a>
+    <a href="#stations"  class="subnav-link">各站資訊</a>
+    <a href="#schedule"  class="subnav-link">班次時刻</a>
+    <a href="#fare"      class="subnav-link">票價收費</a>
+    <a href="#rules"     class="subnav-link">乘車須知</a>
+  </div>
+</nav>
+
+<!-- 系統概覽 -->
+<section class="section" id="overview" style="background:var(--white);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">About the System</p>
+    <h2 class="sec-title">系統概覽</h2>
+    <div class="sec-body">
+      <p>湘南高中校園輕軌系統連結正興、繼承、藝學三個校區，全線採專用軌道行駛，不與校外道路交通共線。三校區步行距離約1,500公尺（約20分鐘），輕軌行駛時間約3分鐘，全程端點至端點約6至7分鐘。</p>
+      <p>系統全線長度約3公里，設有正興、繼承、藝學三個車站，均配置無障礙設施。輕軌為電力驅動，每列車4節車廂，單列可載運約200名乘客。</p>
+      <p>校內輕軌為在籍學生的主要跨校區交通方式，高一學生免費搭乘，高二起須購買學期票或以悠遊卡單程計費。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 路線圖 -->
+<section class="section" id="route" style="background:var(--cream);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">Route Map</p>
+    <h2 class="sec-title">路線圖</h2>
+
+    <div class="route-diagram">
+      <div class="route-inner">
+        <div class="route-line-label">湘南校園輕軌・全線示意圖</div>
+
+        <!-- SVG Route Diagram -->
+        <div class="route-svg-wrap">
+          <svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:480px;max-width:700px;display:block;">
+            <!-- track line -->
+            <line x1="100" y1="80" x2="600" y2="80" stroke="rgba(255,255,255,.2)" stroke-width="4"/>
+            <!-- green line -->
+            <line x1="100" y1="80" x2="600" y2="80" stroke="#3a7a52" stroke-width="4" stroke-dasharray="none"/>
+
+            <!-- distance labels -->
+            <text x="230" y="62" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="middle" font-family="sans-serif">← 約 1,500 公尺 / 3 分鐘 →</text>
+            <text x="470" y="62" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="middle" font-family="sans-serif">← 約 1,500 公尺 / 3 分鐘 →</text>
+
+            <!-- Station 1: 正興 -->
+            <circle cx="100" cy="80" r="16" fill="#3a7a52" stroke="#fff" stroke-width="2.5"/>
+            <text x="100" y="84" fill="white" font-size="13" text-anchor="middle" font-weight="bold" font-family="sans-serif">T1</text>
+            <rect x="50" y="104" width="100" height="28" rx="6" fill="rgba(255,255,255,.08)"/>
+            <text x="100" y="121" fill="white" font-size="13" text-anchor="middle" font-family="sans-serif">正興校區</text>
+            <text x="100" y="136" fill="rgba(255,255,255,.45)" font-size="10" text-anchor="middle" font-family="sans-serif">Zhengxing</text>
+
+            <!-- Station 2: 繼承 -->
+            <circle cx="350" cy="80" r="16" fill="#3a7a52" stroke="#fff" stroke-width="2.5"/>
+            <text x="350" y="84" fill="white" font-size="13" text-anchor="middle" font-weight="bold" font-family="sans-serif">T2</text>
+            <rect x="300" y="104" width="100" height="28" rx="6" fill="rgba(255,255,255,.08)"/>
+            <text x="350" y="121" fill="white" font-size="13" text-anchor="middle" font-family="sans-serif">繼承校區</text>
+            <text x="350" y="136" fill="rgba(255,255,255,.45)" font-size="10" text-anchor="middle" font-family="sans-serif">Jicheng</text>
+
+            <!-- Station 3: 藝學 -->
+            <circle cx="600" cy="80" r="16" fill="#3a7a52" stroke="#fff" stroke-width="2.5"/>
+            <text x="600" y="84" fill="white" font-size="13" text-anchor="middle" font-weight="bold" font-family="sans-serif">T3</text>
+            <rect x="550" y="104" width="100" height="28" rx="6" fill="rgba(255,255,255,.08)"/>
+            <text x="600" y="121" fill="white" font-size="13" text-anchor="middle" font-family="sans-serif">藝學校區</text>
+            <text x="600" y="136" fill="rgba(255,255,255,.45)" font-size="10" text-anchor="middle" font-family="sans-serif">Yixue</text>
+
+            <!-- terminus marks -->
+            <rect x="84" y="70" width="3" height="20" rx="1" fill="white" opacity=".6"/>
+            <rect x="584" y="70" width="3" height="20" rx="1" fill="white" opacity=".6"/>
+          </svg>
+        </div>
+
+        <div class="route-stats">
+          <div class="route-stat"><div class="route-stat-num">3</div><div class="route-stat-label">個車站</div></div>
+          <div class="route-stat"><div class="route-stat-num">~3 km</div><div class="route-stat-label">全線長度</div></div>
+          <div class="route-stat"><div class="route-stat-num">~6 分</div><div class="route-stat-label">全程行駛時間</div></div>
+          <div class="route-stat"><div class="route-stat-num">200 人</div><div class="route-stat-label">單列最大載客</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 各站資訊 -->
+<section class="section" id="stations" style="background:var(--white);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">Stations</p>
+    <h2 class="sec-title">各站資訊</h2>
+    <div class="stations-grid">
+
+      <div class="station-card">
+        <div class="station-card-head" style="background:var(--tram-pale);">
+          <div class="station-num">T1</div>
+          <div>
+            <div class="station-name-tc">正興校區站</div>
+            <div class="station-name-en">Zhengxing Campus Station</div>
+          </div>
+        </div>
+        <span class="station-badge">終點站</span>
+        <div class="station-body">
+          <div class="station-info-row"><span class="station-info-key">所在校區</span><span class="station-info-val">正興校區（主校區）</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要設施</span><span class="station-info-val">教務處、圖書館、主講堂、校長室、湘南天文台</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要學院</span><span class="station-info-val">理學院、工學院、張誠景醫學院</span></div>
+          <div class="station-info-row"><span class="station-info-key">無障礙</span><span class="station-info-val">電梯・無障礙月台・點字引導磚</span></div>
+        </div>
+      </div>
+
+      <div class="station-card">
+        <div class="station-card-head" style="background:var(--tram-pale);">
+          <div class="station-num">T2</div>
+          <div>
+            <div class="station-name-tc">繼承校區站</div>
+            <div class="station-name-en">Jicheng Campus Station</div>
+          </div>
+        </div>
+        <span class="station-badge">中間站</span>
+        <div class="station-body">
+          <div class="station-info-row"><span class="station-info-key">所在校區</span><span class="station-info-val">繼承校區</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要設施</span><span class="station-info-val">學生宿舍、學生活動中心、體育館、校內商店街</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要學院</span><span class="station-info-val">商管學院、外國語文學院、國際與人文學院</span></div>
+          <div class="station-info-row"><span class="station-info-key">無障礙</span><span class="station-info-val">電梯・無障礙月台・點字引導磚</span></div>
+        </div>
+      </div>
+
+      <div class="station-card">
+        <div class="station-card-head" style="background:var(--tram-pale);">
+          <div class="station-num">T3</div>
+          <div>
+            <div class="station-name-tc">藝學校區站</div>
+            <div class="station-name-en">Yixue Campus Station</div>
+          </div>
+        </div>
+        <span class="station-badge">終點站</span>
+        <div class="station-body">
+          <div class="station-info-row"><span class="station-info-key">所在校區</span><span class="station-info-val">藝學校區</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要設施</span><span class="station-info-val">大型演藝廳、錄音室、設計工作坊、傳播學院攝影棚</span></div>
+          <div class="station-info-row"><span class="station-info-key">主要學院</span><span class="station-info-val">戲曲學院、傳播學院、設計學院</span></div>
+          <div class="station-info-row"><span class="station-info-key">無障礙</span><span class="station-info-val">電梯・無障礙月台・點字引導磚</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 班次時刻 -->
+<section class="section" id="schedule" style="background:var(--cream);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">Schedule</p>
+    <h2 class="sec-title">班次時刻</h2>
+    <p class="sec-body" style="margin-bottom:28px;">班距依校內上課時間自動調整，跑班時段（下課前5分鐘至上課後10分鐘）加密發車。</p>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <div class="schedule-head">
+          <div class="schedule-head-title">一般時段</div>
+          <div class="schedule-head-sub">上課期間（打鐘後10分鐘起）</div>
+        </div>
+        <div class="schedule-row"><span class="schedule-label">班距</span><span class="schedule-val">每 5 分鐘一班</span></div>
+        <div class="schedule-row"><span class="schedule-label">行駛方向</span><span class="schedule-val">正興 ↔ 繼承 ↔ 藝學（雙向）</span></div>
+        <div class="schedule-row"><span class="schedule-label">首班車</span><span class="schedule-val">06:30</span></div>
+        <div class="schedule-row"><span class="schedule-label">末班車</span><span class="schedule-val">22:30</span></div>
+        <div class="schedule-row"><span class="schedule-label">假日</span><span class="schedule-val">每 15 分鐘一班（08:00–18:00）</span></div>
+      </div>
+      <div class="schedule-card">
+        <div class="schedule-head" style="background:var(--navy);">
+          <div class="schedule-head-title">跑班時段（加密）</div>
+          <div class="schedule-head-sub">下課前5分鐘至上課後10分鐘</div>
+        </div>
+        <div class="schedule-row"><span class="schedule-label">班距</span><span class="schedule-val">每 2 分鐘一班</span></div>
+        <div class="schedule-row"><span class="schedule-label">適用時間</span><span class="schedule-val">每節課下課前5分鐘起</span></div>
+        <div class="schedule-row"><span class="schedule-label">結束時間</span><span class="schedule-val">下一節課打鐘後10分鐘</span></div>
+        <div class="schedule-row"><span class="schedule-label">站台顯示</span><span class="schedule-val">數位看板即時顯示下班車時間</span></div>
+        <div class="schedule-row"><span class="schedule-label">備注</span><span class="schedule-val">特殊活動日另行公告</span></div>
+      </div>
+    </div>
+    <div style="background:var(--white);border-radius:12px;padding:18px 20px;margin-top:16px;font-size:13px;color:#555;line-height:1.8;border-left:3px solid var(--tram);box-shadow:0 1px 6px rgba(0,0,0,.05);">
+      當輕軌因維修或異常停駛時，由校方調度接駁巴士行駛相同路線，停靠各站月台旁。停駛資訊將透過校內廣播及官網公告即時通知。
+    </div>
+  </div>
+</section>
+
+<!-- 票價收費 -->
+<section class="section" id="fare" style="background:var(--white);border-bottom:1px solid var(--line);">
+  <div class="container">
+    <p class="sec-eyebrow">Fare & Ticketing</p>
+    <h2 class="sec-title">票價收費辦法</h2>
+
+    <div class="fare-table-wrap" style="margin-bottom:20px;">
+      <table class="fare-table">
+        <thead>
+          <tr>
+            <th>乘客類別</th>
+            <th>學期票</th>
+            <th>單程票（悠遊卡）</th>
+            <th>備注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="fare-highlight">
+            <td>高一在籍學生</td>
+            <td>免費</td>
+            <td>免費</td>
+            <td>持學生證自動享有免費資格，無需另行申請</td>
+          </tr>
+          <tr>
+            <td>高二（含）以上在籍學生</td>
+            <td>NT$ 700 / 學期</td>
+            <td>NT$ 20 / 次</td>
+            <td>購買學期票後單次搭乘無需另行付費</td>
+          </tr>
+          <tr>
+            <td>教職員</td>
+            <td>NT$ 700 / 學期</td>
+            <td>NT$ 20 / 次</td>
+            <td>持教職員證購票</td>
+          </tr>
+          <tr>
+            <td>校外訪客</td>
+            <td>—</td>
+            <td>NT$ 30 / 次</td>
+            <td>悠遊卡或現金購單程票；訪客需於服務台登記</td>
+          </tr>
+          <tr>
+            <td>校內承包商/廠商</td>
+            <td>NT$ 700 / 學期</td>
+            <td>NT$ 30 / 次</td>
+            <td>需出示合作廠商識別證</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="fare-note">
+      學期票購買方式：持學生證或教職員證至正興、繼承、藝學任一校區服務台辦理，當學期有效。學期票不得轉讓，遺失不補發。如需退票，請於購票後7日內至原購票窗口辦理，逾期不受理。
+    </div>
+
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;color:var(--navy);margin:28px 0 14px;">搭乘方式</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+      <div style="background:var(--cream);border-radius:10px;padding:16px;">
+        <div style="font-size:20px;margin-bottom:8px;">💳</div>
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;">悠遊卡感應</div>
+        <div style="font-size:12px;color:#666;line-height:1.7;">進站及出站各感應一次。購買學期票後，學生悠遊卡自動扣除學期資格，單次不再扣款。</div>
+      </div>
+      <div style="background:var(--cream);border-radius:10px;padding:16px;">
+        <div style="font-size:20px;margin-bottom:8px;">🎫</div>
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;">單程紙本票</div>
+        <div style="font-size:12px;color:#666;line-height:1.7;">各站自動售票機購買，限當日當次使用。訪客如不持悠遊卡，可購買單程紙本票。</div>
+      </div>
+      <div style="background:var(--cream);border-radius:10px;padding:16px;">
+        <div style="font-size:20px;margin-bottom:8px;">📱</div>
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px;">校園 APP 感應</div>
+        <div style="font-size:12px;color:#666;line-height:1.7;">安裝湘南校園 APP 後，可使用 QR code 感應進出站，功能等同悠遊卡，綁定帳號後自動對應票種。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 乘車須知 -->
+<section class="section" id="rules" style="background:var(--cream);">
+  <div class="container">
+    <p class="sec-eyebrow">Regulations</p>
+    <h2 class="sec-title">乘車須知</h2>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-icon">🚭</div>
+        <div class="rule-title">禁止飲食與吸菸</div>
+        <div class="rule-desc">車廂內及月台禁止飲食、吸菸及使用電子菸。違者依校規處置，情節嚴重者得停止乘車資格。</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🎒</div>
+        <div class="rule-title">行李尺寸限制</div>
+        <div class="rule-desc">隨身行李不得影響其他乘客。大型器材（如樂器、藝術材料）請使用指定車廂。超大型物品請聯繫輕軌管理中心另行安排。</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">♿</div>
+        <div class="rule-title">無障礙優先</div>
+        <div class="rule-desc">無障礙區域及博愛座請優先禮讓有需要的乘客。各站均設有輪椅上下車斜坡，如需協助請按站台服務鈴。</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🔇</div>
+        <div class="rule-title">保持安靜</div>
+        <div class="rule-desc">車廂內請將手機調為靜音，避免大聲喧嘩。耳機音量請勿過大，以免影響其他乘客。</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">🛑</div>
+        <div class="rule-title">禁止跨越軌道</div>
+        <div class="rule-desc">嚴禁跨越或進入軌道區域。候車期間請站在月台黃線後方，等車完全停妥開門後方可上下車。</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon">📋</div>
+        <div class="rule-title">逃票處置</div>
+        <div class="rule-desc">持學期票者仍須感應進出站以供查驗。未感應或持偽造票證者，依相關規定處以票價50倍罰款，並通知學院。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <div><div class="footer-brand-name">國立湘南高級中學</div><div class="footer-brand-en">National Xiangnan Senior High School</div><p class="footer-brand-desc">創立於1928年，前身為湘南大學。<br>九大學院・五十一科別・三校區。</p></div>
+    <div><div class="footer-col-title">校園生活</div><ul class="footer-col-links"><li><a href="campus-tram.html">輕軌系統</a></li><li><a href="campus-clubs.html">課外社團</a></li><li><a href="campus-competition.html">校園競賽</a></li><li><a href="campus-student-council.html">學生自治會</a></li><li><a href="campus-shops.html">校內商家資訊</a></li></ul></div>
+    <div><div class="footer-col-title">認識湘南</div><ul class="footer-col-links"><li><a href="about.html">學校介紹</a></li><li><a href="admin.html">行政單位</a></li><li><a href="news.html">最新消息</a></li></ul></div>
+    <div><div class="footer-col-title">入學資訊</div><ul class="footer-col-links"><li><a href="admission.html#newstu">應屆新生專區</a></li><li><a href="admission.html#exam">學力測驗</a></li><li><a href="admission.html#apply">申請入學</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 國立湘南高級中學 總務處輕軌系統管理中心</span></div>
+</footer>
+
+<script>
+document.getElementById('navBurger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.toggle('open'));
+const subLinks=document.querySelectorAll('.subnav-link');
+const secs=document.querySelectorAll('section[id]');
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){subLinks.forEach(l=>l.classList.remove('active'));const l=document.querySelector(`.subnav-link[href="#${e.target.id}"]`);if(l)l.classList.add('active');}});},{rootMargin:'-25% 0px -65% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
